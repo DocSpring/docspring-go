@@ -4,8 +4,10 @@ All URIs are relative to *https://sync.api.docspring.com/api/v2*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
+[**AddPageNumbers**](ClientAPI.md#AddPageNumbers) | **Post** /jobs/add_page_numbers | Add page numbers
 [**AddTemplateFields**](ClientAPI.md#AddTemplateFields) | **Post** /templates/{template_id}/fields | Add fields to a template
 [**AskSupportHelp**](ClientAPI.md#AskSupportHelp) | **Post** /support/help | Ask for help
+[**CompressPdf**](ClientAPI.md#CompressPdf) | **Post** /jobs/compress_pdf | Compress a PDF
 [**CopyTemplate**](ClientAPI.md#CopyTemplate) | **Post** /templates/{template_id}/copy | Copy a template
 [**CreateAccountEmailAction**](ClientAPI.md#CreateAccountEmailAction) | **Post** /email_actions | Create an account email action
 [**CreateCombinedPdf**](ClientAPI.md#CreateCombinedPdf) | **Post** /combined_pdfs | Combine PDFs
@@ -20,16 +22,21 @@ Method | HTTP request | Description
 [**CreateTemplate**](ClientAPI.md#CreateTemplate) | **Post** /templates | Create a template
 [**CreateTemplatePreview**](ClientAPI.md#CreateTemplatePreview) | **Post** /templates/{template_id}/previews | Preview a template with data
 [**CreateWebhook**](ClientAPI.md#CreateWebhook) | **Post** /webhooks | Create a webhook
+[**DecryptPdf**](ClientAPI.md#DecryptPdf) | **Post** /jobs/decrypt_pdf | Decrypt a PDF
 [**DeleteAccountEmailAction**](ClientAPI.md#DeleteAccountEmailAction) | **Delete** /email_actions/{email_action_id} | Delete an account email action
 [**DeleteCustomFile**](ClientAPI.md#DeleteCustomFile) | **Delete** /custom_files/{custom_file_id} | Delete a custom file
 [**DeleteEmailAction**](ClientAPI.md#DeleteEmailAction) | **Delete** /templates/{template_id}/email_actions/{email_action_id} | Delete an email action
 [**DeleteEmailActionCustomization**](ClientAPI.md#DeleteEmailActionCustomization) | **Delete** /templates/{template_id}/email_actions/{email_action_id}/customization | Reset an account email action's customization
 [**DeleteEmailDomain**](ClientAPI.md#DeleteEmailDomain) | **Delete** /email_domains/{email_domain_id} | Remove an email domain
 [**DeleteFolder**](ClientAPI.md#DeleteFolder) | **Delete** /folders/{folder_id} | Delete a folder
+[**DeleteJob**](ClientAPI.md#DeleteJob) | **Delete** /jobs/{job_id} | Delete a job
 [**DeleteTemplate**](ClientAPI.md#DeleteTemplate) | **Delete** /templates/{template_id} | Delete a template
 [**DeleteWebhook**](ClientAPI.md#DeleteWebhook) | **Delete** /webhooks/{webhook_id} | Delete a webhook
+[**EncryptPdf**](ClientAPI.md#EncryptPdf) | **Post** /jobs/encrypt_pdf | Encrypt a PDF
 [**ExpireCombinedPdf**](ClientAPI.md#ExpireCombinedPdf) | **Delete** /combined_pdfs/{combined_pdf_id} | Expire a combined PDF
 [**ExpireSubmission**](ClientAPI.md#ExpireSubmission) | **Delete** /submissions/{submission_id} | Expire a submission
+[**ExtractPages**](ClientAPI.md#ExtractPages) | **Post** /jobs/extract_pages | Extract pages from a PDF
+[**FlattenPdf**](ClientAPI.md#FlattenPdf) | **Post** /jobs/flatten_pdf | Flatten a PDF
 [**GenerateSubmissionFiles**](ClientAPI.md#GenerateSubmissionFiles) | **Post** /submissions/{submission_id}/generate_files | Generate more files
 [**GenerateSubmissionPreview**](ClientAPI.md#GenerateSubmissionPreview) | **Post** /submissions/{submission_id}/generate_preview | Generate a preview PDF
 [**GetAccountEmailAction**](ClientAPI.md#GetAccountEmailAction) | **Get** /email_actions/{email_action_id} | Get an account email action
@@ -38,6 +45,7 @@ Method | HTTP request | Description
 [**GetEmailAction**](ClientAPI.md#GetEmailAction) | **Get** /templates/{template_id}/email_actions/{email_action_id} | Get an email action
 [**GetEmailDomain**](ClientAPI.md#GetEmailDomain) | **Get** /email_domains/{email_domain_id} | Get an email domain
 [**GetFolder**](ClientAPI.md#GetFolder) | **Get** /folders/{folder_id} | Get a folder
+[**GetJob**](ClientAPI.md#GetJob) | **Get** /jobs/{job_id} | Get a job
 [**GetPresignUrl**](ClientAPI.md#GetPresignUrl) | **Get** /uploads/presign | Get a presigned URL to upload a file
 [**GetSignatureRequest**](ClientAPI.md#GetSignatureRequest) | **Get** /signature_requests/{signature_request_id} | Get a signature request
 [**GetSubmission**](ClientAPI.md#GetSubmission) | **Get** /submissions/{submission_id} | Get a submission
@@ -51,30 +59,38 @@ Method | HTTP request | Description
 [**GetTemplatePreview**](ClientAPI.md#GetTemplatePreview) | **Get** /templates/{template_id}/previews/{preview_id} | Get a template preview
 [**GetTemplateSchema**](ClientAPI.md#GetTemplateSchema) | **Get** /templates/{template_id}/schema | Get the JSON Schema of a template's submission data
 [**GetWebhook**](ClientAPI.md#GetWebhook) | **Get** /webhooks/{webhook_id} | Get a webhook
+[**HtmlToPdf**](ClientAPI.md#HtmlToPdf) | **Post** /jobs/html_to_pdf | Convert HTML to a PDF
+[**ImagesToPdf**](ClientAPI.md#ImagesToPdf) | **Post** /jobs/images_to_pdf | Convert images to a PDF
 [**ListAccountEmailActions**](ClientAPI.md#ListAccountEmailActions) | **Get** /email_actions | List account email actions
 [**ListCombinedPdfs**](ClientAPI.md#ListCombinedPdfs) | **Get** /combined_pdfs | List combined PDFs
 [**ListCustomFiles**](ClientAPI.md#ListCustomFiles) | **Get** /custom_files | List custom files
 [**ListEmailActions**](ClientAPI.md#ListEmailActions) | **Get** /templates/{template_id}/email_actions | List email actions
 [**ListEmailDomains**](ClientAPI.md#ListEmailDomains) | **Get** /email_domains | List email domains
 [**ListFolders**](ClientAPI.md#ListFolders) | **Get** /folders | List folders
+[**ListJobs**](ClientAPI.md#ListJobs) | **Get** /jobs | List jobs
 [**ListSubmissions**](ClientAPI.md#ListSubmissions) | **Get** /submissions | List submissions
 [**ListSupportTickets**](ClientAPI.md#ListSupportTickets) | **Get** /support/tickets | List support tickets
 [**ListTemplateFields**](ClientAPI.md#ListTemplateFields) | **Get** /templates/{template_id}/fields | List a template's fields
 [**ListTemplateSubmissions**](ClientAPI.md#ListTemplateSubmissions) | **Get** /templates/{template_id}/submissions | List a template's submissions
 [**ListTemplates**](ClientAPI.md#ListTemplates) | **Get** /templates | List templates
 [**ListWebhooks**](ClientAPI.md#ListWebhooks) | **Get** /webhooks | List webhooks
+[**MarkdownToPdf**](ClientAPI.md#MarkdownToPdf) | **Post** /jobs/markdown_to_pdf | Convert Markdown to a PDF
 [**MoveFolder**](ClientAPI.md#MoveFolder) | **Post** /folders/{folder_id}/move | Move a folder
 [**MoveTemplate**](ClientAPI.md#MoveTemplate) | **Post** /templates/{template_id}/move | Move a template to a folder
 [**OpenSupportTicket**](ClientAPI.md#OpenSupportTicket) | **Post** /support/tickets | Open a support ticket
+[**PdfToImages**](ClientAPI.md#PdfToImages) | **Post** /jobs/pdf_to_images | Render PDF pages as images
+[**PdfToText**](ClientAPI.md#PdfToText) | **Post** /jobs/pdf_to_text | Extract text from a PDF
 [**PublishTemplateVersion**](ClientAPI.md#PublishTemplateVersion) | **Post** /templates/{template_id}/publish_version | Publish a template version
 [**RemoveTemplateFields**](ClientAPI.md#RemoveTemplateFields) | **Post** /templates/{template_id}/fields/remove | Remove fields from a template
 [**RenameFolder**](ClientAPI.md#RenameFolder) | **Post** /folders/{folder_id}/rename | Rename a folder
 [**ReorderTemplateFields**](ClientAPI.md#ReorderTemplateFields) | **Post** /templates/{template_id}/fields/reorder | Reorder a template's fields
 [**ReplyToSupportTicket**](ClientAPI.md#ReplyToSupportTicket) | **Post** /support/tickets/{ticket_id}/replies | Reply to a support ticket
 [**RestoreTemplateVersion**](ClientAPI.md#RestoreTemplateVersion) | **Post** /templates/{template_id}/restore_version | Restore a template version
+[**RotatePages**](ClientAPI.md#RotatePages) | **Post** /jobs/rotate_pages | Rotate pages
 [**SendAccountEmailActionTestEmail**](ClientAPI.md#SendAccountEmailActionTestEmail) | **Post** /email_actions/{email_action_id}/test_email | Send a test email for an account email action
 [**SendEmailActionTestEmail**](ClientAPI.md#SendEmailActionTestEmail) | **Post** /templates/{template_id}/email_actions/{email_action_id}/test_email | Send a test email
 [**SendSupportFeedback**](ClientAPI.md#SendSupportFeedback) | **Post** /support/feedback | Send feedback
+[**SplitPdf**](ClientAPI.md#SplitPdf) | **Post** /jobs/split_pdf | Split a PDF
 [**TestAuthentication**](ClientAPI.md#TestAuthentication) | **Get** /authentication | Test authentication
 [**UpdateAccountEmailAction**](ClientAPI.md#UpdateAccountEmailAction) | **Put** /email_actions/{email_action_id} | Update an account email action
 [**UpdateEmailAction**](ClientAPI.md#UpdateEmailAction) | **Put** /templates/{template_id}/email_actions/{email_action_id} | Update an email action
@@ -88,7 +104,78 @@ Method | HTTP request | Description
 [**UploadTemplateDocument**](ClientAPI.md#UploadTemplateDocument) | **Put** /templates/{template_id}/document/upload | Replace a template's document with an uploaded file
 [**ValidateSubmission**](ClientAPI.md#ValidateSubmission) | **Post** /templates/{template_id}/submissions/validate | Check a submission without creating it
 [**VerifyEmailDomain**](ClientAPI.md#VerifyEmailDomain) | **Post** /email_domains/{email_domain_id}/verify | Verify an email domain
+[**WatermarkPdf**](ClientAPI.md#WatermarkPdf) | **Post** /jobs/watermark_pdf | Watermark a PDF
 
+
+
+## AddPageNumbers
+
+> Job AddPageNumbers(ctx).Body(body).Wait(wait).IdempotencyKey(idempotencyKey).Execute()
+
+Add page numbers
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/docspring/docspring-go/v4"
+)
+
+func main() {
+	body := *openapiclient.NewAddPageNumbersRequest(openapiclient.JobSourceInput{Base64JobSource: openapiclient.NewBase64JobSource("Type_example", "Data_example")}) // AddPageNumbersRequest | The PDF, and where to put the page numbers.
+	wait := true // bool | Wait until the job has run before responding. Default true on sync.api hosts. (optional)
+	idempotencyKey := "idempotencyKey_example" // string | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links. (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ClientAPI.AddPageNumbers(context.Background()).Body(body).Wait(wait).IdempotencyKey(idempotencyKey).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ClientAPI.AddPageNumbers``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `AddPageNumbers`: Job
+	fmt.Fprintf(os.Stdout, "Response from `ClientAPI.AddPageNumbers`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiAddPageNumbersRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **body** | [**AddPageNumbersRequest**](AddPageNumbersRequest.md) | The PDF, and where to put the page numbers. | 
+ **wait** | **bool** | Wait until the job has run before responding. Default true on sync.api hosts. | 
+ **idempotencyKey** | **string** | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links. | 
+
+### Return type
+
+[**Job**](Job.md)
+
+### Authorization
+
+[api_token_basic](../README.md#install-and-configure)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#methods)
+[[Back to Model list]](../README.md#methods)
+[[Back to README]](../README.md)
 
 
 ## AddTemplateFields
@@ -220,6 +307,76 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**SupportHelp**](SupportHelp.md)
+
+### Authorization
+
+[api_token_basic](../README.md#install-and-configure)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#methods)
+[[Back to Model list]](../README.md#methods)
+[[Back to README]](../README.md)
+
+
+## CompressPdf
+
+> Job CompressPdf(ctx).Body(body).Wait(wait).IdempotencyKey(idempotencyKey).Execute()
+
+Compress a PDF
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/docspring/docspring-go/v4"
+)
+
+func main() {
+	body := *openapiclient.NewCompressPdfRequest(openapiclient.JobSourceInput{Base64JobSource: openapiclient.NewBase64JobSource("Type_example", "Data_example")}) // CompressPdfRequest | The PDF to compress. Compression is lossless: streams are recompressed and objects packed, and images keep their quality. A PDF that can't be made smaller comes back as it was.
+	wait := true // bool | Wait until the job has run before responding. Default true on sync.api hosts. (optional)
+	idempotencyKey := "idempotencyKey_example" // string | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links. (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ClientAPI.CompressPdf(context.Background()).Body(body).Wait(wait).IdempotencyKey(idempotencyKey).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ClientAPI.CompressPdf``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `CompressPdf`: Job
+	fmt.Fprintf(os.Stdout, "Response from `ClientAPI.CompressPdf`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiCompressPdfRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **body** | [**CompressPdfRequest**](CompressPdfRequest.md) | The PDF to compress. Compression is lossless: streams are recompressed and objects packed, and images keep their quality. A PDF that can't be made smaller comes back as it was. | 
+ **wait** | **bool** | Wait until the job has run before responding. Default true on sync.api hosts. | 
+ **idempotencyKey** | **string** | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links. | 
+
+### Return type
+
+[**Job**](Job.md)
 
 ### Authorization
 
@@ -1235,6 +1392,76 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
+## DecryptPdf
+
+> Job DecryptPdf(ctx).Body(body).Wait(wait).IdempotencyKey(idempotencyKey).Execute()
+
+Decrypt a PDF
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/docspring/docspring-go/v4"
+)
+
+func main() {
+	body := *openapiclient.NewDecryptPdfRequest(openapiclient.JobSourceInput{Base64JobSource: openapiclient.NewBase64JobSource("Type_example", "Data_example")}) // DecryptPdfRequest | The encrypted PDF and its password. A PDF that only limits printing or copying opens without one, and decrypting it removes the limits.
+	wait := true // bool | Wait until the job has run before responding. Default true on sync.api hosts. (optional)
+	idempotencyKey := "idempotencyKey_example" // string | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links. (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ClientAPI.DecryptPdf(context.Background()).Body(body).Wait(wait).IdempotencyKey(idempotencyKey).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ClientAPI.DecryptPdf``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `DecryptPdf`: Job
+	fmt.Fprintf(os.Stdout, "Response from `ClientAPI.DecryptPdf`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiDecryptPdfRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **body** | [**DecryptPdfRequest**](DecryptPdfRequest.md) | The encrypted PDF and its password. A PDF that only limits printing or copying opens without one, and decrypting it removes the limits. | 
+ **wait** | **bool** | Wait until the job has run before responding. Default true on sync.api hosts. | 
+ **idempotencyKey** | **string** | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links. | 
+
+### Return type
+
+[**Job**](Job.md)
+
+### Authorization
+
+[api_token_basic](../README.md#install-and-configure)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#methods)
+[[Back to Model list]](../README.md#methods)
+[[Back to README]](../README.md)
+
+
 ## DeleteAccountEmailAction
 
 > EmailAction DeleteAccountEmailAction(ctx, emailActionId).IdempotencyKey(idempotencyKey).Execute()
@@ -1673,6 +1900,78 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
+## DeleteJob
+
+> Job DeleteJob(ctx, jobId).IdempotencyKey(idempotencyKey).Execute()
+
+Delete a job
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/docspring/docspring-go/v4"
+)
+
+func main() {
+	jobId := "job_1234567890abcdef05" // string | The job's ID.
+	idempotencyKey := "idempotencyKey_example" // string | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links. (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ClientAPI.DeleteJob(context.Background(), jobId).IdempotencyKey(idempotencyKey).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ClientAPI.DeleteJob``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `DeleteJob`: Job
+	fmt.Fprintf(os.Stdout, "Response from `ClientAPI.DeleteJob`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**jobId** | **string** | The job's ID. | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiDeleteJobRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **idempotencyKey** | **string** | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links. | 
+
+### Return type
+
+[**Job**](Job.md)
+
+### Authorization
+
+[api_token_basic](../README.md#install-and-configure)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#methods)
+[[Back to Model list]](../README.md#methods)
+[[Back to README]](../README.md)
+
+
 ## DeleteTemplate
 
 > Template DeleteTemplate(ctx, templateId).Version(version).IdempotencyKey(idempotencyKey).Execute()
@@ -1819,6 +2118,76 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
+## EncryptPdf
+
+> Job EncryptPdf(ctx).Body(body).Wait(wait).IdempotencyKey(idempotencyKey).Execute()
+
+Encrypt a PDF
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/docspring/docspring-go/v4"
+)
+
+func main() {
+	body := *openapiclient.NewEncryptPdfRequest(openapiclient.JobSourceInput{Base64JobSource: openapiclient.NewBase64JobSource("Type_example", "Data_example")}) // EncryptPdfRequest | The PDF, and the passwords and permissions to encrypt it with (AES-256).
+	wait := true // bool | Wait until the job has run before responding. Default true on sync.api hosts. (optional)
+	idempotencyKey := "idempotencyKey_example" // string | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links. (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ClientAPI.EncryptPdf(context.Background()).Body(body).Wait(wait).IdempotencyKey(idempotencyKey).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ClientAPI.EncryptPdf``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `EncryptPdf`: Job
+	fmt.Fprintf(os.Stdout, "Response from `ClientAPI.EncryptPdf`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiEncryptPdfRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **body** | [**EncryptPdfRequest**](EncryptPdfRequest.md) | The PDF, and the passwords and permissions to encrypt it with (AES-256). | 
+ **wait** | **bool** | Wait until the job has run before responding. Default true on sync.api hosts. | 
+ **idempotencyKey** | **string** | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links. | 
+
+### Return type
+
+[**Job**](Job.md)
+
+### Authorization
+
+[api_token_basic](../README.md#install-and-configure)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#methods)
+[[Back to Model list]](../README.md#methods)
+[[Back to README]](../README.md)
+
+
 ## ExpireCombinedPdf
 
 > CombinedPdf ExpireCombinedPdf(ctx, combinedPdfId).IdempotencyKey(idempotencyKey).Execute()
@@ -1956,6 +2325,146 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#methods)
+[[Back to Model list]](../README.md#methods)
+[[Back to README]](../README.md)
+
+
+## ExtractPages
+
+> Job ExtractPages(ctx).Body(body).Wait(wait).IdempotencyKey(idempotencyKey).Execute()
+
+Extract pages from a PDF
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/docspring/docspring-go/v4"
+)
+
+func main() {
+	body := *openapiclient.NewExtractPagesRequest(openapiclient.JobSourceInput{Base64JobSource: openapiclient.NewBase64JobSource("Type_example", "Data_example")}, "Pages_example") // ExtractPagesRequest | The PDF, and the pages to put in the new one.
+	wait := true // bool | Wait until the job has run before responding. Default true on sync.api hosts. (optional)
+	idempotencyKey := "idempotencyKey_example" // string | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links. (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ClientAPI.ExtractPages(context.Background()).Body(body).Wait(wait).IdempotencyKey(idempotencyKey).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ClientAPI.ExtractPages``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `ExtractPages`: Job
+	fmt.Fprintf(os.Stdout, "Response from `ClientAPI.ExtractPages`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiExtractPagesRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **body** | [**ExtractPagesRequest**](ExtractPagesRequest.md) | The PDF, and the pages to put in the new one. | 
+ **wait** | **bool** | Wait until the job has run before responding. Default true on sync.api hosts. | 
+ **idempotencyKey** | **string** | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links. | 
+
+### Return type
+
+[**Job**](Job.md)
+
+### Authorization
+
+[api_token_basic](../README.md#install-and-configure)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#methods)
+[[Back to Model list]](../README.md#methods)
+[[Back to README]](../README.md)
+
+
+## FlattenPdf
+
+> Job FlattenPdf(ctx).Body(body).Wait(wait).IdempotencyKey(idempotencyKey).Execute()
+
+Flatten a PDF
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/docspring/docspring-go/v4"
+)
+
+func main() {
+	body := *openapiclient.NewFlattenPdfRequest(openapiclient.JobSourceInput{Base64JobSource: openapiclient.NewBase64JobSource("Type_example", "Data_example")}) // FlattenPdfRequest | The PDF whose form fields and annotations become part of its pages, so they can't be changed.
+	wait := true // bool | Wait until the job has run before responding. Default true on sync.api hosts. (optional)
+	idempotencyKey := "idempotencyKey_example" // string | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links. (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ClientAPI.FlattenPdf(context.Background()).Body(body).Wait(wait).IdempotencyKey(idempotencyKey).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ClientAPI.FlattenPdf``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `FlattenPdf`: Job
+	fmt.Fprintf(os.Stdout, "Response from `ClientAPI.FlattenPdf`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiFlattenPdfRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **body** | [**FlattenPdfRequest**](FlattenPdfRequest.md) | The PDF whose form fields and annotations become part of its pages, so they can't be changed. | 
+ **wait** | **bool** | Wait until the job has run before responding. Default true on sync.api hosts. | 
+ **idempotencyKey** | **string** | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links. | 
+
+### Return type
+
+[**Job**](Job.md)
+
+### Authorization
+
+[api_token_basic](../README.md#install-and-configure)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#methods)
@@ -2519,6 +3028,76 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**Folder**](Folder.md)
+
+### Authorization
+
+[api_token_basic](../README.md#install-and-configure)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#methods)
+[[Back to Model list]](../README.md#methods)
+[[Back to README]](../README.md)
+
+
+## GetJob
+
+> Job GetJob(ctx, jobId).Execute()
+
+Get a job
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/docspring/docspring-go/v4"
+)
+
+func main() {
+	jobId := "job_1234567890abcdef05" // string | The job's ID.
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ClientAPI.GetJob(context.Background(), jobId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ClientAPI.GetJob``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetJob`: Job
+	fmt.Fprintf(os.Stdout, "Response from `ClientAPI.GetJob`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**jobId** | **string** | The job's ID. | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetJobRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+### Return type
+
+[**Job**](Job.md)
 
 ### Authorization
 
@@ -3456,6 +4035,146 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
+## HtmlToPdf
+
+> Job HtmlToPdf(ctx).Body(body).Wait(wait).IdempotencyKey(idempotencyKey).Execute()
+
+Convert HTML to a PDF
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/docspring/docspring-go/v4"
+)
+
+func main() {
+	body := *openapiclient.NewHTMLToPdfRequest() // HTMLToPdfRequest | A page of HTML to convert to PDF, as `html` or as a file in `input` (one of them), with the page's settings. The Standard engine converts it unless you ask for Chromium: it doesn't run JavaScript, so a page with a script element fails with a message that says to send `engine` `chromium`. Images, stylesheets and fonts the page links to are downloaded, and on the Standard engine a link that can't be downloaded fails the job with a message naming it.
+	wait := true // bool | Wait until the job has run before responding. Default true on sync.api hosts. (optional)
+	idempotencyKey := "idempotencyKey_example" // string | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links. (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ClientAPI.HtmlToPdf(context.Background()).Body(body).Wait(wait).IdempotencyKey(idempotencyKey).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ClientAPI.HtmlToPdf``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `HtmlToPdf`: Job
+	fmt.Fprintf(os.Stdout, "Response from `ClientAPI.HtmlToPdf`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiHtmlToPdfRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **body** | [**HTMLToPdfRequest**](HTMLToPdfRequest.md) | A page of HTML to convert to PDF, as `html` or as a file in `input` (one of them), with the page's settings. The Standard engine converts it unless you ask for Chromium: it doesn't run JavaScript, so a page with a script element fails with a message that says to send `engine` `chromium`. Images, stylesheets and fonts the page links to are downloaded, and on the Standard engine a link that can't be downloaded fails the job with a message naming it. | 
+ **wait** | **bool** | Wait until the job has run before responding. Default true on sync.api hosts. | 
+ **idempotencyKey** | **string** | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links. | 
+
+### Return type
+
+[**Job**](Job.md)
+
+### Authorization
+
+[api_token_basic](../README.md#install-and-configure)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#methods)
+[[Back to Model list]](../README.md#methods)
+[[Back to README]](../README.md)
+
+
+## ImagesToPdf
+
+> Job ImagesToPdf(ctx).Body(body).Wait(wait).IdempotencyKey(idempotencyKey).Execute()
+
+Convert images to a PDF
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/docspring/docspring-go/v4"
+)
+
+func main() {
+	body := *openapiclient.NewImagesToPdfRequest([]openapiclient.JobSourceInput{openapiclient.JobSourceInput{Base64JobSource: openapiclient.NewBase64JobSource("Type_example", "Data_example")}}) // ImagesToPdfRequest | The PNG and JPEG images, one per page, in order.
+	wait := true // bool | Wait until the job has run before responding. Default true on sync.api hosts. (optional)
+	idempotencyKey := "idempotencyKey_example" // string | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links. (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ClientAPI.ImagesToPdf(context.Background()).Body(body).Wait(wait).IdempotencyKey(idempotencyKey).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ClientAPI.ImagesToPdf``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `ImagesToPdf`: Job
+	fmt.Fprintf(os.Stdout, "Response from `ClientAPI.ImagesToPdf`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiImagesToPdfRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **body** | [**ImagesToPdfRequest**](ImagesToPdfRequest.md) | The PNG and JPEG images, one per page, in order. | 
+ **wait** | **bool** | Wait until the job has run before responding. Default true on sync.api hosts. | 
+ **idempotencyKey** | **string** | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links. | 
+
+### Return type
+
+[**Job**](Job.md)
+
+### Authorization
+
+[api_token_basic](../README.md#install-and-configure)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#methods)
+[[Back to Model list]](../README.md#methods)
+[[Back to README]](../README.md)
+
+
 ## ListAccountEmailActions
 
 > EmailActionList ListAccountEmailActions(ctx).Limit(limit).Cursor(cursor).Execute()
@@ -3857,6 +4576,76 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**FolderList**](FolderList.md)
+
+### Authorization
+
+[api_token_basic](../README.md#install-and-configure)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#methods)
+[[Back to Model list]](../README.md#methods)
+[[Back to README]](../README.md)
+
+
+## ListJobs
+
+> JobList ListJobs(ctx).Operation(operation).Limit(limit).Cursor(cursor).Execute()
+
+List jobs
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/docspring/docspring-go/v4"
+)
+
+func main() {
+	operation := openapiclient.JobOperationFilter("split_pdf") // JobOperationFilter | Only list jobs that ran this tool. (optional)
+	limit := int32(56) // int32 | How many items to return (1-100, default 50). (optional) (default to 50)
+	cursor := "cursor_example" // string | The previous page's `next_cursor`, to get the next page. It's the ID of that page's last item, so get the next page before you delete or change the items on this one. (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ClientAPI.ListJobs(context.Background()).Operation(operation).Limit(limit).Cursor(cursor).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ClientAPI.ListJobs``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `ListJobs`: JobList
+	fmt.Fprintf(os.Stdout, "Response from `ClientAPI.ListJobs`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiListJobsRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **operation** | [**JobOperationFilter**](JobOperationFilter.md) | Only list jobs that ran this tool. | 
+ **limit** | **int32** | How many items to return (1-100, default 50). | [default to 50]
+ **cursor** | **string** | The previous page's `next_cursor`, to get the next page. It's the ID of that page's last item, so get the next page before you delete or change the items on this one. | 
+
+### Return type
+
+[**JobList**](JobList.md)
 
 ### Authorization
 
@@ -4339,6 +5128,76 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
+## MarkdownToPdf
+
+> Job MarkdownToPdf(ctx).Body(body).Wait(wait).IdempotencyKey(idempotencyKey).Execute()
+
+Convert Markdown to a PDF
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/docspring/docspring-go/v4"
+)
+
+func main() {
+	body := *openapiclient.NewMarkdownToPdfRequest() // MarkdownToPdfRequest | Markdown to convert to PDF, as `markdown` or as a file in `input` (one of them), with the page's settings. GitHub Flavored Markdown: tables, task lists, strikethrough and raw HTML. DocSpring's stylesheet for Markdown styles it, and your `css` is added after it.
+	wait := true // bool | Wait until the job has run before responding. Default true on sync.api hosts. (optional)
+	idempotencyKey := "idempotencyKey_example" // string | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links. (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ClientAPI.MarkdownToPdf(context.Background()).Body(body).Wait(wait).IdempotencyKey(idempotencyKey).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ClientAPI.MarkdownToPdf``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `MarkdownToPdf`: Job
+	fmt.Fprintf(os.Stdout, "Response from `ClientAPI.MarkdownToPdf`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiMarkdownToPdfRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **body** | [**MarkdownToPdfRequest**](MarkdownToPdfRequest.md) | Markdown to convert to PDF, as `markdown` or as a file in `input` (one of them), with the page's settings. GitHub Flavored Markdown: tables, task lists, strikethrough and raw HTML. DocSpring's stylesheet for Markdown styles it, and your `css` is added after it. | 
+ **wait** | **bool** | Wait until the job has run before responding. Default true on sync.api hosts. | 
+ **idempotencyKey** | **string** | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links. | 
+
+### Return type
+
+[**Job**](Job.md)
+
+### Authorization
+
+[api_token_basic](../README.md#install-and-configure)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#methods)
+[[Back to Model list]](../README.md#methods)
+[[Back to README]](../README.md)
+
+
 ## MoveFolder
 
 > Folder MoveFolder(ctx, folderId).Body(body).IdempotencyKey(idempotencyKey).Execute()
@@ -4540,6 +5399,146 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**SupportTicket**](SupportTicket.md)
+
+### Authorization
+
+[api_token_basic](../README.md#install-and-configure)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#methods)
+[[Back to Model list]](../README.md#methods)
+[[Back to README]](../README.md)
+
+
+## PdfToImages
+
+> Job PdfToImages(ctx).Body(body).Wait(wait).IdempotencyKey(idempotencyKey).Execute()
+
+Render PDF pages as images
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/docspring/docspring-go/v4"
+)
+
+func main() {
+	body := *openapiclient.NewPDFToImagesRequest(openapiclient.JobSourceInput{Base64JobSource: openapiclient.NewBase64JobSource("Type_example", "Data_example")}) // PDFToImagesRequest | The PDF, and how to render its pages. Each page becomes one image file, up to 100 pages a job. A submission's page images are free with POST /submissions/{submission_id}/generate_files.
+	wait := true // bool | Wait until the job has run before responding. Default true on sync.api hosts. (optional)
+	idempotencyKey := "idempotencyKey_example" // string | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links. (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ClientAPI.PdfToImages(context.Background()).Body(body).Wait(wait).IdempotencyKey(idempotencyKey).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ClientAPI.PdfToImages``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `PdfToImages`: Job
+	fmt.Fprintf(os.Stdout, "Response from `ClientAPI.PdfToImages`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiPdfToImagesRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **body** | [**PDFToImagesRequest**](PDFToImagesRequest.md) | The PDF, and how to render its pages. Each page becomes one image file, up to 100 pages a job. A submission's page images are free with POST /submissions/{submission_id}/generate_files. | 
+ **wait** | **bool** | Wait until the job has run before responding. Default true on sync.api hosts. | 
+ **idempotencyKey** | **string** | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links. | 
+
+### Return type
+
+[**Job**](Job.md)
+
+### Authorization
+
+[api_token_basic](../README.md#install-and-configure)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#methods)
+[[Back to Model list]](../README.md#methods)
+[[Back to README]](../README.md)
+
+
+## PdfToText
+
+> Job PdfToText(ctx).Body(body).Wait(wait).IdempotencyKey(idempotencyKey).Execute()
+
+Extract text from a PDF
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/docspring/docspring-go/v4"
+)
+
+func main() {
+	body := *openapiclient.NewPDFToTextRequest(openapiclient.JobSourceInput{Base64JobSource: openapiclient.NewBase64JobSource("Type_example", "Data_example")}) // PDFToTextRequest | The PDF whose text to extract into a .txt file. Scanned pages have no text (there's no OCR yet).
+	wait := true // bool | Wait until the job has run before responding. Default true on sync.api hosts. (optional)
+	idempotencyKey := "idempotencyKey_example" // string | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links. (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ClientAPI.PdfToText(context.Background()).Body(body).Wait(wait).IdempotencyKey(idempotencyKey).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ClientAPI.PdfToText``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `PdfToText`: Job
+	fmt.Fprintf(os.Stdout, "Response from `ClientAPI.PdfToText`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiPdfToTextRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **body** | [**PDFToTextRequest**](PDFToTextRequest.md) | The PDF whose text to extract into a .txt file. Scanned pages have no text (there's no OCR yet). | 
+ **wait** | **bool** | Wait until the job has run before responding. Default true on sync.api hosts. | 
+ **idempotencyKey** | **string** | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links. | 
+
+### Return type
+
+[**Job**](Job.md)
 
 ### Authorization
 
@@ -4999,6 +5998,76 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
+## RotatePages
+
+> Job RotatePages(ctx).Body(body).Wait(wait).IdempotencyKey(idempotencyKey).Execute()
+
+Rotate pages
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/docspring/docspring-go/v4"
+)
+
+func main() {
+	body := *openapiclient.NewRotatePagesRequest(openapiclient.JobSourceInput{Base64JobSource: openapiclient.NewBase64JobSource("Type_example", "Data_example")}, int32(123)) // RotatePagesRequest | The PDF, and the pages to rotate.
+	wait := true // bool | Wait until the job has run before responding. Default true on sync.api hosts. (optional)
+	idempotencyKey := "idempotencyKey_example" // string | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links. (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ClientAPI.RotatePages(context.Background()).Body(body).Wait(wait).IdempotencyKey(idempotencyKey).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ClientAPI.RotatePages``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `RotatePages`: Job
+	fmt.Fprintf(os.Stdout, "Response from `ClientAPI.RotatePages`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiRotatePagesRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **body** | [**RotatePagesRequest**](RotatePagesRequest.md) | The PDF, and the pages to rotate. | 
+ **wait** | **bool** | Wait until the job has run before responding. Default true on sync.api hosts. | 
+ **idempotencyKey** | **string** | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links. | 
+
+### Return type
+
+[**Job**](Job.md)
+
+### Authorization
+
+[api_token_basic](../README.md#install-and-configure)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#methods)
+[[Back to Model list]](../README.md#methods)
+[[Back to README]](../README.md)
+
+
 ## SendAccountEmailActionTestEmail
 
 > EmailActionTestEmail SendAccountEmailActionTestEmail(ctx, emailActionId).Body(body).IdempotencyKey(idempotencyKey).Execute()
@@ -5201,6 +6270,76 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**SupportFeedback**](SupportFeedback.md)
+
+### Authorization
+
+[api_token_basic](../README.md#install-and-configure)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#methods)
+[[Back to Model list]](../README.md#methods)
+[[Back to README]](../README.md)
+
+
+## SplitPdf
+
+> Job SplitPdf(ctx).Body(body).Wait(wait).IdempotencyKey(idempotencyKey).Execute()
+
+Split a PDF
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/docspring/docspring-go/v4"
+)
+
+func main() {
+	body := *openapiclient.NewSplitPdfRequest(openapiclient.JobSourceInput{Base64JobSource: openapiclient.NewBase64JobSource("Type_example", "Data_example")}) // SplitPdfRequest | The PDF to split, and where to split it. A job makes at most 100 files.
+	wait := true // bool | Wait until the job has run before responding. Default true on sync.api hosts. (optional)
+	idempotencyKey := "idempotencyKey_example" // string | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links. (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ClientAPI.SplitPdf(context.Background()).Body(body).Wait(wait).IdempotencyKey(idempotencyKey).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ClientAPI.SplitPdf``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `SplitPdf`: Job
+	fmt.Fprintf(os.Stdout, "Response from `ClientAPI.SplitPdf`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiSplitPdfRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **body** | [**SplitPdfRequest**](SplitPdfRequest.md) | The PDF to split, and where to split it. A job makes at most 100 files. | 
+ **wait** | **bool** | Wait until the job has run before responding. Default true on sync.api hosts. | 
+ **idempotencyKey** | **string** | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links. | 
+
+### Return type
+
+[**Job**](Job.md)
 
 ### Authorization
 
@@ -6190,6 +7329,76 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#methods)
+[[Back to Model list]](../README.md#methods)
+[[Back to README]](../README.md)
+
+
+## WatermarkPdf
+
+> Job WatermarkPdf(ctx).Body(body).Wait(wait).IdempotencyKey(idempotencyKey).Execute()
+
+Watermark a PDF
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/docspring/docspring-go/v4"
+)
+
+func main() {
+	body := *openapiclient.NewWatermarkPdfRequest(openapiclient.JobSourceInput{Base64JobSource: openapiclient.NewBase64JobSource("Type_example", "Data_example")}, "Text_example") // WatermarkPdfRequest | The PDF, and the text to put across its pages.
+	wait := true // bool | Wait until the job has run before responding. Default true on sync.api hosts. (optional)
+	idempotencyKey := "idempotencyKey_example" // string | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links. (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ClientAPI.WatermarkPdf(context.Background()).Body(body).Wait(wait).IdempotencyKey(idempotencyKey).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ClientAPI.WatermarkPdf``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `WatermarkPdf`: Job
+	fmt.Fprintf(os.Stdout, "Response from `ClientAPI.WatermarkPdf`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiWatermarkPdfRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **body** | [**WatermarkPdfRequest**](WatermarkPdfRequest.md) | The PDF, and the text to put across its pages. | 
+ **wait** | **bool** | Wait until the job has run before responding. Default true on sync.api hosts. | 
+ **idempotencyKey** | **string** | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links. | 
+
+### Return type
+
+[**Job**](Job.md)
+
+### Authorization
+
+[api_token_basic](../README.md#install-and-configure)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#methods)

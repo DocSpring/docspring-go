@@ -23,6 +23,10 @@
 
 * `COMBINED_PDF_FAILED` (value: `"combined_pdf.failed"`)
 
+* `JOB_PROCESSED` (value: `"job.processed"`)
+
+* `JOB_FAILED` (value: `"job.failed"`)
+
 * `SUBMISSION_BATCH_PROCESSED` (value: `"submission_batch.processed"`)
 
 * `SUBMISSION_BATCH_FAILED` (value: `"submission_batch.failed"`)
@@ -36,6 +40,8 @@
 * `SIGNATURE_REQUEST_UPDATED` (value: `"signature_request.updated"`)
 
 * `COMBINED_PDF_EXPIRED` (value: `"combined_pdf.expired"`)
+
+* `JOB_EXPIRED` (value: `"job.expired"`)
 
 * `TEMPLATE_CREATED` (value: `"template.created"`)
 

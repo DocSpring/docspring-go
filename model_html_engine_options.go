@@ -30,7 +30,7 @@ type HtmlEngineOptions struct {
 	Scale float32 `json:"scale"`
 	// Print pages in landscape orientation.
 	Landscape bool `json:"landscape"`
-	// Print background colors and images.
+	// Print the background the template's CSS gives the whole page (on `html` or `body`), inside the page margins. Other elements' backgrounds always print.
 	PrintBackground bool `json:"print_background"`
 	// The top margin, with a unit, such as `1in` or `20mm`. The top and bottom margins together must be less than the page's height.
 	MarginTop string `json:"margin_top"`

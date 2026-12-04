@@ -18,7 +18,7 @@ import (
 // checks if the PageImage type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &PageImage{}
 
-// PageImage An image of one page of a PDF, a PNG of a submission's page or a JPEG of a template's.
+// PageImage An image of one page of a PDF, a PNG of a submission's page or a JPEG of a template's. A blank page that was added to a template (its `page_list`) has no image file: it's a white page of this `width` and `height`.
 type PageImage struct {
 	// The page number, from 1.
 	Page int32 `json:"page"`
@@ -26,7 +26,7 @@ type PageImage struct {
 	Width int32 `json:"width"`
 	// The image's height in pixels.
 	Height int32 `json:"height"`
-	// A temporary link to download the image. A submission's is null when your account turns off download links for submissions.
+	// A temporary link to download the image. A submission's is null when your account turns off download links for submissions, and so is a template's blank page's, which has no image file.
 	DownloadUrl NullableString `json:"download_url"`
 	// A link to download a submission's image that doesn't expire: it redirects to a new temporary link. It needs your API token or a signed-in session, except for a submission of a template that makes its submissions public. Null for a template's page images.
 	PermanentUrl NullableString `json:"permanent_url"`
@@ -34,7 +34,7 @@ type PageImage struct {
 	Filename string `json:"filename"`
 	// The image's media type, `image/png` for a submission's pages or `image/jpeg` for a template's.
 	ContentType string `json:"content_type"`
-	// The image's size in bytes.
+	// The image's size in bytes. 0 for a template's blank page.
 	Size int32 `json:"size"`
 	// The SHA-256 hash of the image. Null for a template's page images.
 	Sha256 NullableString `json:"sha256"`

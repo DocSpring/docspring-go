@@ -8,13 +8,14 @@ Name | Type | Description | Notes
 **Fields** | [**TemplatePageFieldsStatus**](TemplatePageFieldsStatus.md) | Setting up the page's fields: `pending` while they're imported or detected, `naming` while AI names them, then `processed` or `failed`. `disabled` when DocSpring doesn't set up the page's fields. | 
 **AiNaming** | [**NullableTemplatePageAiNamingStatus**](TemplatePageAiNamingStatus.md) | `failed` or `skipped` when AI didn't name the page's fields as asked (`ai_error` says why), and the fields kept plain names. Null otherwise. | 
 **AiError** | [**NullableTemplatePageAiError**](TemplatePageAiError.md) | Why AI naming failed or was skipped: `unavailable` (the AI service was unavailable: set up the fields again later), `error`, `credits` (the account had no free AI pages or credits left) or `skipped` (someone skipped AI setup in the template editor). Null when `ai_naming` is. | 
+**AiDailyPool** | **bool** | True when `ai_error` is `credits` only because today's pool of free AI pages, which free accounts share, ran short: the account still has free AI pages this month, and setting up the fields again after midnight UTC names them. False otherwise. | 
 **DetectedBoxes** | **[][]float32** | While AI names the page's fields, the boxes field detection found: `[x, y, width, height]` in PDF points from the page's top-left corner. Null otherwise. | 
 
 ## Methods
 
 ### NewTemplatePageProcessingStatus
 
-`func NewTemplatePageProcessingStatus(image TemplatePageImageStatus, fields TemplatePageFieldsStatus, aiNaming NullableTemplatePageAiNamingStatus, aiError NullableTemplatePageAiError, detectedBoxes [][]float32, ) *TemplatePageProcessingStatus`
+`func NewTemplatePageProcessingStatus(image TemplatePageImageStatus, fields TemplatePageFieldsStatus, aiNaming NullableTemplatePageAiNamingStatus, aiError NullableTemplatePageAiError, aiDailyPool bool, detectedBoxes [][]float32, ) *TemplatePageProcessingStatus`
 
 NewTemplatePageProcessingStatus instantiates a new TemplatePageProcessingStatus object
 This constructor will assign default values to properties that have it defined,
@@ -129,6 +130,26 @@ SetAiError sets AiError field to given value.
 `func (o *TemplatePageProcessingStatus) UnsetAiError()`
 
 UnsetAiError ensures that no value is present for AiError, not even an explicit nil
+### GetAiDailyPool
+
+`func (o *TemplatePageProcessingStatus) GetAiDailyPool() bool`
+
+GetAiDailyPool returns the AiDailyPool field if non-nil, zero value otherwise.
+
+### GetAiDailyPoolOk
+
+`func (o *TemplatePageProcessingStatus) GetAiDailyPoolOk() (*bool, bool)`
+
+GetAiDailyPoolOk returns a tuple with the AiDailyPool field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAiDailyPool
+
+`func (o *TemplatePageProcessingStatus) SetAiDailyPool(v bool)`
+
+SetAiDailyPool sets AiDailyPool field to given value.
+
+
 ### GetDetectedBoxes
 
 `func (o *TemplatePageProcessingStatus) GetDetectedBoxes() [][]float32`

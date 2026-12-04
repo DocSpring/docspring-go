@@ -120,8 +120,12 @@ type CreateTemplateRequest struct {
 	FooterHtml NullableString `json:"footer_html,omitempty"`
 	// Null resets the options to their defaults.
 	HtmlEngineOptions NullableHtmlEngineOptionsInput `json:"html_engine_options,omitempty"`
-	// Whether an HTML template HTML-escapes the values it prints. When true, `{{ value }}` prints a value as text, so a `<` or `&` in it is printed as that character, and `{{ value | raw }}` prints a value as HTML. New HTML templates default to true. Templates created before October 2026, or with API v1, default to false, which prints every value as HTML. Null for other templates.
+	// Whether an HTML template HTML-escapes the values it prints. When true, `{{ value }}` prints a value as text, so a `<` or `&` in it is printed as that character, and `{{ value | raw }}` prints a value as HTML. New HTML templates default to true. Templates created before October 2026, or with API v1 (except Markdown templates), default to false, which prints every value as HTML. Null for other templates.
 	HtmlEscapeData *bool `json:"html_escape_data,omitempty"`
+	// Whether an HTML template's `html` is Markdown: GitHub Flavored Markdown, which can also hold HTML. DocSpring renders its Liquid, then converts it to HTML, and values it prints are never read as Markdown. The header and footer HTML stay HTML. A Markdown template created without `scss` gets DocSpring's Markdown stylesheet. Defaults to false. Null for other templates.
+	Markdown *bool `json:"markdown,omitempty"`
+	// What renders an HTML template's PDFs: `standard` (DocSpring's own renderer, much faster, and its previews follow your changes in the template editor) or `chromium` (headless Chrome, for JavaScript and the CSS that `standard` doesn't support). New HTML templates use your account's default for new templates of their kind, Markdown or not (`standard` unless your account chose `chromium`). Null for other templates.
+	HtmlEngine *TemplateHTMLEngine `json:"html_engine,omitempty"`
 	// A page design's layout: its page setup, its sections and the elements placed in them, in the Page Designer layout format (https://docspring.com/docs/page-designer/layout-format/). Its JSON Schema is at https://docspring.com/schemas/page-designer/layout.v1.json. Null for other templates. Setting it replaces the whole layout, and DocSpring adds a field for each value it reads. Left out when a page design is created, it starts with an empty page.
 	Layout map[string]interface{} `json:"layout,omitempty"`
 	// Whether the template's own expiry (`expire_submissions`, `expire_after` and `expiration_interval`) decides when all its submissions are deleted, with or without signature requests, including keeping them until you delete them. When false, the account's expiry settings do. Turning `expire_submissions` on also turns this on, unless the same request sets it, and so does creating a template with `expire_submissions` on or off.
@@ -1964,6 +1968,70 @@ func (o *CreateTemplateRequest) SetHtmlEscapeData(v bool) {
 	o.HtmlEscapeData = &v
 }
 
+// GetMarkdown returns the Markdown field value if set, zero value otherwise.
+func (o *CreateTemplateRequest) GetMarkdown() bool {
+	if o == nil || IsNil(o.Markdown) {
+		var ret bool
+		return ret
+	}
+	return *o.Markdown
+}
+
+// GetMarkdownOk returns a tuple with the Markdown field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateTemplateRequest) GetMarkdownOk() (*bool, bool) {
+	if o == nil || IsNil(o.Markdown) {
+		return nil, false
+	}
+	return o.Markdown, true
+}
+
+// HasMarkdown returns a boolean if a field has been set.
+func (o *CreateTemplateRequest) HasMarkdown() bool {
+	if o != nil && !IsNil(o.Markdown) {
+		return true
+	}
+
+	return false
+}
+
+// SetMarkdown gets a reference to the given bool and assigns it to the Markdown field.
+func (o *CreateTemplateRequest) SetMarkdown(v bool) {
+	o.Markdown = &v
+}
+
+// GetHtmlEngine returns the HtmlEngine field value if set, zero value otherwise.
+func (o *CreateTemplateRequest) GetHtmlEngine() TemplateHTMLEngine {
+	if o == nil || IsNil(o.HtmlEngine) {
+		var ret TemplateHTMLEngine
+		return ret
+	}
+	return *o.HtmlEngine
+}
+
+// GetHtmlEngineOk returns a tuple with the HtmlEngine field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateTemplateRequest) GetHtmlEngineOk() (*TemplateHTMLEngine, bool) {
+	if o == nil || IsNil(o.HtmlEngine) {
+		return nil, false
+	}
+	return o.HtmlEngine, true
+}
+
+// HasHtmlEngine returns a boolean if a field has been set.
+func (o *CreateTemplateRequest) HasHtmlEngine() bool {
+	if o != nil && !IsNil(o.HtmlEngine) {
+		return true
+	}
+
+	return false
+}
+
+// SetHtmlEngine gets a reference to the given TemplateHTMLEngine and assigns it to the HtmlEngine field.
+func (o *CreateTemplateRequest) SetHtmlEngine(v TemplateHTMLEngine) {
+	o.HtmlEngine = &v
+}
+
 // GetLayout returns the Layout field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *CreateTemplateRequest) GetLayout() map[string]interface{} {
 	if o == nil {
@@ -2510,6 +2578,12 @@ func (o CreateTemplateRequest) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.HtmlEscapeData) {
 		toSerialize["html_escape_data"] = o.HtmlEscapeData
 	}
+	if !IsNil(o.Markdown) {
+		toSerialize["markdown"] = o.Markdown
+	}
+	if !IsNil(o.HtmlEngine) {
+		toSerialize["html_engine"] = o.HtmlEngine
+	}
 	if o.Layout != nil {
 		toSerialize["layout"] = o.Layout
 	}
@@ -2640,6 +2714,8 @@ func (o *CreateTemplateRequest) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "footer_html")
 		delete(additionalProperties, "html_engine_options")
 		delete(additionalProperties, "html_escape_data")
+		delete(additionalProperties, "markdown")
+		delete(additionalProperties, "html_engine")
 		delete(additionalProperties, "layout")
 		delete(additionalProperties, "override_account_expiry")
 		delete(additionalProperties, "sync_fields")

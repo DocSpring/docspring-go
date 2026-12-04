@@ -28,6 +28,8 @@ type TemplatePageProcessingStatus struct {
 	AiNaming NullableTemplatePageAiNamingStatus `json:"ai_naming"`
 	// Why AI naming failed or was skipped: `unavailable` (the AI service was unavailable: set up the fields again later), `error`, `credits` (the account had no free AI pages or credits left) or `skipped` (someone skipped AI setup in the template editor). Null when `ai_naming` is.
 	AiError NullableTemplatePageAiError `json:"ai_error"`
+	// True when `ai_error` is `credits` only because today's pool of free AI pages, which free accounts share, ran short: the account still has free AI pages this month, and setting up the fields again after midnight UTC names them. False otherwise.
+	AiDailyPool bool `json:"ai_daily_pool"`
 	// While AI names the page's fields, the boxes field detection found: `[x, y, width, height]` in PDF points from the page's top-left corner. Null otherwise.
 	DetectedBoxes [][]float32 `json:"detected_boxes"`
 }
@@ -38,12 +40,13 @@ type _TemplatePageProcessingStatus TemplatePageProcessingStatus
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewTemplatePageProcessingStatus(image TemplatePageImageStatus, fields TemplatePageFieldsStatus, aiNaming NullableTemplatePageAiNamingStatus, aiError NullableTemplatePageAiError, detectedBoxes [][]float32) *TemplatePageProcessingStatus {
+func NewTemplatePageProcessingStatus(image TemplatePageImageStatus, fields TemplatePageFieldsStatus, aiNaming NullableTemplatePageAiNamingStatus, aiError NullableTemplatePageAiError, aiDailyPool bool, detectedBoxes [][]float32) *TemplatePageProcessingStatus {
 	this := TemplatePageProcessingStatus{}
 	this.Image = image
 	this.Fields = fields
 	this.AiNaming = aiNaming
 	this.AiError = aiError
+	this.AiDailyPool = aiDailyPool
 	this.DetectedBoxes = detectedBoxes
 	return &this
 }
@@ -156,6 +159,30 @@ func (o *TemplatePageProcessingStatus) SetAiError(v TemplatePageAiError) {
 	o.AiError.Set(&v)
 }
 
+// GetAiDailyPool returns the AiDailyPool field value
+func (o *TemplatePageProcessingStatus) GetAiDailyPool() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.AiDailyPool
+}
+
+// GetAiDailyPoolOk returns a tuple with the AiDailyPool field value
+// and a boolean to check if the value has been set.
+func (o *TemplatePageProcessingStatus) GetAiDailyPoolOk() (*bool, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.AiDailyPool, true
+}
+
+// SetAiDailyPool sets field value
+func (o *TemplatePageProcessingStatus) SetAiDailyPool(v bool) {
+	o.AiDailyPool = v
+}
+
 // GetDetectedBoxes returns the DetectedBoxes field value
 // If the value is explicit nil, the zero value for [][]float32 will be returned
 func (o *TemplatePageProcessingStatus) GetDetectedBoxes() [][]float32 {
@@ -196,6 +223,7 @@ func (o TemplatePageProcessingStatus) ToMap() (map[string]interface{}, error) {
 	toSerialize["fields"] = o.Fields
 	toSerialize["ai_naming"] = o.AiNaming.Get()
 	toSerialize["ai_error"] = o.AiError.Get()
+	toSerialize["ai_daily_pool"] = o.AiDailyPool
 	if o.DetectedBoxes != nil {
 		toSerialize["detected_boxes"] = o.DetectedBoxes
 	}
@@ -211,6 +239,7 @@ func (o *TemplatePageProcessingStatus) UnmarshalJSON(data []byte) (err error) {
 		"fields",
 		"ai_naming",
 		"ai_error",
+		"ai_daily_pool",
 		"detected_boxes",
 	}
 

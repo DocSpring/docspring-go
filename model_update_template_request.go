@@ -29,6 +29,8 @@ type UpdateTemplateRequest struct {
 	ParentFolderId NullableString `json:"parent_folder_id,omitempty"`
 	// A locked template can't be changed or deleted until it's unlocked (`locked` can always be changed).
 	Locked *bool `json:"locked,omitempty"`
+	// A PDF template's pages in the order its generated PDFs have them, when they've been reordered or deleted, or blank pages added (the Pages tab in the template editor). Null when generated PDFs have the PDF's pages in order, and for other templates. Setting it to null puts the PDF's pages back in order and removes the blank pages. Replacing the PDF resets it. Fields stay on their pages: a deleted page's fields are kept, and left out of the template's fields, its schema and generated PDFs until the page is back. A blank page with fields can be deleted (left out of `pages`), but not removed from `blank_pages`.
+	PageList NullableTemplatePageListInput `json:"page_list,omitempty"`
 	// Print the submission ID in the footer of each page of PDFs signed through signature requests.
 	AddSignatureRequestSubmissionIdFooters *bool `json:"add_signature_request_submission_id_footers,omitempty"`
 	// The language AI field setup names fields in: `auto` uses the form's language when it's written in the Latin alphabet without accents, and English otherwise; `english` always uses English; `form_language` uses the form's language and script. New templates take it from your account's template settings. Null for HTML templates.
@@ -121,8 +123,12 @@ type UpdateTemplateRequest struct {
 	FooterHtml NullableString `json:"footer_html,omitempty"`
 	// Null resets the options to their defaults.
 	HtmlEngineOptions NullableHtmlEngineOptionsInput `json:"html_engine_options,omitempty"`
-	// Whether an HTML template HTML-escapes the values it prints. When true, `{{ value }}` prints a value as text, so a `<` or `&` in it is printed as that character, and `{{ value | raw }}` prints a value as HTML. New HTML templates default to true. Templates created before October 2026, or with API v1, default to false, which prints every value as HTML. Null for other templates.
+	// Whether an HTML template HTML-escapes the values it prints. When true, `{{ value }}` prints a value as text, so a `<` or `&` in it is printed as that character, and `{{ value | raw }}` prints a value as HTML. New HTML templates default to true. Templates created before October 2026, or with API v1 (except Markdown templates), default to false, which prints every value as HTML. Null for other templates.
 	HtmlEscapeData *bool `json:"html_escape_data,omitempty"`
+	// Whether an HTML template's `html` is Markdown: GitHub Flavored Markdown, which can also hold HTML. DocSpring renders its Liquid, then converts it to HTML, and values it prints are never read as Markdown. The header and footer HTML stay HTML. A Markdown template created without `scss` gets DocSpring's Markdown stylesheet. Defaults to false. Null for other templates.
+	Markdown *bool `json:"markdown,omitempty"`
+	// What renders an HTML template's PDFs: `standard` (DocSpring's own renderer, much faster, and its previews follow your changes in the template editor) or `chromium` (headless Chrome, for JavaScript and the CSS that `standard` doesn't support). New HTML templates use your account's default for new templates of their kind, Markdown or not (`standard` unless your account chose `chromium`). Null for other templates.
+	HtmlEngine *TemplateHTMLEngine `json:"html_engine,omitempty"`
 	// A page design's layout: its page setup, its sections and the elements placed in them, in the Page Designer layout format (https://docspring.com/docs/page-designer/layout-format/). Its JSON Schema is at https://docspring.com/schemas/page-designer/layout.v1.json. Null for other templates. Setting it replaces the whole layout, and DocSpring adds a field for each value it reads. Left out when a page design is created, it starts with an empty page.
 	Layout map[string]interface{} `json:"layout,omitempty"`
 	// Whether the template's own expiry (`expire_submissions`, `expire_after` and `expiration_interval`) decides when all its submissions are deleted, with or without signature requests, including keeping them until you delete them. When false, the account's expiry settings do. Turning `expire_submissions` on also turns this on, unless the same request sets it, and so does creating a template with `expire_submissions` on or off.
@@ -329,6 +335,48 @@ func (o *UpdateTemplateRequest) HasLocked() bool {
 // SetLocked gets a reference to the given bool and assigns it to the Locked field.
 func (o *UpdateTemplateRequest) SetLocked(v bool) {
 	o.Locked = &v
+}
+
+// GetPageList returns the PageList field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdateTemplateRequest) GetPageList() TemplatePageListInput {
+	if o == nil || IsNil(o.PageList.Get()) {
+		var ret TemplatePageListInput
+		return ret
+	}
+	return *o.PageList.Get()
+}
+
+// GetPageListOk returns a tuple with the PageList field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateTemplateRequest) GetPageListOk() (*TemplatePageListInput, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.PageList.Get(), o.PageList.IsSet()
+}
+
+// HasPageList returns a boolean if a field has been set.
+func (o *UpdateTemplateRequest) HasPageList() bool {
+	if o != nil && o.PageList.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetPageList gets a reference to the given NullableTemplatePageListInput and assigns it to the PageList field.
+func (o *UpdateTemplateRequest) SetPageList(v TemplatePageListInput) {
+	o.PageList.Set(&v)
+}
+// SetPageListNil sets the value for PageList to be an explicit nil
+func (o *UpdateTemplateRequest) SetPageListNil() {
+	o.PageList.Set(nil)
+}
+
+// UnsetPageList ensures that no value is present for PageList, not even an explicit nil
+func (o *UpdateTemplateRequest) UnsetPageList() {
+	o.PageList.Unset()
 }
 
 // GetAddSignatureRequestSubmissionIdFooters returns the AddSignatureRequestSubmissionIdFooters field value if set, zero value otherwise.
@@ -1986,6 +2034,70 @@ func (o *UpdateTemplateRequest) SetHtmlEscapeData(v bool) {
 	o.HtmlEscapeData = &v
 }
 
+// GetMarkdown returns the Markdown field value if set, zero value otherwise.
+func (o *UpdateTemplateRequest) GetMarkdown() bool {
+	if o == nil || IsNil(o.Markdown) {
+		var ret bool
+		return ret
+	}
+	return *o.Markdown
+}
+
+// GetMarkdownOk returns a tuple with the Markdown field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateTemplateRequest) GetMarkdownOk() (*bool, bool) {
+	if o == nil || IsNil(o.Markdown) {
+		return nil, false
+	}
+	return o.Markdown, true
+}
+
+// HasMarkdown returns a boolean if a field has been set.
+func (o *UpdateTemplateRequest) HasMarkdown() bool {
+	if o != nil && !IsNil(o.Markdown) {
+		return true
+	}
+
+	return false
+}
+
+// SetMarkdown gets a reference to the given bool and assigns it to the Markdown field.
+func (o *UpdateTemplateRequest) SetMarkdown(v bool) {
+	o.Markdown = &v
+}
+
+// GetHtmlEngine returns the HtmlEngine field value if set, zero value otherwise.
+func (o *UpdateTemplateRequest) GetHtmlEngine() TemplateHTMLEngine {
+	if o == nil || IsNil(o.HtmlEngine) {
+		var ret TemplateHTMLEngine
+		return ret
+	}
+	return *o.HtmlEngine
+}
+
+// GetHtmlEngineOk returns a tuple with the HtmlEngine field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateTemplateRequest) GetHtmlEngineOk() (*TemplateHTMLEngine, bool) {
+	if o == nil || IsNil(o.HtmlEngine) {
+		return nil, false
+	}
+	return o.HtmlEngine, true
+}
+
+// HasHtmlEngine returns a boolean if a field has been set.
+func (o *UpdateTemplateRequest) HasHtmlEngine() bool {
+	if o != nil && !IsNil(o.HtmlEngine) {
+		return true
+	}
+
+	return false
+}
+
+// SetHtmlEngine gets a reference to the given TemplateHTMLEngine and assigns it to the HtmlEngine field.
+func (o *UpdateTemplateRequest) SetHtmlEngine(v TemplateHTMLEngine) {
+	o.HtmlEngine = &v
+}
+
 // GetLayout returns the Layout field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *UpdateTemplateRequest) GetLayout() map[string]interface{} {
 	if o == nil {
@@ -2107,6 +2219,9 @@ func (o UpdateTemplateRequest) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.Locked) {
 		toSerialize["locked"] = o.Locked
+	}
+	if o.PageList.IsSet() {
+		toSerialize["page_list"] = o.PageList.Get()
 	}
 	if !IsNil(o.AddSignatureRequestSubmissionIdFooters) {
 		toSerialize["add_signature_request_submission_id_footers"] = o.AddSignatureRequestSubmissionIdFooters
@@ -2249,6 +2364,12 @@ func (o UpdateTemplateRequest) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.HtmlEscapeData) {
 		toSerialize["html_escape_data"] = o.HtmlEscapeData
 	}
+	if !IsNil(o.Markdown) {
+		toSerialize["markdown"] = o.Markdown
+	}
+	if !IsNil(o.HtmlEngine) {
+		toSerialize["html_engine"] = o.HtmlEngine
+	}
 	if o.Layout != nil {
 		toSerialize["layout"] = o.Layout
 	}
@@ -2285,6 +2406,7 @@ func (o *UpdateTemplateRequest) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "output_format")
 		delete(additionalProperties, "parent_folder_id")
 		delete(additionalProperties, "locked")
+		delete(additionalProperties, "page_list")
 		delete(additionalProperties, "add_signature_request_submission_id_footers")
 		delete(additionalProperties, "ai_field_naming_language")
 		delete(additionalProperties, "allow_additional_properties")
@@ -2332,6 +2454,8 @@ func (o *UpdateTemplateRequest) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "footer_html")
 		delete(additionalProperties, "html_engine_options")
 		delete(additionalProperties, "html_escape_data")
+		delete(additionalProperties, "markdown")
+		delete(additionalProperties, "html_engine")
 		delete(additionalProperties, "layout")
 		delete(additionalProperties, "override_account_expiry")
 		delete(additionalProperties, "sync_fields")

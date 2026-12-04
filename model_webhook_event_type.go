@@ -30,6 +30,8 @@ const (
 	WEBHOOKEVENTTYPE_SIGNATURE_REQUEST_EMAIL_BOUNCED WebhookEventType = "signature_request.email_bounced"
 	WEBHOOKEVENTTYPE_COMBINED_PDF_PROCESSED WebhookEventType = "combined_pdf.processed"
 	WEBHOOKEVENTTYPE_COMBINED_PDF_FAILED WebhookEventType = "combined_pdf.failed"
+	WEBHOOKEVENTTYPE_JOB_PROCESSED WebhookEventType = "job.processed"
+	WEBHOOKEVENTTYPE_JOB_FAILED WebhookEventType = "job.failed"
 	WEBHOOKEVENTTYPE_SUBMISSION_BATCH_PROCESSED WebhookEventType = "submission_batch.processed"
 	WEBHOOKEVENTTYPE_SUBMISSION_BATCH_FAILED WebhookEventType = "submission_batch.failed"
 	WEBHOOKEVENTTYPE_SUBMISSION_CREATED WebhookEventType = "submission.created"
@@ -37,6 +39,7 @@ const (
 	WEBHOOKEVENTTYPE_SUBMISSION_EXPIRED WebhookEventType = "submission.expired"
 	WEBHOOKEVENTTYPE_SIGNATURE_REQUEST_UPDATED WebhookEventType = "signature_request.updated"
 	WEBHOOKEVENTTYPE_COMBINED_PDF_EXPIRED WebhookEventType = "combined_pdf.expired"
+	WEBHOOKEVENTTYPE_JOB_EXPIRED WebhookEventType = "job.expired"
 	WEBHOOKEVENTTYPE_TEMPLATE_CREATED WebhookEventType = "template.created"
 	WEBHOOKEVENTTYPE_TEMPLATE_UPDATED WebhookEventType = "template.updated"
 	WEBHOOKEVENTTYPE_TEMPLATE_DELETED WebhookEventType = "template.deleted"
@@ -61,6 +64,8 @@ var AllowedWebhookEventTypeEnumValues = []WebhookEventType{
 	"signature_request.email_bounced",
 	"combined_pdf.processed",
 	"combined_pdf.failed",
+	"job.processed",
+	"job.failed",
 	"submission_batch.processed",
 	"submission_batch.failed",
 	"submission.created",
@@ -68,6 +73,7 @@ var AllowedWebhookEventTypeEnumValues = []WebhookEventType{
 	"submission.expired",
 	"signature_request.updated",
 	"combined_pdf.expired",
+	"job.expired",
 	"template.created",
 	"template.updated",
 	"template.deleted",

@@ -20,7 +20,7 @@ var _ MappedNullable = &AskSupportHelpRequest{}
 
 // AskSupportHelpRequest A question about DocSpring. Never include secrets, credentials or your users' data.
 type AskSupportHelpRequest struct {
-	// What you want to know, in a sentence or two. For a follow-up question, include what was asked and answered before that matters to it: each request is answered by itself.
+	// What you want to know, in a sentence or two. For a follow-up, send the questions and answers so far as `conversation`.
 	Question string `json:"question"`
 	// The API operation, MCP tool or CLI command involved, if any.
 	Tool *string `json:"tool,omitempty"`

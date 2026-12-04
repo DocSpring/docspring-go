@@ -13,7 +13,7 @@ pull requests are welcome.
 Outside Go code, the [DocSpring CLI](https://docspring.com/docs/cli/) calls the same API from a terminal or a
 shell script, and the [MCP server](https://docspring.com/docs/mcp/) connects AI assistants to your account.
 
-Version 4.8.0. Requires Go 1.23 or later.
+Version 4.9.0. Requires Go 1.23 or later.
 
 ## Install and configure
 
@@ -88,8 +88,10 @@ Go code for every method.
 
 | Method | Description |
 | ------ | ----------- |
+| [`AddPageNumbers`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#addpagenumbers) | Add page numbers |
 | [`AddTemplateFields`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#addtemplatefields) | Add fields to a template |
 | [`AskSupportHelp`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#asksupporthelp) | Ask for help |
+| [`CompressPdf`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#compresspdf) | Compress a PDF |
 | [`CopyTemplate`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#copytemplate) | Copy a template |
 | [`CreateAccountEmailAction`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#createaccountemailaction) | Create an account email action |
 | [`CreateCombinedPdf`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#createcombinedpdf) | Combine PDFs |
@@ -104,16 +106,21 @@ Go code for every method.
 | [`CreateTemplate`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#createtemplate) | Create a template |
 | [`CreateTemplatePreview`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#createtemplatepreview) | Preview a template with data |
 | [`CreateWebhook`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#createwebhook) | Create a webhook |
+| [`DecryptPdf`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#decryptpdf) | Decrypt a PDF |
 | [`DeleteAccountEmailAction`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#deleteaccountemailaction) | Delete an account email action |
 | [`DeleteCustomFile`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#deletecustomfile) | Delete a custom file |
 | [`DeleteEmailAction`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#deleteemailaction) | Delete an email action |
 | [`DeleteEmailActionCustomization`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#deleteemailactioncustomization) | Reset an account email action's customization |
 | [`DeleteEmailDomain`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#deleteemaildomain) | Remove an email domain |
 | [`DeleteFolder`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#deletefolder) | Delete a folder |
+| [`DeleteJob`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#deletejob) | Delete a job |
 | [`DeleteTemplate`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#deletetemplate) | Delete a template |
 | [`DeleteWebhook`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#deletewebhook) | Delete a webhook |
+| [`EncryptPdf`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#encryptpdf) | Encrypt a PDF |
 | [`ExpireCombinedPdf`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#expirecombinedpdf) | Expire a combined PDF |
 | [`ExpireSubmission`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#expiresubmission) | Expire a submission |
+| [`ExtractPages`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#extractpages) | Extract pages from a PDF |
+| [`FlattenPdf`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#flattenpdf) | Flatten a PDF |
 | [`GenerateSubmissionFiles`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#generatesubmissionfiles) | Generate more files |
 | [`GenerateSubmissionPreview`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#generatesubmissionpreview) | Generate a preview PDF |
 | [`GetAccountEmailAction`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#getaccountemailaction) | Get an account email action |
@@ -122,6 +129,7 @@ Go code for every method.
 | [`GetEmailAction`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#getemailaction) | Get an email action |
 | [`GetEmailDomain`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#getemaildomain) | Get an email domain |
 | [`GetFolder`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#getfolder) | Get a folder |
+| [`GetJob`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#getjob) | Get a job |
 | [`GetPresignUrl`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#getpresignurl) | Get a presigned URL to upload a file |
 | [`GetSignatureRequest`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#getsignaturerequest) | Get a signature request |
 | [`GetSubmission`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#getsubmission) | Get a submission |
@@ -135,30 +143,38 @@ Go code for every method.
 | [`GetTemplatePreview`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#gettemplatepreview) | Get a template preview |
 | [`GetTemplateSchema`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#gettemplateschema) | Get the JSON Schema of a template's submission data |
 | [`GetWebhook`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#getwebhook) | Get a webhook |
+| [`HtmlToPdf`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#htmltopdf) | Convert HTML to a PDF |
+| [`ImagesToPdf`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#imagestopdf) | Convert images to a PDF |
 | [`ListAccountEmailActions`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#listaccountemailactions) | List account email actions |
 | [`ListCombinedPdfs`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#listcombinedpdfs) | List combined PDFs |
 | [`ListCustomFiles`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#listcustomfiles) | List custom files |
 | [`ListEmailActions`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#listemailactions) | List email actions |
 | [`ListEmailDomains`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#listemaildomains) | List email domains |
 | [`ListFolders`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#listfolders) | List folders |
+| [`ListJobs`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#listjobs) | List jobs |
 | [`ListSubmissions`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#listsubmissions) | List submissions |
 | [`ListSupportTickets`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#listsupporttickets) | List support tickets |
 | [`ListTemplateFields`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#listtemplatefields) | List a template's fields |
 | [`ListTemplates`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#listtemplates) | List templates |
 | [`ListTemplateSubmissions`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#listtemplatesubmissions) | List a template's submissions |
 | [`ListWebhooks`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#listwebhooks) | List webhooks |
+| [`MarkdownToPdf`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#markdowntopdf) | Convert Markdown to a PDF |
 | [`MoveFolder`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#movefolder) | Move a folder |
 | [`MoveTemplate`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#movetemplate) | Move a template to a folder |
 | [`OpenSupportTicket`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#opensupportticket) | Open a support ticket |
+| [`PdfToImages`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#pdftoimages) | Render PDF pages as images |
+| [`PdfToText`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#pdftotext) | Extract text from a PDF |
 | [`PublishTemplateVersion`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#publishtemplateversion) | Publish a template version |
 | [`RemoveTemplateFields`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#removetemplatefields) | Remove fields from a template |
 | [`RenameFolder`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#renamefolder) | Rename a folder |
 | [`ReorderTemplateFields`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#reordertemplatefields) | Reorder a template's fields |
 | [`ReplyToSupportTicket`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#replytosupportticket) | Reply to a support ticket |
 | [`RestoreTemplateVersion`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#restoretemplateversion) | Restore a template version |
+| [`RotatePages`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#rotatepages) | Rotate pages |
 | [`SendAccountEmailActionTestEmail`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#sendaccountemailactiontestemail) | Send a test email for an account email action |
 | [`SendEmailActionTestEmail`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#sendemailactiontestemail) | Send a test email |
 | [`SendSupportFeedback`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#sendsupportfeedback) | Send feedback |
+| [`SplitPdf`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#splitpdf) | Split a PDF |
 | [`TestAuthentication`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#testauthentication) | Test authentication |
 | [`UpdateAccountEmailAction`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#updateaccountemailaction) | Update an account email action |
 | [`UpdateEmailAction`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#updateemailaction) | Update an email action |
@@ -172,6 +188,7 @@ Go code for every method.
 | [`UploadTemplateDocument`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#uploadtemplatedocument) | Replace a template's document with an uploaded file |
 | [`ValidateSubmission`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#validatesubmission) | Check a submission without creating it |
 | [`VerifyEmailDomain`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#verifyemaildomain) | Verify an email domain |
+| [`WatermarkPdf`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#watermarkpdf) | Watermark a PDF |
 
 ## Errors
 

@@ -9,6 +9,7 @@ Name | Type | Description | Notes
 **OutputFormat** | Pointer to [**OutputFormat**](OutputFormat.md) | What each submission makes unless its request sets `output_formats`: `docx` (a Word document), `odt` (an OpenDocument file, converted from the Word document) or `pdf`. A Word template's is chosen when it's created; other templates always make PDFs. A Word template that encrypts its PDFs makes PDFs, because Word documents and OpenDocument files can't be password-protected. | [optional] 
 **ParentFolderId** | Pointer to **NullableString** | The ID of the folder the template is in. Null for a template at the root. Setting it moves the template and all of its published versions. | [optional] 
 **Locked** | Pointer to **bool** | A locked template can't be changed or deleted until it's unlocked (`locked` can always be changed). | [optional] 
+**PageList** | Pointer to [**NullableTemplatePageListInput**](TemplatePageListInput.md) | A PDF template's pages in the order its generated PDFs have them, when they've been reordered or deleted, or blank pages added (the Pages tab in the template editor). Null when generated PDFs have the PDF's pages in order, and for other templates. Setting it to null puts the PDF's pages back in order and removes the blank pages. Replacing the PDF resets it. Fields stay on their pages: a deleted page's fields are kept, and left out of the template's fields, its schema and generated PDFs until the page is back. A blank page with fields can be deleted (left out of `pages`), but not removed from `blank_pages`. | [optional] 
 **AddSignatureRequestSubmissionIdFooters** | Pointer to **bool** | Print the submission ID in the footer of each page of PDFs signed through signature requests. | [optional] 
 **AiFieldNamingLanguage** | Pointer to [**AiFieldNamingLanguage**](AiFieldNamingLanguage.md) | The language AI field setup names fields in: `auto` uses the form's language when it's written in the Latin alphabet without accents, and English otherwise; `english` always uses English; `form_language` uses the form's language and script. New templates take it from your account's template settings. Null for HTML templates. | [optional] 
 **AllowAdditionalProperties** | Pointer to **bool** | Accept submission data with properties that aren't fields of the template. | [optional] 
@@ -55,7 +56,9 @@ Name | Type | Description | Notes
 **HeaderHtml** | Pointer to **NullableString** | The HTML printed at the top of each page of an HTML template. | [optional] 
 **FooterHtml** | Pointer to **NullableString** | The HTML printed at the bottom of each page of an HTML template. | [optional] 
 **HtmlEngineOptions** | Pointer to [**NullableHtmlEngineOptionsInput**](HtmlEngineOptionsInput.md) | Null resets the options to their defaults. | [optional] 
-**HtmlEscapeData** | Pointer to **bool** | Whether an HTML template HTML-escapes the values it prints. When true, `{{ value }}` prints a value as text, so a `&lt;` or `&amp;` in it is printed as that character, and `{{ value | raw }}` prints a value as HTML. New HTML templates default to true. Templates created before October 2026, or with API v1, default to false, which prints every value as HTML. Null for other templates. | [optional] 
+**HtmlEscapeData** | Pointer to **bool** | Whether an HTML template HTML-escapes the values it prints. When true, `{{ value }}` prints a value as text, so a `&lt;` or `&amp;` in it is printed as that character, and `{{ value | raw }}` prints a value as HTML. New HTML templates default to true. Templates created before October 2026, or with API v1 (except Markdown templates), default to false, which prints every value as HTML. Null for other templates. | [optional] 
+**Markdown** | Pointer to **bool** | Whether an HTML template's `html` is Markdown: GitHub Flavored Markdown, which can also hold HTML. DocSpring renders its Liquid, then converts it to HTML, and values it prints are never read as Markdown. The header and footer HTML stay HTML. A Markdown template created without `scss` gets DocSpring's Markdown stylesheet. Defaults to false. Null for other templates. | [optional] 
+**HtmlEngine** | Pointer to [**TemplateHTMLEngine**](TemplateHTMLEngine.md) | What renders an HTML template's PDFs: `standard` (DocSpring's own renderer, much faster, and its previews follow your changes in the template editor) or `chromium` (headless Chrome, for JavaScript and the CSS that `standard` doesn't support). New HTML templates use your account's default for new templates of their kind, Markdown or not (`standard` unless your account chose `chromium`). Null for other templates. | [optional] 
 **Layout** | Pointer to **map[string]interface{}** | A page design's layout: its page setup, its sections and the elements placed in them, in the Page Designer layout format (https://docspring.com/docs/page-designer/layout-format/). Its JSON Schema is at https://docspring.com/schemas/page-designer/layout.v1.json. Null for other templates. Setting it replaces the whole layout, and DocSpring adds a field for each value it reads. Left out when a page design is created, it starts with an empty page. | [optional] 
 **OverrideAccountExpiry** | Pointer to **bool** | Whether the template's own expiry (`expire_submissions`, `expire_after` and `expiration_interval`) decides when all its submissions are deleted, with or without signature requests, including keeping them until you delete them. When false, the account's expiry settings do. Turning `expire_submissions` on also turns this on, unless the same request sets it, and so does creating a template with `expire_submissions` on or off. | [optional] 
 **SyncFields** | Pointer to **bool** | Add a field for each value the template's code or layout reads for the first time, with a type worked out from how it's used. Existing fields keep their settings, and a field you deleted while the code still read the value stays deleted. Default true. Set it to false to manage the fields yourself with the fields endpoints: a form field whose field isn't on the template then fails its submissions and previews. Only for HTML templates and page designs: a Word template takes it with its document, in PUT /templates/{template_id}/document or PUT /templates/{template_id}/document/upload. | [optional] 
@@ -224,6 +227,41 @@ SetLocked sets Locked field to given value.
 
 HasLocked returns a boolean if a field has been set.
 
+### GetPageList
+
+`func (o *UpdateTemplateRequest) GetPageList() TemplatePageListInput`
+
+GetPageList returns the PageList field if non-nil, zero value otherwise.
+
+### GetPageListOk
+
+`func (o *UpdateTemplateRequest) GetPageListOk() (*TemplatePageListInput, bool)`
+
+GetPageListOk returns a tuple with the PageList field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetPageList
+
+`func (o *UpdateTemplateRequest) SetPageList(v TemplatePageListInput)`
+
+SetPageList sets PageList field to given value.
+
+### HasPageList
+
+`func (o *UpdateTemplateRequest) HasPageList() bool`
+
+HasPageList returns a boolean if a field has been set.
+
+### SetPageListNil
+
+`func (o *UpdateTemplateRequest) SetPageListNil(b bool)`
+
+ SetPageListNil sets the value for PageList to be an explicit nil
+
+### UnsetPageList
+`func (o *UpdateTemplateRequest) UnsetPageList()`
+
+UnsetPageList ensures that no value is present for PageList, not even an explicit nil
 ### GetAddSignatureRequestSubmissionIdFooters
 
 `func (o *UpdateTemplateRequest) GetAddSignatureRequestSubmissionIdFooters() bool`
@@ -1558,6 +1596,56 @@ SetHtmlEscapeData sets HtmlEscapeData field to given value.
 `func (o *UpdateTemplateRequest) HasHtmlEscapeData() bool`
 
 HasHtmlEscapeData returns a boolean if a field has been set.
+
+### GetMarkdown
+
+`func (o *UpdateTemplateRequest) GetMarkdown() bool`
+
+GetMarkdown returns the Markdown field if non-nil, zero value otherwise.
+
+### GetMarkdownOk
+
+`func (o *UpdateTemplateRequest) GetMarkdownOk() (*bool, bool)`
+
+GetMarkdownOk returns a tuple with the Markdown field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetMarkdown
+
+`func (o *UpdateTemplateRequest) SetMarkdown(v bool)`
+
+SetMarkdown sets Markdown field to given value.
+
+### HasMarkdown
+
+`func (o *UpdateTemplateRequest) HasMarkdown() bool`
+
+HasMarkdown returns a boolean if a field has been set.
+
+### GetHtmlEngine
+
+`func (o *UpdateTemplateRequest) GetHtmlEngine() TemplateHTMLEngine`
+
+GetHtmlEngine returns the HtmlEngine field if non-nil, zero value otherwise.
+
+### GetHtmlEngineOk
+
+`func (o *UpdateTemplateRequest) GetHtmlEngineOk() (*TemplateHTMLEngine, bool)`
+
+GetHtmlEngineOk returns a tuple with the HtmlEngine field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetHtmlEngine
+
+`func (o *UpdateTemplateRequest) SetHtmlEngine(v TemplateHTMLEngine)`
+
+SetHtmlEngine sets HtmlEngine field to given value.
+
+### HasHtmlEngine
+
+`func (o *UpdateTemplateRequest) HasHtmlEngine() bool`
+
+HasHtmlEngine returns a boolean if a field has been set.
 
 ### GetLayout
 

@@ -19,6 +19,7 @@ Name | Type | Description | Notes
 **LastChangedAt** | **NullableTime** | When the draft was last changed. | 
 **CreatedAt** | **time.Time** | When the template was created. | 
 **UpdatedAt** | **time.Time** | When the template was last updated. | 
+**PageList** | [**NullableTemplatePageList**](TemplatePageList.md) | A PDF template's pages in the order its generated PDFs have them, when they've been reordered or deleted, or blank pages added (the Pages tab in the template editor). Null when generated PDFs have the PDF's pages in order, and for other templates. Setting it to null puts the PDF's pages back in order and removes the blank pages. Replacing the PDF resets it. Fields stay on their pages: a deleted page's fields are kept, and left out of the template's fields, its schema and generated PDFs until the page is back. A blank page with fields can be deleted (left out of `pages`), but not removed from `blank_pages`. | 
 **Version** | **NullableString** | The published version this is, such as `1.2.0`. Null for the draft. | 
 **AddSignatureRequestSubmissionIdFooters** | **bool** | Print the submission ID in the footer of each page of PDFs signed through signature requests. | 
 **AiFieldNamingLanguage** | [**NullableAiFieldNamingLanguage**](AiFieldNamingLanguage.md) | The language AI field setup names fields in: `auto` uses the form's language when it's written in the Latin alphabet without accents, and English otherwise; `english` always uses English; `form_language` uses the form's language and script. New templates take it from your account's template settings. Null for HTML templates. | 
@@ -67,7 +68,9 @@ Name | Type | Description | Notes
 **HeaderHtml** | **NullableString** | The HTML printed at the top of each page of an HTML template. | 
 **FooterHtml** | **NullableString** | The HTML printed at the bottom of each page of an HTML template. | 
 **HtmlEngineOptions** | [**NullableHtmlEngineOptions**](HtmlEngineOptions.md) | How an HTML template's PDFs are printed. Null for other templates. Setting it replaces the whole object: options left out use their defaults. | 
-**HtmlEscapeData** | **NullableBool** | Whether an HTML template HTML-escapes the values it prints. When true, `{{ value }}` prints a value as text, so a `&lt;` or `&amp;` in it is printed as that character, and `{{ value | raw }}` prints a value as HTML. New HTML templates default to true. Templates created before October 2026, or with API v1, default to false, which prints every value as HTML. Null for other templates. | 
+**HtmlEscapeData** | **NullableBool** | Whether an HTML template HTML-escapes the values it prints. When true, `{{ value }}` prints a value as text, so a `&lt;` or `&amp;` in it is printed as that character, and `{{ value | raw }}` prints a value as HTML. New HTML templates default to true. Templates created before October 2026, or with API v1 (except Markdown templates), default to false, which prints every value as HTML. Null for other templates. | 
+**Markdown** | **NullableBool** | Whether an HTML template's `html` is Markdown: GitHub Flavored Markdown, which can also hold HTML. DocSpring renders its Liquid, then converts it to HTML, and values it prints are never read as Markdown. The header and footer HTML stay HTML. A Markdown template created without `scss` gets DocSpring's Markdown stylesheet. Defaults to false. Null for other templates. | 
+**HtmlEngine** | [**NullableTemplateHTMLEngine**](TemplateHTMLEngine.md) | What renders an HTML template's PDFs: `standard` (DocSpring's own renderer, much faster, and its previews follow your changes in the template editor) or `chromium` (headless Chrome, for JavaScript and the CSS that `standard` doesn't support). New HTML templates use your account's default for new templates of their kind, Markdown or not (`standard` unless your account chose `chromium`). Null for other templates. | 
 **Layout** | **map[string]interface{}** | A page design's layout: its page setup, its sections and the elements placed in them, in the Page Designer layout format (https://docspring.com/docs/page-designer/layout-format/). Its JSON Schema is at https://docspring.com/schemas/page-designer/layout.v1.json. Null for other templates. Setting it replaces the whole layout, and DocSpring adds a field for each value it reads. Left out when a page design is created, it starts with an empty page. | 
 **EmbedEditToken** | **NullableString** | The token that opens the template in the embedded template editor. | 
 **Versions** | [**[]TemplateVersion**](TemplateVersion.md) | The template's published versions, newest first (up to 100). | 
@@ -77,7 +80,7 @@ Name | Type | Description | Notes
 
 ### NewTemplate
 
-`func NewTemplate(id string, name NullableString, description NullableString, templateType TemplateType, outputFormat OutputFormat, ready bool, document NullableTemplateDocument, parentFolderId NullableString, path string, latestVersion NullableString, versionPublishedAt NullableTime, locked bool, lastChangedAt NullableTime, createdAt time.Time, updatedAt time.Time, version NullableString, addSignatureRequestSubmissionIdFooters bool, aiFieldNamingLanguage NullableAiFieldNamingLanguage, allowAdditionalProperties bool, allowSkippingOptionalFields bool, continueBeforeOptionalFields bool, defaultFormMode TemplateFormMode, editableSubmissions bool, embedDomains []string, embedEditAllowSettings bool, embedEditAllowVersioning bool, embedEditAllowDocumentReplacement bool, encryptPdfs bool, hasEncryptPdfsPassword bool, expireSubmissions bool, expireAfter int32, expirationInterval ExpirationInterval, mergeAuditTrailPdf bool, parseDatesUsingTemplateDateFormat bool, publicSubmissions bool, publicWebForm bool, redirectUrl NullableString, signatureRequestEmailAttachments NullableSignatureRequestEmailAttachments, signatureRequestFromAddress NullableString, signatureRequestIncludeSigningToken bool, signatureRequestFromName NullableString, signatureRequestNotificationEmails []string, signatureRequestReplyTo NullableString, signatureRequestSigningUrl NullableString, successTitle NullableString, successMessage NullableString, showFillAgainButton bool, formSectionsInOrder bool, hasSlackWebhookUrl bool, lastChangedBy NullableTemplateActor, defaults TemplateDefaults, fieldDependencies []TemplateFieldDependency, fieldGroups []FieldGroup, formSections []TemplateFormSection, signerRoles []TemplateSignerRole, signatureRequestCc []string, predefinedFields []PredefinedField, predefinedFieldsSampleData map[string]interface{}, html NullableString, scss NullableString, headerHtml NullableString, footerHtml NullableString, htmlEngineOptions NullableHtmlEngineOptions, htmlEscapeData NullableBool, layout map[string]interface{}, embedEditToken NullableString, versions []TemplateVersion, overrideAccountExpiry bool, ) *Template`
+`func NewTemplate(id string, name NullableString, description NullableString, templateType TemplateType, outputFormat OutputFormat, ready bool, document NullableTemplateDocument, parentFolderId NullableString, path string, latestVersion NullableString, versionPublishedAt NullableTime, locked bool, lastChangedAt NullableTime, createdAt time.Time, updatedAt time.Time, pageList NullableTemplatePageList, version NullableString, addSignatureRequestSubmissionIdFooters bool, aiFieldNamingLanguage NullableAiFieldNamingLanguage, allowAdditionalProperties bool, allowSkippingOptionalFields bool, continueBeforeOptionalFields bool, defaultFormMode TemplateFormMode, editableSubmissions bool, embedDomains []string, embedEditAllowSettings bool, embedEditAllowVersioning bool, embedEditAllowDocumentReplacement bool, encryptPdfs bool, hasEncryptPdfsPassword bool, expireSubmissions bool, expireAfter int32, expirationInterval ExpirationInterval, mergeAuditTrailPdf bool, parseDatesUsingTemplateDateFormat bool, publicSubmissions bool, publicWebForm bool, redirectUrl NullableString, signatureRequestEmailAttachments NullableSignatureRequestEmailAttachments, signatureRequestFromAddress NullableString, signatureRequestIncludeSigningToken bool, signatureRequestFromName NullableString, signatureRequestNotificationEmails []string, signatureRequestReplyTo NullableString, signatureRequestSigningUrl NullableString, successTitle NullableString, successMessage NullableString, showFillAgainButton bool, formSectionsInOrder bool, hasSlackWebhookUrl bool, lastChangedBy NullableTemplateActor, defaults TemplateDefaults, fieldDependencies []TemplateFieldDependency, fieldGroups []FieldGroup, formSections []TemplateFormSection, signerRoles []TemplateSignerRole, signatureRequestCc []string, predefinedFields []PredefinedField, predefinedFieldsSampleData map[string]interface{}, html NullableString, scss NullableString, headerHtml NullableString, footerHtml NullableString, htmlEngineOptions NullableHtmlEngineOptions, htmlEscapeData NullableBool, markdown NullableBool, htmlEngine NullableTemplateHTMLEngine, layout map[string]interface{}, embedEditToken NullableString, versions []TemplateVersion, overrideAccountExpiry bool, ) *Template`
 
 NewTemplate instantiates a new Template object
 This constructor will assign default values to properties that have it defined,
@@ -462,6 +465,36 @@ and a boolean to check if the value has been set.
 SetUpdatedAt sets UpdatedAt field to given value.
 
 
+### GetPageList
+
+`func (o *Template) GetPageList() TemplatePageList`
+
+GetPageList returns the PageList field if non-nil, zero value otherwise.
+
+### GetPageListOk
+
+`func (o *Template) GetPageListOk() (*TemplatePageList, bool)`
+
+GetPageListOk returns a tuple with the PageList field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetPageList
+
+`func (o *Template) SetPageList(v TemplatePageList)`
+
+SetPageList sets PageList field to given value.
+
+
+### SetPageListNil
+
+`func (o *Template) SetPageListNil(b bool)`
+
+ SetPageListNil sets the value for PageList to be an explicit nil
+
+### UnsetPageList
+`func (o *Template) UnsetPageList()`
+
+UnsetPageList ensures that no value is present for PageList, not even an explicit nil
 ### GetVersion
 
 `func (o *Template) GetVersion() string`
@@ -1622,6 +1655,66 @@ SetHtmlEscapeData sets HtmlEscapeData field to given value.
 `func (o *Template) UnsetHtmlEscapeData()`
 
 UnsetHtmlEscapeData ensures that no value is present for HtmlEscapeData, not even an explicit nil
+### GetMarkdown
+
+`func (o *Template) GetMarkdown() bool`
+
+GetMarkdown returns the Markdown field if non-nil, zero value otherwise.
+
+### GetMarkdownOk
+
+`func (o *Template) GetMarkdownOk() (*bool, bool)`
+
+GetMarkdownOk returns a tuple with the Markdown field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetMarkdown
+
+`func (o *Template) SetMarkdown(v bool)`
+
+SetMarkdown sets Markdown field to given value.
+
+
+### SetMarkdownNil
+
+`func (o *Template) SetMarkdownNil(b bool)`
+
+ SetMarkdownNil sets the value for Markdown to be an explicit nil
+
+### UnsetMarkdown
+`func (o *Template) UnsetMarkdown()`
+
+UnsetMarkdown ensures that no value is present for Markdown, not even an explicit nil
+### GetHtmlEngine
+
+`func (o *Template) GetHtmlEngine() TemplateHTMLEngine`
+
+GetHtmlEngine returns the HtmlEngine field if non-nil, zero value otherwise.
+
+### GetHtmlEngineOk
+
+`func (o *Template) GetHtmlEngineOk() (*TemplateHTMLEngine, bool)`
+
+GetHtmlEngineOk returns a tuple with the HtmlEngine field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetHtmlEngine
+
+`func (o *Template) SetHtmlEngine(v TemplateHTMLEngine)`
+
+SetHtmlEngine sets HtmlEngine field to given value.
+
+
+### SetHtmlEngineNil
+
+`func (o *Template) SetHtmlEngineNil(b bool)`
+
+ SetHtmlEngineNil sets the value for HtmlEngine to be an explicit nil
+
+### UnsetHtmlEngine
+`func (o *Template) UnsetHtmlEngine()`
+
+UnsetHtmlEngine ensures that no value is present for HtmlEngine, not even an explicit nil
 ### GetLayout
 
 `func (o *Template) GetLayout() map[string]interface{}`
