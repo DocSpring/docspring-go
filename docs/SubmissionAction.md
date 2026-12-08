@@ -4,19 +4,21 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Id** | **string** | The upload's ID. | 
+**Id** | **string** | The ID of the upload, email or Slack message. | 
 **IntegrationId** | **NullableString** | The ID of the account integration it used. | 
-**EmailActionId** | **NullableString** | The ID of the email action that sent the email. Null for an upload, or once the email action is deleted. | 
-**State** | [**SubmissionActionState**](SubmissionActionState.md) | `pending` until the upload or email has run, then `processed`. `failed`: your storage or the email service rejected it. `error`: it failed in DocSpring. | 
-**ActionType** | [**SubmissionActionType**](SubmissionActionType.md) | The kind of storage, such as `aws_s3_upload` for an S3 bucket, or `email` for an email action's email. | 
-**ResultData** | **map[string]interface{}** | Where the PDF was uploaded, such as the S3 bucket and key. For an email: its `subject`, `recipients`, each with its `address`, `kind` (`to`, `cc` or `bcc`), `source`, `field` or `metadata` when the address came from one, and `status` (`sent`, `delivered`, `bounced`, `complained`, `skipped` and others), `sent_at`, `delivery`, and `files` (the files it sent: `pdf`, `docx`, `odt`). An email whose submission didn't meet the email action's `send_when` conditions has only `skipped`, `conditions_not_met`, and its state is `processed`. An email whose submission made none of the files the email action sends has `skipped`, `no_files` and the action's `file_formats`, and its state is `processed` too. When the submission's data is left out (a batch, or a webhook without submission data), the subject and the addresses that came from fields or metadata are null. | 
-**ErrorMessage** | **NullableString** | Why the upload failed, when `state` is `failed` or `error`. | 
+**EmailActionId** | **NullableString** | The ID of the email action that sent the email. Null for an upload or a Slack message, or once the email action is deleted. | 
+**SlackNotificationId** | **NullableString** | The ID of the Slack notification that posted the message. Null for an upload or an email, or once the Slack notification is deleted. | 
+**Event** | **NullableString** | The event a Slack notification posted the message for, such as `submission.processed` or `signature_request.completed`. Null for an upload or an email. | 
+**State** | [**SubmissionActionState**](SubmissionActionState.md) | `pending` until the upload, email or Slack message has run, then `processed`. `failed`: your storage, the email service or Slack rejected it. `error`: it failed in DocSpring. | 
+**ActionType** | [**SubmissionActionType**](SubmissionActionType.md) | The kind of storage, such as `aws_s3_upload` for an S3 bucket, `email` for an email action's email, or `slack_webhook` for a Slack notification's message. | 
+**ResultData** | **map[string]interface{}** | Where the PDF was uploaded, such as the S3 bucket and key. For an email: its `subject`, `recipients`, each with its `address`, `kind` (`to`, `cc` or `bcc`), `source`, `field` or `metadata` when the address came from one, and `status` (`sent`, `delivered`, `bounced`, `complained`, `skipped` and others), `sent_at`, `delivery`, and `files` (the files it sent: `pdf`, `docx`, `odt`). An email whose submission didn't meet the email action's `send_when` conditions has only `skipped`, `conditions_not_met`, and its state is `processed`. An email whose submission made none of the files the email action sends has `skipped`, `no_files` and the action's `file_formats`, and its state is `processed` too. When the submission's data is left out (a batch, or a webhook without submission data), the subject and the addresses that came from fields or metadata are null. For a Slack message: the `message` that was posted and Slack's `response_code`, or `response_code` and `response_body` when Slack refused it, or only `skipped` when the Slack notification was deleted or turned off before the message was posted. The `message` is null when the submission's data is left out. | 
+**ErrorMessage** | **NullableString** | Why the upload, email or Slack message failed, when `state` is `failed` or `error`, or why a Slack message was skipped. | 
 
 ## Methods
 
 ### NewSubmissionAction
 
-`func NewSubmissionAction(id string, integrationId NullableString, emailActionId NullableString, state SubmissionActionState, actionType SubmissionActionType, resultData map[string]interface{}, errorMessage NullableString, ) *SubmissionAction`
+`func NewSubmissionAction(id string, integrationId NullableString, emailActionId NullableString, slackNotificationId NullableString, event NullableString, state SubmissionActionState, actionType SubmissionActionType, resultData map[string]interface{}, errorMessage NullableString, ) *SubmissionAction`
 
 NewSubmissionAction instantiates a new SubmissionAction object
 This constructor will assign default values to properties that have it defined,
@@ -111,6 +113,66 @@ SetEmailActionId sets EmailActionId field to given value.
 `func (o *SubmissionAction) UnsetEmailActionId()`
 
 UnsetEmailActionId ensures that no value is present for EmailActionId, not even an explicit nil
+### GetSlackNotificationId
+
+`func (o *SubmissionAction) GetSlackNotificationId() string`
+
+GetSlackNotificationId returns the SlackNotificationId field if non-nil, zero value otherwise.
+
+### GetSlackNotificationIdOk
+
+`func (o *SubmissionAction) GetSlackNotificationIdOk() (*string, bool)`
+
+GetSlackNotificationIdOk returns a tuple with the SlackNotificationId field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSlackNotificationId
+
+`func (o *SubmissionAction) SetSlackNotificationId(v string)`
+
+SetSlackNotificationId sets SlackNotificationId field to given value.
+
+
+### SetSlackNotificationIdNil
+
+`func (o *SubmissionAction) SetSlackNotificationIdNil(b bool)`
+
+ SetSlackNotificationIdNil sets the value for SlackNotificationId to be an explicit nil
+
+### UnsetSlackNotificationId
+`func (o *SubmissionAction) UnsetSlackNotificationId()`
+
+UnsetSlackNotificationId ensures that no value is present for SlackNotificationId, not even an explicit nil
+### GetEvent
+
+`func (o *SubmissionAction) GetEvent() string`
+
+GetEvent returns the Event field if non-nil, zero value otherwise.
+
+### GetEventOk
+
+`func (o *SubmissionAction) GetEventOk() (*string, bool)`
+
+GetEventOk returns a tuple with the Event field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetEvent
+
+`func (o *SubmissionAction) SetEvent(v string)`
+
+SetEvent sets Event field to given value.
+
+
+### SetEventNil
+
+`func (o *SubmissionAction) SetEventNil(b bool)`
+
+ SetEventNil sets the value for Event to be an explicit nil
+
+### UnsetEvent
+`func (o *SubmissionAction) UnsetEvent()`
+
+UnsetEvent ensures that no value is present for Event, not even an explicit nil
 ### GetState
 
 `func (o *SubmissionAction) GetState() SubmissionActionState`

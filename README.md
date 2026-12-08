@@ -13,7 +13,7 @@ pull requests are welcome.
 Outside Go code, the [DocSpring CLI](https://docspring.com/docs/cli/) calls the same API from a terminal or a
 shell script, and the [MCP server](https://docspring.com/docs/mcp/) connects AI assistants to your account.
 
-Version 4.9.0. Requires Go 1.23 or later.
+Version 4.10.0. Requires Go 1.23 or later.
 
 ## Install and configure
 
@@ -94,6 +94,7 @@ Go code for every method.
 | [`CompressPdf`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#compresspdf) | Compress a PDF |
 | [`CopyTemplate`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#copytemplate) | Copy a template |
 | [`CreateAccountEmailAction`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#createaccountemailaction) | Create an account email action |
+| [`CreateAccountSlackNotification`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#createaccountslacknotification) | Create an account Slack notification |
 | [`CreateCombinedPdf`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#createcombinedpdf) | Combine PDFs |
 | [`CreateCustomFileFromUpload`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#createcustomfilefromupload) | Create a custom file from an upload |
 | [`CreateEmailAction`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#createemailaction) | Create an email action |
@@ -101,6 +102,7 @@ Go code for every method.
 | [`CreateFolder`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#createfolder) | Create a folder |
 | [`CreateSignatureRequestEvent`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#createsignaturerequestevent) | Record a signature request event |
 | [`CreateSignatureRequestToken`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#createsignaturerequesttoken) | Create a signature request token |
+| [`CreateSlackNotification`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#createslacknotification) | Create a Slack notification |
 | [`CreateSubmission`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#createsubmission) | Generate a PDF |
 | [`CreateSubmissionBatch`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#createsubmissionbatch) | Generate PDFs in a batch |
 | [`CreateTemplate`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#createtemplate) | Create a template |
@@ -108,12 +110,15 @@ Go code for every method.
 | [`CreateWebhook`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#createwebhook) | Create a webhook |
 | [`DecryptPdf`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#decryptpdf) | Decrypt a PDF |
 | [`DeleteAccountEmailAction`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#deleteaccountemailaction) | Delete an account email action |
+| [`DeleteAccountSlackNotification`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#deleteaccountslacknotification) | Delete an account Slack notification |
 | [`DeleteCustomFile`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#deletecustomfile) | Delete a custom file |
 | [`DeleteEmailAction`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#deleteemailaction) | Delete an email action |
 | [`DeleteEmailActionCustomization`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#deleteemailactioncustomization) | Reset an account email action's customization |
 | [`DeleteEmailDomain`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#deleteemaildomain) | Remove an email domain |
 | [`DeleteFolder`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#deletefolder) | Delete a folder |
 | [`DeleteJob`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#deletejob) | Delete a job |
+| [`DeleteSlackNotification`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#deleteslacknotification) | Delete a Slack notification |
+| [`DeleteSlackNotificationCustomization`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#deleteslacknotificationcustomization) | Reset an account Slack notification's customization |
 | [`DeleteTemplate`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#deletetemplate) | Delete a template |
 | [`DeleteWebhook`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#deletewebhook) | Delete a webhook |
 | [`EncryptPdf`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#encryptpdf) | Encrypt a PDF |
@@ -124,6 +129,7 @@ Go code for every method.
 | [`GenerateSubmissionFiles`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#generatesubmissionfiles) | Generate more files |
 | [`GenerateSubmissionPreview`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#generatesubmissionpreview) | Generate a preview PDF |
 | [`GetAccountEmailAction`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#getaccountemailaction) | Get an account email action |
+| [`GetAccountSlackNotification`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#getaccountslacknotification) | Get an account Slack notification |
 | [`GetCombinedPdf`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#getcombinedpdf) | Get a combined PDF |
 | [`GetCustomFile`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#getcustomfile) | Get a custom file |
 | [`GetEmailAction`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#getemailaction) | Get an email action |
@@ -132,6 +138,7 @@ Go code for every method.
 | [`GetJob`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#getjob) | Get a job |
 | [`GetPresignUrl`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#getpresignurl) | Get a presigned URL to upload a file |
 | [`GetSignatureRequest`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#getsignaturerequest) | Get a signature request |
+| [`GetSlackNotification`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#getslacknotification) | Get a Slack notification |
 | [`GetSubmission`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#getsubmission) | Get a submission |
 | [`GetSubmissionBatch`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#getsubmissionbatch) | Get a batch |
 | [`GetSupportHelp`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#getsupporthelp) | Get a help request |
@@ -146,12 +153,14 @@ Go code for every method.
 | [`HtmlToPdf`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#htmltopdf) | Convert HTML to a PDF |
 | [`ImagesToPdf`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#imagestopdf) | Convert images to a PDF |
 | [`ListAccountEmailActions`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#listaccountemailactions) | List account email actions |
+| [`ListAccountSlackNotifications`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#listaccountslacknotifications) | List account Slack notifications |
 | [`ListCombinedPdfs`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#listcombinedpdfs) | List combined PDFs |
 | [`ListCustomFiles`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#listcustomfiles) | List custom files |
 | [`ListEmailActions`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#listemailactions) | List email actions |
 | [`ListEmailDomains`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#listemaildomains) | List email domains |
 | [`ListFolders`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#listfolders) | List folders |
 | [`ListJobs`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#listjobs) | List jobs |
+| [`ListSlackNotifications`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#listslacknotifications) | List Slack notifications |
 | [`ListSubmissions`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#listsubmissions) | List submissions |
 | [`ListSupportTickets`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#listsupporttickets) | List support tickets |
 | [`ListTemplateFields`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#listtemplatefields) | List a template's fields |
@@ -172,14 +181,19 @@ Go code for every method.
 | [`RestoreTemplateVersion`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#restoretemplateversion) | Restore a template version |
 | [`RotatePages`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#rotatepages) | Rotate pages |
 | [`SendAccountEmailActionTestEmail`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#sendaccountemailactiontestemail) | Send a test email for an account email action |
+| [`SendAccountSlackNotificationTestMessage`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#sendaccountslacknotificationtestmessage) | Send a test message for an account Slack notification |
 | [`SendEmailActionTestEmail`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#sendemailactiontestemail) | Send a test email |
+| [`SendSlackNotificationTestMessage`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#sendslacknotificationtestmessage) | Send a test Slack message |
 | [`SendSupportFeedback`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#sendsupportfeedback) | Send feedback |
 | [`SplitPdf`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#splitpdf) | Split a PDF |
 | [`TestAuthentication`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#testauthentication) | Test authentication |
 | [`UpdateAccountEmailAction`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#updateaccountemailaction) | Update an account email action |
+| [`UpdateAccountSlackNotification`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#updateaccountslacknotification) | Update an account Slack notification |
 | [`UpdateEmailAction`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#updateemailaction) | Update an email action |
 | [`UpdateEmailActionCustomization`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#updateemailactioncustomization) | Customize an account email action for a template |
 | [`UpdateSignatureRequest`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#updatesignaturerequest) | Update a signature request |
+| [`UpdateSlackNotification`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#updateslacknotification) | Update a Slack notification |
+| [`UpdateSlackNotificationCustomization`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#updateslacknotificationcustomization) | Customize an account Slack notification for a template |
 | [`UpdateTemplate`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#updatetemplate) | Update a template |
 | [`UpdateTemplateDocument`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#updatetemplatedocument) | Replace a template's document |
 | [`UpdateTemplateFields`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#updatetemplatefields) | Update a template's fields |

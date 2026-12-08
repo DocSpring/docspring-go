@@ -36,7 +36,7 @@ const (
 	TYPEFACE_QUESTRIAL Typeface = "Questrial"
 	TYPEFACE_TIMES_NEW_ROMAN Typeface = "Times New Roman"
 	TYPEFACE_DANCING_SCRIPT Typeface = "Dancing Script"
-	TYPEFACE_LOVTONY_SCRIPT Typeface = "Lovtony Script"
+	TYPEFACE_MRS_SAINT_DELAFIELD Typeface = "Mrs Saint Delafield"
 )
 
 // All allowed values of Typeface enum
@@ -57,7 +57,7 @@ var AllowedTypefaceEnumValues = []Typeface{
 	"Questrial",
 	"Times New Roman",
 	"Dancing Script",
-	"Lovtony Script",
+	"Mrs Saint Delafield",
 }
 
 func (v *Typeface) UnmarshalJSON(src []byte) error {

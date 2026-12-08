@@ -95,8 +95,6 @@ type UpdateTemplateRequest struct {
 	ShowFillAgainButton *bool `json:"show_fill_again_button,omitempty"`
 	// Whether a web form with sections makes people fill them out in order. When true, a later section stays locked until they reach it with Next. When false, they can open any section from the list, and Next and Submit still check their answers.
 	FormSectionsInOrder *bool `json:"form_sections_in_order,omitempty"`
-	// A Slack incoming webhook URL that is notified about the template's submissions. It's never returned; `has_slack_webhook_url` says if it's set.
-	SlackWebhookUrl NullableString `json:"slack_webhook_url,omitempty"`
 	// The default style of the template's fields. Setting it replaces the whole object.
 	Defaults *TemplateDefaultsInput `json:"defaults,omitempty"`
 	// The template's conditional logic rules. Setting them replaces all of the rules.
@@ -1493,48 +1491,6 @@ func (o *UpdateTemplateRequest) SetFormSectionsInOrder(v bool) {
 	o.FormSectionsInOrder = &v
 }
 
-// GetSlackWebhookUrl returns the SlackWebhookUrl field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *UpdateTemplateRequest) GetSlackWebhookUrl() string {
-	if o == nil || IsNil(o.SlackWebhookUrl.Get()) {
-		var ret string
-		return ret
-	}
-	return *o.SlackWebhookUrl.Get()
-}
-
-// GetSlackWebhookUrlOk returns a tuple with the SlackWebhookUrl field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *UpdateTemplateRequest) GetSlackWebhookUrlOk() (*string, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return o.SlackWebhookUrl.Get(), o.SlackWebhookUrl.IsSet()
-}
-
-// HasSlackWebhookUrl returns a boolean if a field has been set.
-func (o *UpdateTemplateRequest) HasSlackWebhookUrl() bool {
-	if o != nil && o.SlackWebhookUrl.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetSlackWebhookUrl gets a reference to the given NullableString and assigns it to the SlackWebhookUrl field.
-func (o *UpdateTemplateRequest) SetSlackWebhookUrl(v string) {
-	o.SlackWebhookUrl.Set(&v)
-}
-// SetSlackWebhookUrlNil sets the value for SlackWebhookUrl to be an explicit nil
-func (o *UpdateTemplateRequest) SetSlackWebhookUrlNil() {
-	o.SlackWebhookUrl.Set(nil)
-}
-
-// UnsetSlackWebhookUrl ensures that no value is present for SlackWebhookUrl, not even an explicit nil
-func (o *UpdateTemplateRequest) UnsetSlackWebhookUrl() {
-	o.SlackWebhookUrl.Unset()
-}
-
 // GetDefaults returns the Defaults field value if set, zero value otherwise.
 func (o *UpdateTemplateRequest) GetDefaults() TemplateDefaultsInput {
 	if o == nil || IsNil(o.Defaults) {
@@ -2319,9 +2275,6 @@ func (o UpdateTemplateRequest) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.FormSectionsInOrder) {
 		toSerialize["form_sections_in_order"] = o.FormSectionsInOrder
 	}
-	if o.SlackWebhookUrl.IsSet() {
-		toSerialize["slack_webhook_url"] = o.SlackWebhookUrl.Get()
-	}
 	if !IsNil(o.Defaults) {
 		toSerialize["defaults"] = o.Defaults
 	}
@@ -2439,7 +2392,6 @@ func (o *UpdateTemplateRequest) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "success_message")
 		delete(additionalProperties, "show_fill_again_button")
 		delete(additionalProperties, "form_sections_in_order")
-		delete(additionalProperties, "slack_webhook_url")
 		delete(additionalProperties, "defaults")
 		delete(additionalProperties, "field_dependencies")
 		delete(additionalProperties, "field_groups")

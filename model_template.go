@@ -119,8 +119,6 @@ type Template struct {
 	ShowFillAgainButton bool `json:"show_fill_again_button"`
 	// Whether a web form with sections makes people fill them out in order. When true, a later section stays locked until they reach it with Next. When false, they can open any section from the list, and Next and Submit still check their answers.
 	FormSectionsInOrder bool `json:"form_sections_in_order"`
-	// Whether `slack_webhook_url` is set.
-	HasSlackWebhookUrl bool `json:"has_slack_webhook_url"`
 	// Who last changed the draft: a user in your account, an API token, or someone using the embedded template editor. Null if no change has been recorded.
 	LastChangedBy NullableTemplateActor `json:"last_changed_by"`
 	Defaults TemplateDefaults `json:"defaults"`
@@ -171,7 +169,7 @@ type _Template Template
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewTemplate(id string, name NullableString, description NullableString, templateType TemplateType, outputFormat OutputFormat, ready bool, document NullableTemplateDocument, parentFolderId NullableString, path string, latestVersion NullableString, versionPublishedAt NullableTime, locked bool, lastChangedAt NullableTime, createdAt time.Time, updatedAt time.Time, pageList NullableTemplatePageList, version NullableString, addSignatureRequestSubmissionIdFooters bool, aiFieldNamingLanguage NullableAiFieldNamingLanguage, allowAdditionalProperties bool, allowSkippingOptionalFields bool, continueBeforeOptionalFields bool, defaultFormMode TemplateFormMode, editableSubmissions bool, embedDomains []string, embedEditAllowSettings bool, embedEditAllowVersioning bool, embedEditAllowDocumentReplacement bool, encryptPdfs bool, hasEncryptPdfsPassword bool, expireSubmissions bool, expireAfter int32, expirationInterval ExpirationInterval, mergeAuditTrailPdf bool, parseDatesUsingTemplateDateFormat bool, publicSubmissions bool, publicWebForm bool, redirectUrl NullableString, signatureRequestEmailAttachments NullableSignatureRequestEmailAttachments, signatureRequestFromAddress NullableString, signatureRequestIncludeSigningToken bool, signatureRequestFromName NullableString, signatureRequestNotificationEmails []string, signatureRequestReplyTo NullableString, signatureRequestSigningUrl NullableString, successTitle NullableString, successMessage NullableString, showFillAgainButton bool, formSectionsInOrder bool, hasSlackWebhookUrl bool, lastChangedBy NullableTemplateActor, defaults TemplateDefaults, fieldDependencies []TemplateFieldDependency, fieldGroups []FieldGroup, formSections []TemplateFormSection, signerRoles []TemplateSignerRole, signatureRequestCc []string, predefinedFields []PredefinedField, predefinedFieldsSampleData map[string]interface{}, html NullableString, scss NullableString, headerHtml NullableString, footerHtml NullableString, htmlEngineOptions NullableHtmlEngineOptions, htmlEscapeData NullableBool, markdown NullableBool, htmlEngine NullableTemplateHTMLEngine, layout map[string]interface{}, embedEditToken NullableString, versions []TemplateVersion, overrideAccountExpiry bool) *Template {
+func NewTemplate(id string, name NullableString, description NullableString, templateType TemplateType, outputFormat OutputFormat, ready bool, document NullableTemplateDocument, parentFolderId NullableString, path string, latestVersion NullableString, versionPublishedAt NullableTime, locked bool, lastChangedAt NullableTime, createdAt time.Time, updatedAt time.Time, pageList NullableTemplatePageList, version NullableString, addSignatureRequestSubmissionIdFooters bool, aiFieldNamingLanguage NullableAiFieldNamingLanguage, allowAdditionalProperties bool, allowSkippingOptionalFields bool, continueBeforeOptionalFields bool, defaultFormMode TemplateFormMode, editableSubmissions bool, embedDomains []string, embedEditAllowSettings bool, embedEditAllowVersioning bool, embedEditAllowDocumentReplacement bool, encryptPdfs bool, hasEncryptPdfsPassword bool, expireSubmissions bool, expireAfter int32, expirationInterval ExpirationInterval, mergeAuditTrailPdf bool, parseDatesUsingTemplateDateFormat bool, publicSubmissions bool, publicWebForm bool, redirectUrl NullableString, signatureRequestEmailAttachments NullableSignatureRequestEmailAttachments, signatureRequestFromAddress NullableString, signatureRequestIncludeSigningToken bool, signatureRequestFromName NullableString, signatureRequestNotificationEmails []string, signatureRequestReplyTo NullableString, signatureRequestSigningUrl NullableString, successTitle NullableString, successMessage NullableString, showFillAgainButton bool, formSectionsInOrder bool, lastChangedBy NullableTemplateActor, defaults TemplateDefaults, fieldDependencies []TemplateFieldDependency, fieldGroups []FieldGroup, formSections []TemplateFormSection, signerRoles []TemplateSignerRole, signatureRequestCc []string, predefinedFields []PredefinedField, predefinedFieldsSampleData map[string]interface{}, html NullableString, scss NullableString, headerHtml NullableString, footerHtml NullableString, htmlEngineOptions NullableHtmlEngineOptions, htmlEscapeData NullableBool, markdown NullableBool, htmlEngine NullableTemplateHTMLEngine, layout map[string]interface{}, embedEditToken NullableString, versions []TemplateVersion, overrideAccountExpiry bool) *Template {
 	this := Template{}
 	this.Id = id
 	this.Name = name
@@ -222,7 +220,6 @@ func NewTemplate(id string, name NullableString, description NullableString, tem
 	this.SuccessMessage = successMessage
 	this.ShowFillAgainButton = showFillAgainButton
 	this.FormSectionsInOrder = formSectionsInOrder
-	this.HasSlackWebhookUrl = hasSlackWebhookUrl
 	this.LastChangedBy = lastChangedBy
 	this.Defaults = defaults
 	this.FieldDependencies = fieldDependencies
@@ -1467,30 +1464,6 @@ func (o *Template) SetFormSectionsInOrder(v bool) {
 	o.FormSectionsInOrder = v
 }
 
-// GetHasSlackWebhookUrl returns the HasSlackWebhookUrl field value
-func (o *Template) GetHasSlackWebhookUrl() bool {
-	if o == nil {
-		var ret bool
-		return ret
-	}
-
-	return o.HasSlackWebhookUrl
-}
-
-// GetHasSlackWebhookUrlOk returns a tuple with the HasSlackWebhookUrl field value
-// and a boolean to check if the value has been set.
-func (o *Template) GetHasSlackWebhookUrlOk() (*bool, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return &o.HasSlackWebhookUrl, true
-}
-
-// SetHasSlackWebhookUrl sets field value
-func (o *Template) SetHasSlackWebhookUrl(v bool) {
-	o.HasSlackWebhookUrl = v
-}
-
 // GetLastChangedBy returns the LastChangedBy field value
 // If the value is explicit nil, the zero value for TemplateActor will be returned
 func (o *Template) GetLastChangedBy() TemplateActor {
@@ -2078,7 +2051,6 @@ func (o Template) ToMap() (map[string]interface{}, error) {
 	toSerialize["success_message"] = o.SuccessMessage.Get()
 	toSerialize["show_fill_again_button"] = o.ShowFillAgainButton
 	toSerialize["form_sections_in_order"] = o.FormSectionsInOrder
-	toSerialize["has_slack_webhook_url"] = o.HasSlackWebhookUrl
 	toSerialize["last_changed_by"] = o.LastChangedBy.Get()
 	toSerialize["defaults"] = o.Defaults
 	toSerialize["field_dependencies"] = o.FieldDependencies
@@ -2166,7 +2138,6 @@ func (o *Template) UnmarshalJSON(data []byte) (err error) {
 		"success_message",
 		"show_fill_again_button",
 		"form_sections_in_order",
-		"has_slack_webhook_url",
 		"last_changed_by",
 		"defaults",
 		"field_dependencies",
@@ -2266,7 +2237,6 @@ func (o *Template) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "success_message")
 		delete(additionalProperties, "show_fill_again_button")
 		delete(additionalProperties, "form_sections_in_order")
-		delete(additionalProperties, "has_slack_webhook_url")
 		delete(additionalProperties, "last_changed_by")
 		delete(additionalProperties, "defaults")
 		delete(additionalProperties, "field_dependencies")

@@ -42,7 +42,6 @@ Name | Type | Description | Notes
 **SuccessMessage** | Pointer to **NullableString** | A message under the title of the web form's success screen, as plain text. Line breaks show, and web addresses become links. It can have variables such as `{{ data.first_name }}`. | [optional] 
 **ShowFillAgainButton** | Pointer to **bool** | Whether the web form's success screen has a "Fill out again" button, which clears the form so someone can fill it in again. | [optional] 
 **FormSectionsInOrder** | Pointer to **bool** | Whether a web form with sections makes people fill them out in order. When true, a later section stays locked until they reach it with Next. When false, they can open any section from the list, and Next and Submit still check their answers. | [optional] 
-**SlackWebhookUrl** | Pointer to **NullableString** | A Slack incoming webhook URL that is notified about the template's submissions. It's never returned; `has_slack_webhook_url` says if it's set. | [optional] 
 **Defaults** | Pointer to [**TemplateDefaultsInput**](TemplateDefaultsInput.md) | The default style of the template's fields. Setting it replaces the whole object. | [optional] 
 **FieldDependencies** | Pointer to [**[]TemplateFieldDependencyInput**](TemplateFieldDependencyInput.md) | The template's conditional logic rules. Setting them replaces all of the rules. | [optional] 
 **SignerRoles** | Pointer to [**[]TemplateSignerRoleInput**](TemplateSignerRoleInput.md) | The template's signer roles, in order. Setting them replaces the whole list: a role left out is deleted, and its fields are left unassigned. Give each role you keep its `id`. | [optional] 
@@ -1144,41 +1143,6 @@ SetFormSectionsInOrder sets FormSectionsInOrder field to given value.
 
 HasFormSectionsInOrder returns a boolean if a field has been set.
 
-### GetSlackWebhookUrl
-
-`func (o *CreateTemplateRequest) GetSlackWebhookUrl() string`
-
-GetSlackWebhookUrl returns the SlackWebhookUrl field if non-nil, zero value otherwise.
-
-### GetSlackWebhookUrlOk
-
-`func (o *CreateTemplateRequest) GetSlackWebhookUrlOk() (*string, bool)`
-
-GetSlackWebhookUrlOk returns a tuple with the SlackWebhookUrl field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetSlackWebhookUrl
-
-`func (o *CreateTemplateRequest) SetSlackWebhookUrl(v string)`
-
-SetSlackWebhookUrl sets SlackWebhookUrl field to given value.
-
-### HasSlackWebhookUrl
-
-`func (o *CreateTemplateRequest) HasSlackWebhookUrl() bool`
-
-HasSlackWebhookUrl returns a boolean if a field has been set.
-
-### SetSlackWebhookUrlNil
-
-`func (o *CreateTemplateRequest) SetSlackWebhookUrlNil(b bool)`
-
- SetSlackWebhookUrlNil sets the value for SlackWebhookUrl to be an explicit nil
-
-### UnsetSlackWebhookUrl
-`func (o *CreateTemplateRequest) UnsetSlackWebhookUrl()`
-
-UnsetSlackWebhookUrl ensures that no value is present for SlackWebhookUrl, not even an explicit nil
 ### GetDefaults
 
 `func (o *CreateTemplateRequest) GetDefaults() TemplateDefaultsInput`

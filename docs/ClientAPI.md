@@ -10,6 +10,7 @@ Method | HTTP request | Description
 [**CompressPdf**](ClientAPI.md#CompressPdf) | **Post** /jobs/compress_pdf | Compress a PDF
 [**CopyTemplate**](ClientAPI.md#CopyTemplate) | **Post** /templates/{template_id}/copy | Copy a template
 [**CreateAccountEmailAction**](ClientAPI.md#CreateAccountEmailAction) | **Post** /email_actions | Create an account email action
+[**CreateAccountSlackNotification**](ClientAPI.md#CreateAccountSlackNotification) | **Post** /slack_notifications | Create an account Slack notification
 [**CreateCombinedPdf**](ClientAPI.md#CreateCombinedPdf) | **Post** /combined_pdfs | Combine PDFs
 [**CreateCustomFileFromUpload**](ClientAPI.md#CreateCustomFileFromUpload) | **Post** /custom_files | Create a custom file from an upload
 [**CreateEmailAction**](ClientAPI.md#CreateEmailAction) | **Post** /templates/{template_id}/email_actions | Create an email action
@@ -17,6 +18,7 @@ Method | HTTP request | Description
 [**CreateFolder**](ClientAPI.md#CreateFolder) | **Post** /folders | Create a folder
 [**CreateSignatureRequestEvent**](ClientAPI.md#CreateSignatureRequestEvent) | **Post** /signature_requests/{signature_request_id}/events | Record a signature request event
 [**CreateSignatureRequestToken**](ClientAPI.md#CreateSignatureRequestToken) | **Post** /signature_requests/{signature_request_id}/tokens | Create a signature request token
+[**CreateSlackNotification**](ClientAPI.md#CreateSlackNotification) | **Post** /templates/{template_id}/slack_notifications | Create a Slack notification
 [**CreateSubmission**](ClientAPI.md#CreateSubmission) | **Post** /templates/{template_id}/submissions | Generate a PDF
 [**CreateSubmissionBatch**](ClientAPI.md#CreateSubmissionBatch) | **Post** /submissions/batches | Generate PDFs in a batch
 [**CreateTemplate**](ClientAPI.md#CreateTemplate) | **Post** /templates | Create a template
@@ -24,12 +26,15 @@ Method | HTTP request | Description
 [**CreateWebhook**](ClientAPI.md#CreateWebhook) | **Post** /webhooks | Create a webhook
 [**DecryptPdf**](ClientAPI.md#DecryptPdf) | **Post** /jobs/decrypt_pdf | Decrypt a PDF
 [**DeleteAccountEmailAction**](ClientAPI.md#DeleteAccountEmailAction) | **Delete** /email_actions/{email_action_id} | Delete an account email action
+[**DeleteAccountSlackNotification**](ClientAPI.md#DeleteAccountSlackNotification) | **Delete** /slack_notifications/{slack_notification_id} | Delete an account Slack notification
 [**DeleteCustomFile**](ClientAPI.md#DeleteCustomFile) | **Delete** /custom_files/{custom_file_id} | Delete a custom file
 [**DeleteEmailAction**](ClientAPI.md#DeleteEmailAction) | **Delete** /templates/{template_id}/email_actions/{email_action_id} | Delete an email action
 [**DeleteEmailActionCustomization**](ClientAPI.md#DeleteEmailActionCustomization) | **Delete** /templates/{template_id}/email_actions/{email_action_id}/customization | Reset an account email action's customization
 [**DeleteEmailDomain**](ClientAPI.md#DeleteEmailDomain) | **Delete** /email_domains/{email_domain_id} | Remove an email domain
 [**DeleteFolder**](ClientAPI.md#DeleteFolder) | **Delete** /folders/{folder_id} | Delete a folder
 [**DeleteJob**](ClientAPI.md#DeleteJob) | **Delete** /jobs/{job_id} | Delete a job
+[**DeleteSlackNotification**](ClientAPI.md#DeleteSlackNotification) | **Delete** /templates/{template_id}/slack_notifications/{slack_notification_id} | Delete a Slack notification
+[**DeleteSlackNotificationCustomization**](ClientAPI.md#DeleteSlackNotificationCustomization) | **Delete** /templates/{template_id}/slack_notifications/{slack_notification_id}/customization | Reset an account Slack notification's customization
 [**DeleteTemplate**](ClientAPI.md#DeleteTemplate) | **Delete** /templates/{template_id} | Delete a template
 [**DeleteWebhook**](ClientAPI.md#DeleteWebhook) | **Delete** /webhooks/{webhook_id} | Delete a webhook
 [**EncryptPdf**](ClientAPI.md#EncryptPdf) | **Post** /jobs/encrypt_pdf | Encrypt a PDF
@@ -40,6 +45,7 @@ Method | HTTP request | Description
 [**GenerateSubmissionFiles**](ClientAPI.md#GenerateSubmissionFiles) | **Post** /submissions/{submission_id}/generate_files | Generate more files
 [**GenerateSubmissionPreview**](ClientAPI.md#GenerateSubmissionPreview) | **Post** /submissions/{submission_id}/generate_preview | Generate a preview PDF
 [**GetAccountEmailAction**](ClientAPI.md#GetAccountEmailAction) | **Get** /email_actions/{email_action_id} | Get an account email action
+[**GetAccountSlackNotification**](ClientAPI.md#GetAccountSlackNotification) | **Get** /slack_notifications/{slack_notification_id} | Get an account Slack notification
 [**GetCombinedPdf**](ClientAPI.md#GetCombinedPdf) | **Get** /combined_pdfs/{combined_pdf_id} | Get a combined PDF
 [**GetCustomFile**](ClientAPI.md#GetCustomFile) | **Get** /custom_files/{custom_file_id} | Get a custom file
 [**GetEmailAction**](ClientAPI.md#GetEmailAction) | **Get** /templates/{template_id}/email_actions/{email_action_id} | Get an email action
@@ -48,6 +54,7 @@ Method | HTTP request | Description
 [**GetJob**](ClientAPI.md#GetJob) | **Get** /jobs/{job_id} | Get a job
 [**GetPresignUrl**](ClientAPI.md#GetPresignUrl) | **Get** /uploads/presign | Get a presigned URL to upload a file
 [**GetSignatureRequest**](ClientAPI.md#GetSignatureRequest) | **Get** /signature_requests/{signature_request_id} | Get a signature request
+[**GetSlackNotification**](ClientAPI.md#GetSlackNotification) | **Get** /templates/{template_id}/slack_notifications/{slack_notification_id} | Get a Slack notification
 [**GetSubmission**](ClientAPI.md#GetSubmission) | **Get** /submissions/{submission_id} | Get a submission
 [**GetSubmissionBatch**](ClientAPI.md#GetSubmissionBatch) | **Get** /submissions/batches/{submission_batch_id} | Get a batch
 [**GetSupportHelp**](ClientAPI.md#GetSupportHelp) | **Get** /support/help/{support_help_id} | Get a help request
@@ -62,12 +69,14 @@ Method | HTTP request | Description
 [**HtmlToPdf**](ClientAPI.md#HtmlToPdf) | **Post** /jobs/html_to_pdf | Convert HTML to a PDF
 [**ImagesToPdf**](ClientAPI.md#ImagesToPdf) | **Post** /jobs/images_to_pdf | Convert images to a PDF
 [**ListAccountEmailActions**](ClientAPI.md#ListAccountEmailActions) | **Get** /email_actions | List account email actions
+[**ListAccountSlackNotifications**](ClientAPI.md#ListAccountSlackNotifications) | **Get** /slack_notifications | List account Slack notifications
 [**ListCombinedPdfs**](ClientAPI.md#ListCombinedPdfs) | **Get** /combined_pdfs | List combined PDFs
 [**ListCustomFiles**](ClientAPI.md#ListCustomFiles) | **Get** /custom_files | List custom files
 [**ListEmailActions**](ClientAPI.md#ListEmailActions) | **Get** /templates/{template_id}/email_actions | List email actions
 [**ListEmailDomains**](ClientAPI.md#ListEmailDomains) | **Get** /email_domains | List email domains
 [**ListFolders**](ClientAPI.md#ListFolders) | **Get** /folders | List folders
 [**ListJobs**](ClientAPI.md#ListJobs) | **Get** /jobs | List jobs
+[**ListSlackNotifications**](ClientAPI.md#ListSlackNotifications) | **Get** /templates/{template_id}/slack_notifications | List Slack notifications
 [**ListSubmissions**](ClientAPI.md#ListSubmissions) | **Get** /submissions | List submissions
 [**ListSupportTickets**](ClientAPI.md#ListSupportTickets) | **Get** /support/tickets | List support tickets
 [**ListTemplateFields**](ClientAPI.md#ListTemplateFields) | **Get** /templates/{template_id}/fields | List a template's fields
@@ -88,14 +97,19 @@ Method | HTTP request | Description
 [**RestoreTemplateVersion**](ClientAPI.md#RestoreTemplateVersion) | **Post** /templates/{template_id}/restore_version | Restore a template version
 [**RotatePages**](ClientAPI.md#RotatePages) | **Post** /jobs/rotate_pages | Rotate pages
 [**SendAccountEmailActionTestEmail**](ClientAPI.md#SendAccountEmailActionTestEmail) | **Post** /email_actions/{email_action_id}/test_email | Send a test email for an account email action
+[**SendAccountSlackNotificationTestMessage**](ClientAPI.md#SendAccountSlackNotificationTestMessage) | **Post** /slack_notifications/{slack_notification_id}/test_message | Send a test message for an account Slack notification
 [**SendEmailActionTestEmail**](ClientAPI.md#SendEmailActionTestEmail) | **Post** /templates/{template_id}/email_actions/{email_action_id}/test_email | Send a test email
+[**SendSlackNotificationTestMessage**](ClientAPI.md#SendSlackNotificationTestMessage) | **Post** /templates/{template_id}/slack_notifications/{slack_notification_id}/test_message | Send a test Slack message
 [**SendSupportFeedback**](ClientAPI.md#SendSupportFeedback) | **Post** /support/feedback | Send feedback
 [**SplitPdf**](ClientAPI.md#SplitPdf) | **Post** /jobs/split_pdf | Split a PDF
 [**TestAuthentication**](ClientAPI.md#TestAuthentication) | **Get** /authentication | Test authentication
 [**UpdateAccountEmailAction**](ClientAPI.md#UpdateAccountEmailAction) | **Put** /email_actions/{email_action_id} | Update an account email action
+[**UpdateAccountSlackNotification**](ClientAPI.md#UpdateAccountSlackNotification) | **Put** /slack_notifications/{slack_notification_id} | Update an account Slack notification
 [**UpdateEmailAction**](ClientAPI.md#UpdateEmailAction) | **Put** /templates/{template_id}/email_actions/{email_action_id} | Update an email action
 [**UpdateEmailActionCustomization**](ClientAPI.md#UpdateEmailActionCustomization) | **Put** /templates/{template_id}/email_actions/{email_action_id}/customization | Customize an account email action for a template
 [**UpdateSignatureRequest**](ClientAPI.md#UpdateSignatureRequest) | **Put** /signature_requests/{signature_request_id} | Update a signature request
+[**UpdateSlackNotification**](ClientAPI.md#UpdateSlackNotification) | **Put** /templates/{template_id}/slack_notifications/{slack_notification_id} | Update a Slack notification
+[**UpdateSlackNotificationCustomization**](ClientAPI.md#UpdateSlackNotificationCustomization) | **Put** /templates/{template_id}/slack_notifications/{slack_notification_id}/customization | Customize an account Slack notification for a template
 [**UpdateTemplate**](ClientAPI.md#UpdateTemplate) | **Put** /templates/{template_id} | Update a template
 [**UpdateTemplateDocument**](ClientAPI.md#UpdateTemplateDocument) | **Put** /templates/{template_id}/document | Replace a template's document
 [**UpdateTemplateFields**](ClientAPI.md#UpdateTemplateFields) | **Put** /templates/{template_id}/fields | Update a template's fields
@@ -519,6 +533,74 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**EmailAction**](EmailAction.md)
+
+### Authorization
+
+[api_token_basic](../README.md#install-and-configure)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#methods)
+[[Back to Model list]](../README.md#methods)
+[[Back to README]](../README.md)
+
+
+## CreateAccountSlackNotification
+
+> SlackNotification CreateAccountSlackNotification(ctx).Body(body).IdempotencyKey(idempotencyKey).Execute()
+
+Create an account Slack notification
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/docspring/docspring-go/v4"
+)
+
+func main() {
+	body := *openapiclient.NewCreateAccountSlackNotificationRequest("WebhookUrl_example") // CreateAccountSlackNotificationRequest | The account Slack notification to create. Properties left out get their defaults, and it posts for every template unless it lists `template_ids` or `folder_ids`.
+	idempotencyKey := "idempotencyKey_example" // string | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links. (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ClientAPI.CreateAccountSlackNotification(context.Background()).Body(body).IdempotencyKey(idempotencyKey).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ClientAPI.CreateAccountSlackNotification``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `CreateAccountSlackNotification`: SlackNotification
+	fmt.Fprintf(os.Stdout, "Response from `ClientAPI.CreateAccountSlackNotification`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiCreateAccountSlackNotificationRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **body** | [**CreateAccountSlackNotificationRequest**](CreateAccountSlackNotificationRequest.md) | The account Slack notification to create. Properties left out get their defaults, and it posts for every template unless it lists `template_ids` or `folder_ids`. | 
+ **idempotencyKey** | **string** | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links. | 
+
+### Return type
+
+[**SlackNotification**](SlackNotification.md)
 
 ### Authorization
 
@@ -1015,6 +1097,80 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**SignatureRequestToken**](SignatureRequestToken.md)
+
+### Authorization
+
+[api_token_basic](../README.md#install-and-configure)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#methods)
+[[Back to Model list]](../README.md#methods)
+[[Back to README]](../README.md)
+
+
+## CreateSlackNotification
+
+> SlackNotification CreateSlackNotification(ctx, templateId).Body(body).IdempotencyKey(idempotencyKey).Execute()
+
+Create a Slack notification
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/docspring/docspring-go/v4"
+)
+
+func main() {
+	templateId := "templateId_example" // string | The template's ID.
+	body := *openapiclient.NewCreateSlackNotificationRequest("WebhookUrl_example") // CreateSlackNotificationRequest | The Slack notification to create. Properties left out get their defaults.
+	idempotencyKey := "idempotencyKey_example" // string | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links. (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ClientAPI.CreateSlackNotification(context.Background(), templateId).Body(body).IdempotencyKey(idempotencyKey).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ClientAPI.CreateSlackNotification``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `CreateSlackNotification`: SlackNotification
+	fmt.Fprintf(os.Stdout, "Response from `ClientAPI.CreateSlackNotification`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**templateId** | **string** | The template's ID. | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiCreateSlackNotificationRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **body** | [**CreateSlackNotificationRequest**](CreateSlackNotificationRequest.md) | The Slack notification to create. Properties left out get their defaults. | 
+ **idempotencyKey** | **string** | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links. | 
+
+### Return type
+
+[**SlackNotification**](SlackNotification.md)
 
 ### Authorization
 
@@ -1534,6 +1690,78 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
+## DeleteAccountSlackNotification
+
+> SlackNotification DeleteAccountSlackNotification(ctx, slackNotificationId).IdempotencyKey(idempotencyKey).Execute()
+
+Delete an account Slack notification
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/docspring/docspring-go/v4"
+)
+
+func main() {
+	slackNotificationId := "slackNotificationId_example" // string | The account Slack notification's ID.
+	idempotencyKey := "idempotencyKey_example" // string | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links. (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ClientAPI.DeleteAccountSlackNotification(context.Background(), slackNotificationId).IdempotencyKey(idempotencyKey).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ClientAPI.DeleteAccountSlackNotification``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `DeleteAccountSlackNotification`: SlackNotification
+	fmt.Fprintf(os.Stdout, "Response from `ClientAPI.DeleteAccountSlackNotification`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**slackNotificationId** | **string** | The account Slack notification's ID. | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiDeleteAccountSlackNotificationRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **idempotencyKey** | **string** | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links. | 
+
+### Return type
+
+[**SlackNotification**](SlackNotification.md)
+
+### Authorization
+
+[api_token_basic](../README.md#install-and-configure)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#methods)
+[[Back to Model list]](../README.md#methods)
+[[Back to README]](../README.md)
+
+
 ## DeleteCustomFile
 
 > CustomFile DeleteCustomFile(ctx, customFileId).IdempotencyKey(idempotencyKey).Execute()
@@ -1957,6 +2185,156 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**Job**](Job.md)
+
+### Authorization
+
+[api_token_basic](../README.md#install-and-configure)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#methods)
+[[Back to Model list]](../README.md#methods)
+[[Back to README]](../README.md)
+
+
+## DeleteSlackNotification
+
+> SlackNotification DeleteSlackNotification(ctx, templateId, slackNotificationId).IdempotencyKey(idempotencyKey).Execute()
+
+Delete a Slack notification
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/docspring/docspring-go/v4"
+)
+
+func main() {
+	templateId := "templateId_example" // string | The template's ID.
+	slackNotificationId := "slackNotificationId_example" // string | The Slack notification's ID.
+	idempotencyKey := "idempotencyKey_example" // string | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links. (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ClientAPI.DeleteSlackNotification(context.Background(), templateId, slackNotificationId).IdempotencyKey(idempotencyKey).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ClientAPI.DeleteSlackNotification``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `DeleteSlackNotification`: SlackNotification
+	fmt.Fprintf(os.Stdout, "Response from `ClientAPI.DeleteSlackNotification`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**templateId** | **string** | The template's ID. | 
+**slackNotificationId** | **string** | The Slack notification's ID. | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiDeleteSlackNotificationRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+ **idempotencyKey** | **string** | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links. | 
+
+### Return type
+
+[**SlackNotification**](SlackNotification.md)
+
+### Authorization
+
+[api_token_basic](../README.md#install-and-configure)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#methods)
+[[Back to Model list]](../README.md#methods)
+[[Back to README]](../README.md)
+
+
+## DeleteSlackNotificationCustomization
+
+> SlackNotification DeleteSlackNotificationCustomization(ctx, templateId, slackNotificationId).IdempotencyKey(idempotencyKey).Execute()
+
+Reset an account Slack notification's customization
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/docspring/docspring-go/v4"
+)
+
+func main() {
+	templateId := "templateId_example" // string | The template's ID.
+	slackNotificationId := "slackNotificationId_example" // string | The ID of one of your account's Slack notifications that posts for the template.
+	idempotencyKey := "idempotencyKey_example" // string | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links. (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ClientAPI.DeleteSlackNotificationCustomization(context.Background(), templateId, slackNotificationId).IdempotencyKey(idempotencyKey).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ClientAPI.DeleteSlackNotificationCustomization``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `DeleteSlackNotificationCustomization`: SlackNotification
+	fmt.Fprintf(os.Stdout, "Response from `ClientAPI.DeleteSlackNotificationCustomization`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**templateId** | **string** | The template's ID. | 
+**slackNotificationId** | **string** | The ID of one of your account's Slack notifications that posts for the template. | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiDeleteSlackNotificationCustomizationRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+ **idempotencyKey** | **string** | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links. | 
+
+### Return type
+
+[**SlackNotification**](SlackNotification.md)
 
 ### Authorization
 
@@ -2690,6 +3068,76 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
+## GetAccountSlackNotification
+
+> SlackNotification GetAccountSlackNotification(ctx, slackNotificationId).Execute()
+
+Get an account Slack notification
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/docspring/docspring-go/v4"
+)
+
+func main() {
+	slackNotificationId := "slackNotificationId_example" // string | The account Slack notification's ID.
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ClientAPI.GetAccountSlackNotification(context.Background(), slackNotificationId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ClientAPI.GetAccountSlackNotification``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetAccountSlackNotification`: SlackNotification
+	fmt.Fprintf(os.Stdout, "Response from `ClientAPI.GetAccountSlackNotification`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**slackNotificationId** | **string** | The account Slack notification's ID. | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetAccountSlackNotificationRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+### Return type
+
+[**SlackNotification**](SlackNotification.md)
+
+### Authorization
+
+[api_token_basic](../README.md#install-and-configure)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#methods)
+[[Back to Model list]](../README.md#methods)
+[[Back to README]](../README.md)
+
+
 ## GetCombinedPdf
 
 > CombinedPdf GetCombinedPdf(ctx, combinedPdfId).Execute()
@@ -3229,6 +3677,79 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**SignatureRequest**](SignatureRequest.md)
+
+### Authorization
+
+[api_token_basic](../README.md#install-and-configure)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#methods)
+[[Back to Model list]](../README.md#methods)
+[[Back to README]](../README.md)
+
+
+## GetSlackNotification
+
+> SlackNotification GetSlackNotification(ctx, templateId, slackNotificationId).Execute()
+
+Get a Slack notification
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/docspring/docspring-go/v4"
+)
+
+func main() {
+	templateId := "templateId_example" // string | The template's ID.
+	slackNotificationId := "slackNotificationId_example" // string | The Slack notification's ID.
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ClientAPI.GetSlackNotification(context.Background(), templateId, slackNotificationId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ClientAPI.GetSlackNotification``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetSlackNotification`: SlackNotification
+	fmt.Fprintf(os.Stdout, "Response from `ClientAPI.GetSlackNotification`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**templateId** | **string** | The template's ID. | 
+**slackNotificationId** | **string** | The Slack notification's ID. | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetSlackNotificationRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+
+### Return type
+
+[**SlackNotification**](SlackNotification.md)
 
 ### Authorization
 
@@ -4243,6 +4764,74 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
+## ListAccountSlackNotifications
+
+> SlackNotificationList ListAccountSlackNotifications(ctx).Limit(limit).Cursor(cursor).Execute()
+
+List account Slack notifications
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/docspring/docspring-go/v4"
+)
+
+func main() {
+	limit := int32(56) // int32 | How many items to return (1-100, default 50). (optional) (default to 50)
+	cursor := "cursor_example" // string | The previous page's `next_cursor`, to get the next page. It's the ID of that page's last item, so get the next page before you delete or change the items on this one. (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ClientAPI.ListAccountSlackNotifications(context.Background()).Limit(limit).Cursor(cursor).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ClientAPI.ListAccountSlackNotifications``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `ListAccountSlackNotifications`: SlackNotificationList
+	fmt.Fprintf(os.Stdout, "Response from `ClientAPI.ListAccountSlackNotifications`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiListAccountSlackNotificationsRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **limit** | **int32** | How many items to return (1-100, default 50). | [default to 50]
+ **cursor** | **string** | The previous page's `next_cursor`, to get the next page. It's the ID of that page's last item, so get the next page before you delete or change the items on this one. | 
+
+### Return type
+
+[**SlackNotificationList**](SlackNotificationList.md)
+
+### Authorization
+
+[api_token_basic](../README.md#install-and-configure)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#methods)
+[[Back to Model list]](../README.md#methods)
+[[Back to README]](../README.md)
+
+
 ## ListCombinedPdfs
 
 > CombinedPdfList ListCombinedPdfs(ctx).Limit(limit).Cursor(cursor).Execute()
@@ -4646,6 +5235,80 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**JobList**](JobList.md)
+
+### Authorization
+
+[api_token_basic](../README.md#install-and-configure)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#methods)
+[[Back to Model list]](../README.md#methods)
+[[Back to README]](../README.md)
+
+
+## ListSlackNotifications
+
+> SlackNotificationList ListSlackNotifications(ctx, templateId).Limit(limit).Cursor(cursor).Execute()
+
+List Slack notifications
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/docspring/docspring-go/v4"
+)
+
+func main() {
+	templateId := "templateId_example" // string | The template's ID.
+	limit := int32(56) // int32 | How many items to return (1-100, default 50). (optional) (default to 50)
+	cursor := "cursor_example" // string | The previous page's `next_cursor`, to get the next page. It's the ID of that page's last item, so get the next page before you delete or change the items on this one. (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ClientAPI.ListSlackNotifications(context.Background(), templateId).Limit(limit).Cursor(cursor).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ClientAPI.ListSlackNotifications``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `ListSlackNotifications`: SlackNotificationList
+	fmt.Fprintf(os.Stdout, "Response from `ClientAPI.ListSlackNotifications`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**templateId** | **string** | The template's ID. | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiListSlackNotificationsRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **limit** | **int32** | How many items to return (1-100, default 50). | [default to 50]
+ **cursor** | **string** | The previous page's `next_cursor`, to get the next page. It's the ID of that page's last item, so get the next page before you delete or change the items on this one. | 
+
+### Return type
+
+[**SlackNotificationList**](SlackNotificationList.md)
 
 ### Authorization
 
@@ -6142,6 +6805,78 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
+## SendAccountSlackNotificationTestMessage
+
+> SlackNotificationTestMessage SendAccountSlackNotificationTestMessage(ctx, slackNotificationId).IdempotencyKey(idempotencyKey).Execute()
+
+Send a test message for an account Slack notification
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/docspring/docspring-go/v4"
+)
+
+func main() {
+	slackNotificationId := "slackNotificationId_example" // string | The account Slack notification's ID.
+	idempotencyKey := "idempotencyKey_example" // string | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links. (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ClientAPI.SendAccountSlackNotificationTestMessage(context.Background(), slackNotificationId).IdempotencyKey(idempotencyKey).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ClientAPI.SendAccountSlackNotificationTestMessage``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `SendAccountSlackNotificationTestMessage`: SlackNotificationTestMessage
+	fmt.Fprintf(os.Stdout, "Response from `ClientAPI.SendAccountSlackNotificationTestMessage`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**slackNotificationId** | **string** | The account Slack notification's ID. | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiSendAccountSlackNotificationTestMessageRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **idempotencyKey** | **string** | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links. | 
+
+### Return type
+
+[**SlackNotificationTestMessage**](SlackNotificationTestMessage.md)
+
+### Authorization
+
+[api_token_basic](../README.md#install-and-configure)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#methods)
+[[Back to Model list]](../README.md#methods)
+[[Back to README]](../README.md)
+
+
 ## SendEmailActionTestEmail
 
 > EmailActionTestEmail SendEmailActionTestEmail(ctx, templateId, emailActionId).IdempotencyKey(idempotencyKey).Execute()
@@ -6202,6 +6937,81 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**EmailActionTestEmail**](EmailActionTestEmail.md)
+
+### Authorization
+
+[api_token_basic](../README.md#install-and-configure)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#methods)
+[[Back to Model list]](../README.md#methods)
+[[Back to README]](../README.md)
+
+
+## SendSlackNotificationTestMessage
+
+> SlackNotificationTestMessage SendSlackNotificationTestMessage(ctx, templateId, slackNotificationId).IdempotencyKey(idempotencyKey).Execute()
+
+Send a test Slack message
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/docspring/docspring-go/v4"
+)
+
+func main() {
+	templateId := "templateId_example" // string | The template's ID.
+	slackNotificationId := "slackNotificationId_example" // string | The Slack notification's ID.
+	idempotencyKey := "idempotencyKey_example" // string | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links. (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ClientAPI.SendSlackNotificationTestMessage(context.Background(), templateId, slackNotificationId).IdempotencyKey(idempotencyKey).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ClientAPI.SendSlackNotificationTestMessage``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `SendSlackNotificationTestMessage`: SlackNotificationTestMessage
+	fmt.Fprintf(os.Stdout, "Response from `ClientAPI.SendSlackNotificationTestMessage`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**templateId** | **string** | The template's ID. | 
+**slackNotificationId** | **string** | The Slack notification's ID. | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiSendSlackNotificationTestMessageRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+ **idempotencyKey** | **string** | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links. | 
+
+### Return type
+
+[**SlackNotificationTestMessage**](SlackNotificationTestMessage.md)
 
 ### Authorization
 
@@ -6490,6 +7300,80 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
+## UpdateAccountSlackNotification
+
+> SlackNotification UpdateAccountSlackNotification(ctx, slackNotificationId).Body(body).IdempotencyKey(idempotencyKey).Execute()
+
+Update an account Slack notification
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/docspring/docspring-go/v4"
+)
+
+func main() {
+	slackNotificationId := "slackNotificationId_example" // string | The account Slack notification's ID.
+	body := *openapiclient.NewUpdateAccountSlackNotificationRequest() // UpdateAccountSlackNotificationRequest | The settings to change. Properties left out keep their values.
+	idempotencyKey := "idempotencyKey_example" // string | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links. (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ClientAPI.UpdateAccountSlackNotification(context.Background(), slackNotificationId).Body(body).IdempotencyKey(idempotencyKey).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ClientAPI.UpdateAccountSlackNotification``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `UpdateAccountSlackNotification`: SlackNotification
+	fmt.Fprintf(os.Stdout, "Response from `ClientAPI.UpdateAccountSlackNotification`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**slackNotificationId** | **string** | The account Slack notification's ID. | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiUpdateAccountSlackNotificationRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **body** | [**UpdateAccountSlackNotificationRequest**](UpdateAccountSlackNotificationRequest.md) | The settings to change. Properties left out keep their values. | 
+ **idempotencyKey** | **string** | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links. | 
+
+### Return type
+
+[**SlackNotification**](SlackNotification.md)
+
+### Authorization
+
+[api_token_basic](../README.md#install-and-configure)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#methods)
+[[Back to Model list]](../README.md#methods)
+[[Back to README]](../README.md)
+
+
 ## UpdateEmailAction
 
 > EmailAction UpdateEmailAction(ctx, templateId, emailActionId).Body(body).IdempotencyKey(idempotencyKey).Execute()
@@ -6703,6 +7587,160 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**SignatureRequest**](SignatureRequest.md)
+
+### Authorization
+
+[api_token_basic](../README.md#install-and-configure)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#methods)
+[[Back to Model list]](../README.md#methods)
+[[Back to README]](../README.md)
+
+
+## UpdateSlackNotification
+
+> SlackNotification UpdateSlackNotification(ctx, templateId, slackNotificationId).Body(body).IdempotencyKey(idempotencyKey).Execute()
+
+Update a Slack notification
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/docspring/docspring-go/v4"
+)
+
+func main() {
+	templateId := "templateId_example" // string | The template's ID.
+	slackNotificationId := "slackNotificationId_example" // string | The Slack notification's ID.
+	body := *openapiclient.NewUpdateSlackNotificationRequest() // UpdateSlackNotificationRequest | The settings to change. Properties left out keep their values.
+	idempotencyKey := "idempotencyKey_example" // string | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links. (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ClientAPI.UpdateSlackNotification(context.Background(), templateId, slackNotificationId).Body(body).IdempotencyKey(idempotencyKey).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ClientAPI.UpdateSlackNotification``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `UpdateSlackNotification`: SlackNotification
+	fmt.Fprintf(os.Stdout, "Response from `ClientAPI.UpdateSlackNotification`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**templateId** | **string** | The template's ID. | 
+**slackNotificationId** | **string** | The Slack notification's ID. | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiUpdateSlackNotificationRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+ **body** | [**UpdateSlackNotificationRequest**](UpdateSlackNotificationRequest.md) | The settings to change. Properties left out keep their values. | 
+ **idempotencyKey** | **string** | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links. | 
+
+### Return type
+
+[**SlackNotification**](SlackNotification.md)
+
+### Authorization
+
+[api_token_basic](../README.md#install-and-configure)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#methods)
+[[Back to Model list]](../README.md#methods)
+[[Back to README]](../README.md)
+
+
+## UpdateSlackNotificationCustomization
+
+> SlackNotification UpdateSlackNotificationCustomization(ctx, templateId, slackNotificationId).Body(body).IdempotencyKey(idempotencyKey).Execute()
+
+Customize an account Slack notification for a template
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/docspring/docspring-go/v4"
+)
+
+func main() {
+	templateId := "templateId_example" // string | The template's ID.
+	slackNotificationId := "slackNotificationId_example" // string | The ID of one of your account's Slack notifications that posts for the template.
+	body := *openapiclient.NewUpdateSlackNotificationCustomizationRequest() // UpdateSlackNotificationCustomizationRequest | The template's changes to the account Slack notification, replacing any it had. Each setting you send is changed for this template, and the ones you leave out follow the account Slack notification. `enabled: false` stops it posting for this template; left out, it posts.
+	idempotencyKey := "idempotencyKey_example" // string | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links. (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ClientAPI.UpdateSlackNotificationCustomization(context.Background(), templateId, slackNotificationId).Body(body).IdempotencyKey(idempotencyKey).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ClientAPI.UpdateSlackNotificationCustomization``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `UpdateSlackNotificationCustomization`: SlackNotification
+	fmt.Fprintf(os.Stdout, "Response from `ClientAPI.UpdateSlackNotificationCustomization`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**templateId** | **string** | The template's ID. | 
+**slackNotificationId** | **string** | The ID of one of your account's Slack notifications that posts for the template. | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiUpdateSlackNotificationCustomizationRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+ **body** | [**UpdateSlackNotificationCustomizationRequest**](UpdateSlackNotificationCustomizationRequest.md) | The template's changes to the account Slack notification, replacing any it had. Each setting you send is changed for this template, and the ones you leave out follow the account Slack notification. `enabled: false` stops it posting for this template; left out, it posts. | 
+ **idempotencyKey** | **string** | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links. | 
+
+### Return type
+
+[**SlackNotification**](SlackNotification.md)
 
 ### Authorization
 

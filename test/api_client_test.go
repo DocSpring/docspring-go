@@ -98,6 +98,18 @@ func Test_docspring_ClientAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test ClientAPIService CreateAccountSlackNotification", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		resp, httpRes, err := apiClient.ClientAPI.CreateAccountSlackNotification(context.Background()).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test ClientAPIService CreateCombinedPdf", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -181,6 +193,20 @@ func Test_docspring_ClientAPIService(t *testing.T) {
 		var signatureRequestId string
 
 		resp, httpRes, err := apiClient.ClientAPI.CreateSignatureRequestToken(context.Background(), signatureRequestId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test ClientAPIService CreateSlackNotification", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var templateId string
+
+		resp, httpRes, err := apiClient.ClientAPI.CreateSlackNotification(context.Background(), templateId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -278,6 +304,20 @@ func Test_docspring_ClientAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test ClientAPIService DeleteAccountSlackNotification", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var slackNotificationId string
+
+		resp, httpRes, err := apiClient.ClientAPI.DeleteAccountSlackNotification(context.Background(), slackNotificationId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test ClientAPIService DeleteCustomFile", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -357,6 +397,36 @@ func Test_docspring_ClientAPIService(t *testing.T) {
 		var jobId string
 
 		resp, httpRes, err := apiClient.ClientAPI.DeleteJob(context.Background(), jobId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test ClientAPIService DeleteSlackNotification", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var templateId string
+		var slackNotificationId string
+
+		resp, httpRes, err := apiClient.ClientAPI.DeleteSlackNotification(context.Background(), templateId, slackNotificationId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test ClientAPIService DeleteSlackNotificationCustomization", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var templateId string
+		var slackNotificationId string
+
+		resp, httpRes, err := apiClient.ClientAPI.DeleteSlackNotificationCustomization(context.Background(), templateId, slackNotificationId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -498,6 +568,20 @@ func Test_docspring_ClientAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test ClientAPIService GetAccountSlackNotification", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var slackNotificationId string
+
+		resp, httpRes, err := apiClient.ClientAPI.GetAccountSlackNotification(context.Background(), slackNotificationId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test ClientAPIService GetCombinedPdf", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -602,6 +686,21 @@ func Test_docspring_ClientAPIService(t *testing.T) {
 		var signatureRequestId string
 
 		resp, httpRes, err := apiClient.ClientAPI.GetSignatureRequest(context.Background(), signatureRequestId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test ClientAPIService GetSlackNotification", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var templateId string
+		var slackNotificationId string
+
+		resp, httpRes, err := apiClient.ClientAPI.GetSlackNotification(context.Background(), templateId, slackNotificationId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -800,6 +899,18 @@ func Test_docspring_ClientAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test ClientAPIService ListAccountSlackNotifications", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		resp, httpRes, err := apiClient.ClientAPI.ListAccountSlackNotifications(context.Background()).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test ClientAPIService ListCombinedPdfs", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -867,6 +978,20 @@ func Test_docspring_ClientAPIService(t *testing.T) {
 		t.Skip("skip test")  // remove to run test
 
 		resp, httpRes, err := apiClient.ClientAPI.ListJobs(context.Background()).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test ClientAPIService ListSlackNotifications", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var templateId string
+
+		resp, httpRes, err := apiClient.ClientAPI.ListSlackNotifications(context.Background(), templateId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -1136,6 +1261,20 @@ func Test_docspring_ClientAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test ClientAPIService SendAccountSlackNotificationTestMessage", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var slackNotificationId string
+
+		resp, httpRes, err := apiClient.ClientAPI.SendAccountSlackNotificationTestMessage(context.Background(), slackNotificationId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test ClientAPIService SendEmailActionTestEmail", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -1144,6 +1283,21 @@ func Test_docspring_ClientAPIService(t *testing.T) {
 		var emailActionId string
 
 		resp, httpRes, err := apiClient.ClientAPI.SendEmailActionTestEmail(context.Background(), templateId, emailActionId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test ClientAPIService SendSlackNotificationTestMessage", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var templateId string
+		var slackNotificationId string
+
+		resp, httpRes, err := apiClient.ClientAPI.SendSlackNotificationTestMessage(context.Background(), templateId, slackNotificationId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -1201,6 +1355,20 @@ func Test_docspring_ClientAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test ClientAPIService UpdateAccountSlackNotification", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var slackNotificationId string
+
+		resp, httpRes, err := apiClient.ClientAPI.UpdateAccountSlackNotification(context.Background(), slackNotificationId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test ClientAPIService UpdateEmailAction", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -1238,6 +1406,36 @@ func Test_docspring_ClientAPIService(t *testing.T) {
 		var signatureRequestId string
 
 		resp, httpRes, err := apiClient.ClientAPI.UpdateSignatureRequest(context.Background(), signatureRequestId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test ClientAPIService UpdateSlackNotification", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var templateId string
+		var slackNotificationId string
+
+		resp, httpRes, err := apiClient.ClientAPI.UpdateSlackNotification(context.Background(), templateId, slackNotificationId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test ClientAPIService UpdateSlackNotificationCustomization", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var templateId string
+		var slackNotificationId string
+
+		resp, httpRes, err := apiClient.ClientAPI.UpdateSlackNotificationCustomization(context.Background(), templateId, slackNotificationId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
