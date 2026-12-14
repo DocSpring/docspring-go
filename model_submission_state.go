@@ -33,6 +33,7 @@ const (
 	SUBMISSIONSTATE_LICENSE_REVOKED SubmissionState = "license_revoked"
 	SUBMISSIONSTATE_ACCIDENTAL SubmissionState = "accidental"
 	SUBMISSIONSTATE_DECLINED SubmissionState = "declined"
+	SUBMISSIONSTATE_CANCELLED SubmissionState = "cancelled"
 )
 
 // All allowed values of SubmissionState enum
@@ -50,6 +51,7 @@ var AllowedSubmissionStateEnumValues = []SubmissionState{
 	"license_revoked",
 	"accidental",
 	"declined",
+	"cancelled",
 }
 
 func (v *SubmissionState) UnmarshalJSON(src []byte) error {

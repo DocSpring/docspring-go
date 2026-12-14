@@ -600,6 +600,206 @@ func (a *ClientAPIService) AskSupportHelpExecute(r ApiAskSupportHelpRequest) (*S
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type ApiCancelSubmissionRequest struct {
+	ctx context.Context
+	ApiService *ClientAPIService
+	submissionId string
+	body *CancelSubmissionRequest
+	idempotencyKey *string
+}
+
+// Why the signature requests are cancelled. The body can be left out.
+func (r ApiCancelSubmissionRequest) Body(body CancelSubmissionRequest) ApiCancelSubmissionRequest {
+	r.body = &body
+	return r
+}
+
+// A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links.
+func (r ApiCancelSubmissionRequest) IdempotencyKey(idempotencyKey string) ApiCancelSubmissionRequest {
+	r.idempotencyKey = &idempotencyKey
+	return r
+}
+
+func (r ApiCancelSubmissionRequest) Execute() (*Submission, *http.Response, error) {
+	return r.ApiService.CancelSubmissionExecute(r)
+}
+
+/*
+CancelSubmission Cancel a submission's signature requests
+
+Cancels a submission's signature requests while a signer is still to finish. It's final: the submission's
+`state` becomes `cancelled`, no PDF is generated and no credits are used. Signing links say the request was
+cancelled, and each signer DocSpring had emailed a link gets an email, with your `reason` if you give one.
+
+A submission whose signers have all finished can't be cancelled, nor one that was declined or has expired.
+
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param submissionId The submission's ID.
+ @return ApiCancelSubmissionRequest
+*/
+func (a *ClientAPIService) CancelSubmission(ctx context.Context, submissionId string) ApiCancelSubmissionRequest {
+	return ApiCancelSubmissionRequest{
+		ApiService: a,
+		ctx: ctx,
+		submissionId: submissionId,
+	}
+}
+
+// Execute executes the request
+//  @return Submission
+func (a *ClientAPIService) CancelSubmissionExecute(r ApiCancelSubmissionRequest) (*Submission, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *Submission
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ClientAPIService.CancelSubmission")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/submissions/{submission_id}/cancel"
+	localVarPath = strings.Replace(localVarPath, "{"+"submission_id"+"}", url.PathEscape(parameterValueToString(r.submissionId, "submissionId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.body == nil {
+		return localVarReturnValue, nil, reportError("body is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.idempotencyKey != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "Idempotency-Key", r.idempotencyKey, "simple", "")
+	}
+	// body params
+	if r.body != nil {
+		localVarPostBody = r.body
+	}
+	if err := a.client.validateRequest("cancelSubmission", localVarQueryParams, localVarPostBody, localVarFormParams, formFiles); err != nil {
+		return localVarReturnValue, nil, err
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 409 {
+			var v ErrorResponse
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 403 {
+			var v ErrorResponse
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 422 {
+			var v ErrorResponse
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 404 {
+			var v ErrorResponse
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 401 {
+			var v ErrorResponse
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 429 {
+			var v ErrorResponse
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type ApiCompressPdfRequest struct {
 	ctx context.Context
 	ApiService *ClientAPIService
@@ -2860,16 +3060,17 @@ func (r ApiCreateSubmissionRequest) Execute() (*Submission, *http.Response, erro
 }
 
 /*
-CreateSubmission Generate a PDF
+CreateSubmission Create a submission
 
-Creates a submission: fills in a template with your data and generates a PDF. The PDF is generated in the
-background: on sync.api hosts the request waits for it (unless you pass `wait=false`), otherwise poll GET
-/submissions/{submission_id} until `state` isn't `pending`.
+Creates a submission: fills in a template with your data and makes its document, a PDF, or a Word template's
+Word document or OpenDocument file (`output_formats`). It's made in the background: on sync.api hosts the
+request waits for it (unless you pass `wait=false`), otherwise poll GET /submissions/{submission_id} until
+`state` isn't `pending`.
 
 Data that doesn't match the template's fields returns a 422 with an `invalid_data` error. The submission
 is still saved, with its errors, so you can find it in DocSpring: the error's `submission_id` is its ID.
 
-With `signature_requests`, the PDF is generated once everyone has signed. DocSpring emails each signer a
+With `signature_requests`, the document is made once everyone has signed. DocSpring emails each signer a
 link to sign, unless `send_email` is false, and can send reminders and the completed document.
 
 
@@ -3098,11 +3299,12 @@ func (r ApiCreateSubmissionBatchRequest) Execute() (*SubmissionBatch, *http.Resp
 }
 
 /*
-CreateSubmissionBatch Generate PDFs in a batch
+CreateSubmissionBatch Create a submission batch
 
-Creates up to 50 submissions in one request, from one template or several. The PDFs are only generated when
-every submission is valid. On sync.api hosts the request waits until every PDF has been generated (unless you
-pass `wait=false`), otherwise poll GET /submissions/batches/{submission_batch_id} until `processed_at` is set.
+Creates up to 50 submissions in one request, from one template or several. Their documents (PDFs, or Word
+templates' Word documents or OpenDocument files) are only made when every submission is valid. On sync.api
+hosts the request waits until every one has been made (unless you pass `wait=false`), otherwise poll GET
+/submissions/batches/{submission_batch_id} until `processed_at` is set.
 
 When any submission is invalid, nothing is generated and the request returns a 422. Submissions whose data
 doesn't match their template's fields are still saved with their errors (an `invalid_data` error, with each
@@ -16312,6 +16514,171 @@ func (a *ClientAPIService) SendEmailActionTestEmailExecute(r ApiSendEmailActionT
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type ApiSendSignatureRequestRequest struct {
+	ctx context.Context
+	ApiService *ClientAPIService
+	signatureRequestId string
+	idempotencyKey *string
+}
+
+// A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links.
+func (r ApiSendSignatureRequestRequest) IdempotencyKey(idempotencyKey string) ApiSendSignatureRequestRequest {
+	r.idempotencyKey = &idempotencyKey
+	return r
+}
+
+func (r ApiSendSignatureRequestRequest) Execute() (*SignatureRequest, *http.Response, error) {
+	return r.ApiService.SendSignatureRequestExecute(r)
+}
+
+/*
+SendSignatureRequest Send a signature request
+
+Emails the person their signing link, for the first time or again. Every email has a fresh link, which works
+for 7 days. For a submission whose signers DocSpring emails (created with `send_email`), and a signature
+request that's pending, has an email address and whose turn has come when the signers sign in order.
+
+A person can be sent their link once every 10 minutes: a sooner request gets a 429 with a `Retry-After`
+header. The email counts toward the account's daily limit.
+
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param signatureRequestId The signature request's ID.
+ @return ApiSendSignatureRequestRequest
+*/
+func (a *ClientAPIService) SendSignatureRequest(ctx context.Context, signatureRequestId string) ApiSendSignatureRequestRequest {
+	return ApiSendSignatureRequestRequest{
+		ApiService: a,
+		ctx: ctx,
+		signatureRequestId: signatureRequestId,
+	}
+}
+
+// Execute executes the request
+//  @return SignatureRequest
+func (a *ClientAPIService) SendSignatureRequestExecute(r ApiSendSignatureRequestRequest) (*SignatureRequest, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *SignatureRequest
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ClientAPIService.SendSignatureRequest")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/signature_requests/{signature_request_id}/send"
+	localVarPath = strings.Replace(localVarPath, "{"+"signature_request_id"+"}", url.PathEscape(parameterValueToString(r.signatureRequestId, "signatureRequestId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.idempotencyKey != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "Idempotency-Key", r.idempotencyKey, "simple", "")
+	}
+	if err := a.client.validateRequest("sendSignatureRequest", localVarQueryParams, localVarPostBody, localVarFormParams, formFiles); err != nil {
+		return localVarReturnValue, nil, err
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 429 {
+			var v ErrorResponse
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 409 {
+			var v ErrorResponse
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 404 {
+			var v ErrorResponse
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 401 {
+			var v ErrorResponse
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type ApiSendSlackNotificationTestMessageRequest struct {
 	ctx context.Context
 	ApiService *ClientAPIService
@@ -17686,9 +18053,12 @@ func (r ApiUpdateSignatureRequestRequest) Execute() (*SignatureRequest, *http.Re
 /*
 UpdateSignatureRequest Update a signature request
 
-Changes a pending signature request's metadata, or how your app authenticated the person (for the audit trail).
-Once the person has opened it, only its metadata can be changed, and a completed or declined signature
-request can't be changed.
+Changes a pending signature request: the person's name or email address, its metadata, or how your app
+authenticated the person (for the audit trail). Once the person has opened it, only the name, the email
+address and the metadata can be changed, and a completed or declined signature request can't be changed.
+
+A new email address (not only a change of case) stops every signing link made for the old one. When DocSpring
+had emailed the person their link, it emails the new address a fresh one.
 
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
@@ -18986,7 +19356,7 @@ type ApiUploadTemplateRequest struct {
 	idempotencyKey *string
 }
 
-// A PDF (for a PDF template) or a Word document (.docx or .odt, for a Word template). DocSpring converts an OpenDocument text file (.odt) to a Word document after responding: the template's `document.state` is `converting` until then (sync.api hosts wait for it).
+// A PDF (for a PDF template) or a Word document (.docx or .odt, for a Word template). A PDF whose XFA form draws its own pages (a dynamic XFA form) makes an XFA Form; to make one from a static XFA form, use POST /templates with `template_type` `xfa_form`. DocSpring converts an OpenDocument text file (.odt) to a Word document after responding: the template's `document.state` is `converting` until then (sync.api hosts wait for it).
 func (r ApiUploadTemplateRequest) Document(document *os.File) ApiUploadTemplateRequest {
 	r.document = document
 	return r
@@ -19022,7 +19392,7 @@ func (r ApiUploadTemplateRequest) AiFieldNamingLanguage(aiFieldNamingLanguage Ai
 	return r
 }
 
-// Set up the PDF's fields as DocSpring's "Automatically detect fields" upload option does: import or detect the fields, name them with AI, and set up conditional logic. `field_source`, `field_naming` and `field_logic` choose how. Default false. `document.page_processing_statuses` and `document.field_logic_status` show how it's going, and `document.state` becomes `processed` once every page's fields are set up.
+// Set up the PDF's fields as DocSpring's "Automatically detect fields" upload option does: import or detect the fields, name them with AI, and set up conditional logic. `field_source`, `field_naming` and `field_logic` choose how. Default false. `document.page_processing_statuses` and `document.field_logic_status` show how it's going, and `document.state` becomes `processed` once every page's fields are set up. An XFA Form's fields come from its form, so for one `detect_fields` only names them with AI, and the other field setup options don't apply. A dynamic XFA form sent as a `pdf` template becomes an XFA Form: `detect_fields` names its fields with AI unless `field_naming` is `preserve`.
 func (r ApiUploadTemplateRequest) DetectFields(detectFields bool) ApiUploadTemplateRequest {
 	r.detectFields = &detectFields
 	return r

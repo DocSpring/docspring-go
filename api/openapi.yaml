@@ -9412,6 +9412,7 @@ paths:
                     auth_user_id_hash: null
                     auth_username_hash: null
                     auth_phone_number_hash: null
+                    access_code_required: false
                     ip_address: null
                     user_agent: null
                     created_at: 2018-10-20T09:00:00Z
@@ -9480,9 +9481,12 @@ paths:
       - Client
     put:
       description: |
-        Changes a pending signature request's metadata, or how your app authenticated the person (for the audit trail).
-        Once the person has opened it, only its metadata can be changed, and a completed or declined signature
-        request can't be changed.
+        Changes a pending signature request: the person's name or email address, its metadata, or how your app
+        authenticated the person (for the audit trail). Once the person has opened it, only the name, the email
+        address and the metadata can be changed, and a completed or declined signature request can't be changed.
+
+        A new email address (not only a change of case) stops every signing link made for the old one. When DocSpring
+        had emailed the person their link, it emails the new address a fresh one.
       operationId: updateSignatureRequest
       parameters:
       - description: The signature request's ID.
@@ -9566,6 +9570,7 @@ paths:
                     auth_user_id_hash: 8ae0e445664ca53407906db8638d8ba07a2383f656383a4427bed1ab645ca29a
                     auth_username_hash: null
                     auth_phone_number_hash: null
+                    access_code_required: false
                     ip_address: null
                     user_agent: null
                     created_at: 2018-10-20T09:00:00Z
@@ -9600,7 +9605,7 @@ paths:
                       code: validation_failed
                       message: "Invalid request: /auth_type must be one of: \"password\"\
                         , \"oauth\", \"email_link\", \"phone_number\", \"ldap\", \"\
-                        saml\"; /name isn't a documented property"
+                        saml\"; /role isn't a documented property"
                       details:
                       - code: enum
                         message: "must be one of: \"password\", \"oauth\", \"email_link\"\
@@ -9608,7 +9613,7 @@ paths:
                         pointer: /auth_type
                       - code: unknown_property
                         message: isn't a documented property
-                        pointer: /name
+                        pointer: /role
                       request_id: req_1234567890abcdef01
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
@@ -9673,6 +9678,174 @@ paths:
       tags:
       - Client
       x-codegen-request-body-name: body
+  /signature_requests/{signature_request_id}/send:
+    post:
+      description: |
+        Emails the person their signing link, for the first time or again. Every email has a fresh link, which works
+        for 7 days. For a submission whose signers DocSpring emails (created with `send_email`), and a signature
+        request that's pending, has an email address and whose turn has come when the signers sign in order.
+
+        A person can be sent their link once every 10 minutes: a sooner request gets a 429 with a `Retry-After`
+        header. The email counts toward the account's daily limit.
+      operationId: sendSignatureRequest
+      parameters:
+      - description: The signature request's ID.
+        example: srq_1234567890abcdef01
+        explode: false
+        in: path
+        name: signature_request_id
+        required: true
+        schema:
+          type: string
+        style: simple
+      - description: "A key of your own, such as a UUID, that makes it safe to send\
+          \ this request again: for 24 hours, DocSpring answers a request with the\
+          \ same key from the same API token with the first request's response (and\
+          \ an `Idempotent-Replayed: true` header) instead of processing it again.\
+          \ Send a new key with each new request, and the same key each time you send\
+          \ the same request again, such as after a timeout, a network error or a\
+          \ 5xx. The same key with a different request is a 422 `idempotency_key_reused`.\
+          \ A 409 `idempotency_key_in_use` with a `Retry-After` header means the first\
+          \ request is still being processed: send the request again then. A repeated\
+          \ response is the first one as it was, so its `download_url` links may have\
+          \ expired: use `permanent_url`, or get the record again for new links."
+        explode: false
+        in: header
+        name: Idempotency-Key
+        required: false
+        schema:
+          type: string
+          x-pattern-message: can only contain printable ASCII characters
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              examples:
+                signing link emailed:
+                  summary: signing link emailed
+                  value:
+                    id: srq_1234567890abcdef01
+                    submission_id: sub_1234567890abcdef01
+                    name: John Smith
+                    email: john@example.com
+                    fields:
+                    - last_name
+                    metadata:
+                      user_id: 42
+                    role: Signer 1
+                    sort_order: 0
+                    send_email: true
+                    signing_step: null
+                    sent_at: null
+                    email_status: null
+                    state: pending
+                    data:
+                      last_name: Smith
+                    viewed_at: null
+                    completed_at: null
+                    declined_at: null
+                    auth_type: email_link
+                    auth_second_factor_type: none
+                    auth_provider: null
+                    auth_session_started_at: null
+                    auth_session_id_hash: null
+                    auth_user_id_hash: null
+                    auth_username_hash: null
+                    auth_phone_number_hash: null
+                    access_code_required: false
+                    ip_address: null
+                    user_agent: null
+                    created_at: 2018-10-20T09:00:00Z
+                    updated_at: 2018-10-20T09:00:00Z
+              schema:
+                $ref: "#/components/schemas/SignatureRequest"
+          description: signing link emailed
+        "429":
+          content:
+            application/json:
+              examples:
+                sent less than 10 minutes ago:
+                  summary: sent less than 10 minutes ago
+                  value:
+                    error:
+                      code: sent_recently
+                      message: This signer was emailed their link less than 10 minutes
+                        ago.
+                      details: []
+                      request_id: req_1234567890abcdef01
+                rate limited:
+                  summary: rate limited
+                  value:
+                    error:
+                      code: rate_limited
+                      message: Too many requests. Try again in 12 seconds.
+                      details: []
+                      request_id: req_1234567890abcdef01
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+          description: "sent less than 10 minutes ago, or too many requests: wait\
+            \ the number of seconds in the Retry-After header, then send the request\
+            \ again."
+          headers:
+            Retry-After:
+              description: Seconds until you can send the request again.
+              explode: false
+              schema:
+                type: integer
+              style: simple
+        "409":
+          content:
+            application/json:
+              examples:
+                the signing link can't be sent:
+                  summary: the signing link can't be sent
+                  value:
+                    error:
+                      code: conflict
+                      message: "The signing link can't be sent: the signature request\
+                        \ has been completed."
+                      details: []
+                      request_id: req_1234567890abcdef01
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+          description: the signing link can't be sent
+        "404":
+          content:
+            application/json:
+              examples:
+                signature request not found:
+                  summary: signature request not found
+                  value:
+                    error:
+                      code: not_found
+                      message: There's no signature request with ID srq_1234567890abcdef09
+                        in this account.
+                      details: []
+                      request_id: req_1234567890abcdef01
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+          description: signature request not found
+        "401":
+          content:
+            application/json:
+              examples:
+                authentication failed:
+                  summary: authentication failed
+                  value:
+                    error:
+                      code: unauthorized
+                      message: The Authorization header is missing. Send your API
+                        token ID and secret with HTTP Basic auth (our client libraries
+                        read DOCSPRING_TOKEN_ID and DOCSPRING_TOKEN_SECRET). See https://docspring.com/docs/api-guide/authentication/
+                      details: []
+                      request_id: req_1234567890abcdef01
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+          description: authentication failed
+      summary: Send a signature request
+      tags:
+      - Client
   /signature_requests/{signature_request_id}/tokens:
     post:
       description: |
@@ -11307,9 +11480,10 @@ paths:
   /submissions/batches:
     post:
       description: |
-        Creates up to 50 submissions in one request, from one template or several. The PDFs are only generated when
-        every submission is valid. On sync.api hosts the request waits until every PDF has been generated (unless you
-        pass `wait=false`), otherwise poll GET /submissions/batches/{submission_batch_id} until `processed_at` is set.
+        Creates up to 50 submissions in one request, from one template or several. Their documents (PDFs, or Word
+        templates' Word documents or OpenDocument files) are only made when every submission is valid. On sync.api
+        hosts the request waits until every one has been made (unless you pass `wait=false`), otherwise poll GET
+        /submissions/batches/{submission_batch_id} until `processed_at` is set.
 
         When any submission is invalid, nothing is generated and the request returns a 422. Submissions whose data
         doesn't match their template's fields are still saved with their errors (an `invalid_data` error, with each
@@ -11435,6 +11609,8 @@ paths:
                       output_formats:
                       - pdf
                       preview_generated_at: null
+                      cancelled_at: null
+                      cancellation_reason: null
                     - id: sub_1234567890abcdef02
                       template_id: tpl_1234567890abcdef01
                       template_type: pdf
@@ -11463,6 +11639,8 @@ paths:
                       output_formats:
                       - pdf
                       preview_generated_at: null
+                      cancelled_at: null
+                      cancellation_reason: null
                     processed_at: null
                     created_at: 2018-10-20T09:00:00Z
                     updated_at: 2018-10-20T09:00:00Z
@@ -11504,6 +11682,8 @@ paths:
                       output_formats:
                       - pdf
                       preview_generated_at: null
+                      cancelled_at: null
+                      cancellation_reason: null
                     - id: sub_1234567890abcdef02
                       template_id: tpl_1234567890abcdef02
                       template_type: html
@@ -11531,6 +11711,8 @@ paths:
                       output_formats:
                       - pdf
                       preview_generated_at: null
+                      cancelled_at: null
+                      cancellation_reason: null
                     - id: sub_1234567890abcdef03
                       template_id: tpl_1234567890abcdef01
                       template_type: pdf
@@ -11558,6 +11740,8 @@ paths:
                       output_formats:
                       - pdf
                       preview_generated_at: null
+                      cancelled_at: null
+                      cancellation_reason: null
                     processed_at: null
                     created_at: 2018-10-20T09:00:00Z
                     updated_at: 2018-10-20T09:00:00Z
@@ -11746,7 +11930,7 @@ paths:
           description: "On a sync.api host, the wait ran out: the record was saved\
             \ and is still being processed. Get it by the ID in the error's submission_batch_id\
             \ instead of sending the request again."
-      summary: Generate PDFs in a batch
+      summary: Create a submission batch
       tags:
       - Client
       x-codegen-request-body-name: body
@@ -11819,6 +12003,8 @@ paths:
                       output_formats:
                       - pdf
                       preview_generated_at: null
+                      cancelled_at: null
+                      cancellation_reason: null
                     - id: sub_1234567890abcdef06
                       template_id: tpl_1234567890abcdef01
                       template_type: pdf
@@ -11846,6 +12032,8 @@ paths:
                       output_formats:
                       - pdf
                       preview_generated_at: null
+                      cancelled_at: null
+                      cancellation_reason: null
                     processed_at: null
                     created_at: 2018-10-20T08:59:00Z
                     updated_at: 2018-10-20T09:00:00Z
@@ -11890,6 +12078,8 @@ paths:
                       output_formats:
                       - pdf
                       preview_generated_at: null
+                      cancelled_at: null
+                      cancellation_reason: null
                     - id: sub_1234567890abcdef06
                       template_id: tpl_1234567890abcdef01
                       template_type: pdf
@@ -11919,6 +12109,8 @@ paths:
                       output_formats:
                       - pdf
                       preview_generated_at: null
+                      cancelled_at: null
+                      cancellation_reason: null
                     processed_at: null
                     created_at: 2018-10-20T08:59:00Z
                     updated_at: 2018-10-20T09:00:00Z
@@ -12585,14 +12777,15 @@ paths:
       - Client
     post:
       description: |
-        Creates a submission: fills in a template with your data and generates a PDF. The PDF is generated in the
-        background: on sync.api hosts the request waits for it (unless you pass `wait=false`), otherwise poll GET
-        /submissions/{submission_id} until `state` isn't `pending`.
+        Creates a submission: fills in a template with your data and makes its document, a PDF, or a Word template's
+        Word document or OpenDocument file (`output_formats`). It's made in the background: on sync.api hosts the
+        request waits for it (unless you pass `wait=false`), otherwise poll GET /submissions/{submission_id} until
+        `state` isn't `pending`.
 
         Data that doesn't match the template's fields returns a 422 with an `invalid_data` error. The submission
         is still saved, with its errors, so you can find it in DocSpring: the error's `submission_id` is its ID.
 
-        With `signature_requests`, the PDF is generated once everyone has signed. DocSpring emails each signer a
+        With `signature_requests`, the document is made once everyone has signed. DocSpring emails each signer a
         link to sign, unless `send_email` is false, and can send reminders and the completed document.
       operationId: createSubmission
       parameters:
@@ -12835,6 +13028,8 @@ paths:
                     output_formats:
                     - pdf
                     preview_generated_at: null
+                    cancelled_at: null
+                    cancellation_reason: null
                 Word document submission created:
                   summary: Word document submission created
                   value:
@@ -12867,6 +13062,8 @@ paths:
                     - pdf
                     - docx
                     preview_generated_at: null
+                    cancelled_at: null
+                    cancellation_reason: null
                 submission with signature requests created:
                   summary: submission with signature requests created
                   value:
@@ -12919,6 +13116,7 @@ paths:
                       auth_user_id_hash: null
                       auth_username_hash: null
                       auth_phone_number_hash: null
+                      access_code_required: false
                       ip_address: null
                       user_agent: null
                       created_at: 2018-10-20T09:00:00Z
@@ -12929,6 +13127,8 @@ paths:
                     output_formats:
                     - pdf
                     preview_generated_at: null
+                    cancelled_at: null
+                    cancellation_reason: null
                 signature requests that DocSpring emails, one step at a time:
                   summary: "signature requests that DocSpring emails, one step at\
                     \ a time"
@@ -12980,6 +13180,7 @@ paths:
                       auth_user_id_hash: null
                       auth_username_hash: null
                       auth_phone_number_hash: null
+                      access_code_required: false
                       ip_address: null
                       user_agent: null
                       created_at: 2018-10-20T09:00:00Z
@@ -13011,6 +13212,7 @@ paths:
                       auth_user_id_hash: null
                       auth_username_hash: null
                       auth_phone_number_hash: null
+                      access_code_required: false
                       ip_address: null
                       user_agent: null
                       created_at: 2018-10-20T09:00:00Z
@@ -13021,6 +13223,8 @@ paths:
                     output_formats:
                     - pdf
                     preview_generated_at: null
+                    cancelled_at: null
+                    cancellation_reason: null
                 signature requests for some of the signers:
                   summary: signature requests for some of the signers
                   value:
@@ -13071,6 +13275,7 @@ paths:
                       auth_user_id_hash: null
                       auth_username_hash: null
                       auth_phone_number_hash: null
+                      access_code_required: false
                       ip_address: null
                       user_agent: null
                       created_at: 2018-10-20T09:00:00Z
@@ -13102,6 +13307,7 @@ paths:
                       auth_user_id_hash: null
                       auth_username_hash: null
                       auth_phone_number_hash: null
+                      access_code_required: false
                       ip_address: null
                       user_agent: null
                       created_at: 2018-10-20T09:00:00Z
@@ -13112,6 +13318,8 @@ paths:
                     output_formats:
                     - pdf
                     preview_generated_at: null
+                    cancelled_at: null
+                    cancellation_reason: null
                 a signature request without a field list:
                   summary: a signature request without a field list
                   value:
@@ -13164,6 +13372,7 @@ paths:
                       auth_user_id_hash: null
                       auth_username_hash: null
                       auth_phone_number_hash: null
+                      access_code_required: false
                       ip_address: null
                       user_agent: null
                       created_at: 2018-10-20T09:00:00Z
@@ -13174,6 +13383,8 @@ paths:
                     output_formats:
                     - pdf
                     preview_generated_at: null
+                    cancelled_at: null
+                    cancellation_reason: null
                 signature requests with a shared field list and an editable prefilled value:
                   summary: signature requests with a shared field list and an editable
                     prefilled value
@@ -13227,6 +13438,7 @@ paths:
                       auth_user_id_hash: null
                       auth_username_hash: null
                       auth_phone_number_hash: null
+                      access_code_required: false
                       ip_address: null
                       user_agent: null
                       created_at: 2018-10-20T09:00:00Z
@@ -13257,6 +13469,7 @@ paths:
                       auth_user_id_hash: null
                       auth_username_hash: null
                       auth_phone_number_hash: null
+                      access_code_required: false
                       ip_address: null
                       user_agent: null
                       created_at: 2018-10-20T09:00:00Z
@@ -13267,6 +13480,8 @@ paths:
                     output_formats:
                     - pdf
                     preview_generated_at: null
+                    cancelled_at: null
+                    cancellation_reason: null
               schema:
                 $ref: "#/components/schemas/Submission"
           description: submission created
@@ -13438,7 +13653,7 @@ paths:
           description: "On a sync.api host, the wait ran out: the record was saved\
             \ and is still being processed. Get it by the ID in the error's submission_id\
             \ instead of sending the request again."
-      summary: Generate a PDF
+      summary: Create a submission
       tags:
       - Client
       x-codegen-request-body-name: body
@@ -13703,6 +13918,8 @@ paths:
                     output_formats:
                     - pdf
                     preview_generated_at: null
+                    cancelled_at: null
+                    cancellation_reason: null
               schema:
                 $ref: "#/components/schemas/Submission"
           description: submission expired
@@ -13843,6 +14060,8 @@ paths:
                     output_formats:
                     - pdf
                     preview_generated_at: null
+                    cancelled_at: null
+                    cancellation_reason: null
                 processed submission with images of its pages:
                   summary: processed submission with images of its pages
                   value:
@@ -13909,6 +14128,8 @@ paths:
                     - pdf
                     - png
                     preview_generated_at: null
+                    cancelled_at: null
+                    cancellation_reason: null
                 processed Word document submission:
                   summary: processed Word document submission
                   value:
@@ -13949,6 +14170,8 @@ paths:
                     output_formats:
                     - docx
                     preview_generated_at: null
+                    cancelled_at: null
+                    cancellation_reason: null
               schema:
                 $ref: "#/components/schemas/Submission"
           description: processed submission
@@ -14103,6 +14326,7 @@ paths:
                       auth_user_id_hash: null
                       auth_username_hash: null
                       auth_phone_number_hash: null
+                      access_code_required: false
                       ip_address: null
                       user_agent: null
                       created_at: 2018-10-20T09:00:00Z
@@ -14113,6 +14337,8 @@ paths:
                     output_formats:
                     - pdf
                     preview_generated_at: null
+                    cancelled_at: null
+                    cancellation_reason: null
               schema:
                 $ref: "#/components/schemas/Submission"
           description: preview requested
@@ -14191,6 +14417,240 @@ paths:
       summary: Generate a preview PDF
       tags:
       - Client
+  /submissions/{submission_id}/cancel:
+    post:
+      description: |
+        Cancels a submission's signature requests while a signer is still to finish. It's final: the submission's
+        `state` becomes `cancelled`, no PDF is generated and no credits are used. Signing links say the request was
+        cancelled, and each signer DocSpring had emailed a link gets an email, with your `reason` if you give one.
+
+        A submission whose signers have all finished can't be cancelled, nor one that was declined or has expired.
+      operationId: cancelSubmission
+      parameters:
+      - description: The submission's ID.
+        example: sub_1234567890abcdef03
+        explode: false
+        in: path
+        name: submission_id
+        required: true
+        schema:
+          type: string
+        style: simple
+      - description: "A key of your own, such as a UUID, that makes it safe to send\
+          \ this request again: for 24 hours, DocSpring answers a request with the\
+          \ same key from the same API token with the first request's response (and\
+          \ an `Idempotent-Replayed: true` header) instead of processing it again.\
+          \ Send a new key with each new request, and the same key each time you send\
+          \ the same request again, such as after a timeout, a network error or a\
+          \ 5xx. The same key with a different request is a 422 `idempotency_key_reused`.\
+          \ A 409 `idempotency_key_in_use` with a `Retry-After` header means the first\
+          \ request is still being processed: send the request again then. A repeated\
+          \ response is the first one as it was, so its `download_url` links may have\
+          \ expired: use `permanent_url`, or get the record again for new links."
+        explode: false
+        in: header
+        name: Idempotency-Key
+        required: false
+        schema:
+          type: string
+          x-pattern-message: can only contain printable ASCII characters
+        style: simple
+      requestBody:
+        content:
+          application/json:
+            examples:
+              signature requests cancelled:
+                summary: signature requests cancelled
+                value:
+                  reason: The lease terms changed. We will send a new one.
+            schema:
+              $ref: "#/components/schemas/CancelSubmissionRequest"
+        description: Why the signature requests are cancelled. The body can be left
+          out.
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              examples:
+                signature requests cancelled:
+                  summary: signature requests cancelled
+                  value:
+                    id: sub_1234567890abcdef03
+                    template_id: tpl_1234567890abcdef01
+                    template_type: pdf
+                    template_version: null
+                    batch_id: null
+                    source: api
+                    state: cancelled
+                    test: false
+                    editable: false
+                    data:
+                      phone_number: "+11234567890"
+                    data_errors: []
+                    error_message: null
+                    metadata: {}
+                    files: {}
+                    expired: false
+                    expires_at: 2018-10-27T09:00:00Z
+                    processed_at: null
+                    created_at: 2018-10-20T09:00:00Z
+                    updated_at: 2018-10-20T09:00:00Z
+                    has_password: false
+                    signature_requests:
+                    - id: srq_1234567890abcdef01
+                      submission_id: sub_1234567890abcdef03
+                      name: Test Request User 1
+                      email: test-request1@example.com
+                      fields:
+                      - first_name
+                      - last_name
+                      metadata: {}
+                      role: Signer 1
+                      sort_order: 0
+                      send_email: false
+                      signing_step: null
+                      sent_at: null
+                      email_status: null
+                      state: pending
+                      data: {}
+                      viewed_at: null
+                      completed_at: null
+                      declined_at: null
+                      auth_type: email_link
+                      auth_second_factor_type: none
+                      auth_provider: null
+                      auth_session_started_at: null
+                      auth_session_id_hash: null
+                      auth_user_id_hash: null
+                      auth_username_hash: null
+                      auth_phone_number_hash: null
+                      access_code_required: false
+                      ip_address: null
+                      user_agent: null
+                      created_at: 2018-10-20T09:00:00Z
+                      updated_at: 2018-10-20T09:00:00Z
+                    signing_order: parallel
+                    actions: []
+                    truncated_text: {}
+                    output_formats:
+                    - pdf
+                    preview_generated_at: null
+                    cancelled_at: 2018-10-20T09:00:00Z
+                    cancellation_reason: The lease terms changed. We will send a new
+                      one.
+              schema:
+                $ref: "#/components/schemas/Submission"
+          description: signature requests cancelled
+        "409":
+          content:
+            application/json:
+              examples:
+                the signature requests can't be cancelled:
+                  summary: the signature requests can't be cancelled
+                  value:
+                    error:
+                      code: conflict
+                      message: This submission has no signature requests to cancel.
+                      details: []
+                      request_id: req_1234567890abcdef01
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+          description: the signature requests can't be cancelled
+        "403":
+          content:
+            application/json:
+              examples:
+                a test API token and a live submission:
+                  summary: a test API token and a live submission
+                  value:
+                    error:
+                      code: forbidden
+                      message: You must use a live API token to cancel a live submission's
+                        signature requests.
+                      details: []
+                      request_id: req_1234567890abcdef01
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+          description: a test API token and a live submission
+        "422":
+          content:
+            application/json:
+              examples:
+                reason too long:
+                  summary: reason too long
+                  value:
+                    error:
+                      code: validation_failed
+                      message: "Invalid request: /reason must be at most 1000 characters"
+                      details:
+                      - code: maxLength
+                        message: must be at most 1000 characters
+                        pointer: /reason
+                      request_id: req_1234567890abcdef01
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+          description: reason too long
+        "404":
+          content:
+            application/json:
+              examples:
+                submission not found:
+                  summary: submission not found
+                  value:
+                    error:
+                      code: not_found
+                      message: There's no submission with ID sub_1234567890abcdef09
+                        in this account.
+                      details: []
+                      request_id: req_1234567890abcdef01
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+          description: submission not found
+        "401":
+          content:
+            application/json:
+              examples:
+                authentication failed:
+                  summary: authentication failed
+                  value:
+                    error:
+                      code: unauthorized
+                      message: The Authorization header is missing. Send your API
+                        token ID and secret with HTTP Basic auth (our client libraries
+                        read DOCSPRING_TOKEN_ID and DOCSPRING_TOKEN_SECRET). See https://docspring.com/docs/api-guide/authentication/
+                      details: []
+                      request_id: req_1234567890abcdef01
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+          description: authentication failed
+        "429":
+          content:
+            application/json:
+              examples:
+                rate limited:
+                  summary: rate limited
+                  value:
+                    error:
+                      code: rate_limited
+                      message: Too many requests. Try again in 12 seconds.
+                      details: []
+                      request_id: req_1234567890abcdef01
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+          description: "Too many requests: wait the number of seconds in the Retry-After\
+            \ header, then send the request again."
+          headers:
+            Retry-After:
+              description: Seconds until you can send the request again.
+              explode: false
+              schema:
+                type: integer
+              style: simple
+      summary: Cancel a submission's signature requests
+      tags:
+      - Client
+      x-codegen-request-body-name: body
   /submissions/{submission_id}/generate_files:
     post:
       description: |
@@ -14317,6 +14777,8 @@ paths:
                     - pdf
                     - png
                     preview_generated_at: null
+                    cancelled_at: null
+                    cancellation_reason: null
               schema:
                 $ref: "#/components/schemas/Submission"
           description: images of the pages requested
@@ -15907,6 +16369,7 @@ paths:
                     public_submissions: false
                     public_web_form: false
                     redirect_url: null
+                    signature_request_disclosure_url: null
                     signature_request_email_attachments: null
                     signature_request_from_address: null
                     signature_request_from_name: null
@@ -15962,6 +16425,7 @@ paths:
                     embed_edit_token: exampleEmbedEditTokenGenerated001
                     versions: []
                     override_account_expiry: false
+                    single_use: false
                 PDF template created from an upload:
                   summary: PDF template created from an upload
                   value:
@@ -16014,6 +16478,7 @@ paths:
                     public_submissions: false
                     public_web_form: false
                     redirect_url: null
+                    signature_request_disclosure_url: null
                     signature_request_email_attachments: null
                     signature_request_from_address: null
                     signature_request_from_name: null
@@ -16061,6 +16526,7 @@ paths:
                     embed_edit_token: exampleEmbedEditTokenGenerated001
                     versions: []
                     override_account_expiry: false
+                    single_use: false
                 PDF template whose fields DocSpring sets up:
                   summary: PDF template whose fields DocSpring sets up
                   value:
@@ -16113,6 +16579,7 @@ paths:
                     public_submissions: false
                     public_web_form: false
                     redirect_url: null
+                    signature_request_disclosure_url: null
                     signature_request_email_attachments: null
                     signature_request_from_address: null
                     signature_request_from_name: null
@@ -16160,6 +16627,7 @@ paths:
                     embed_edit_token: exampleEmbedEditTokenGenerated001
                     versions: []
                     override_account_expiry: false
+                    single_use: false
                 PDF template created from a URL:
                   summary: PDF template created from a URL
                   value:
@@ -16212,6 +16680,7 @@ paths:
                     public_submissions: false
                     public_web_form: false
                     redirect_url: null
+                    signature_request_disclosure_url: null
                     signature_request_email_attachments: null
                     signature_request_from_address: null
                     signature_request_from_name: null
@@ -16259,6 +16728,7 @@ paths:
                     embed_edit_token: exampleEmbedEditTokenGenerated001
                     versions: []
                     override_account_expiry: false
+                    single_use: false
                 PDF template created from base64:
                   summary: PDF template created from base64
                   value:
@@ -16311,6 +16781,7 @@ paths:
                     public_submissions: false
                     public_web_form: false
                     redirect_url: null
+                    signature_request_disclosure_url: null
                     signature_request_email_attachments: null
                     signature_request_from_address: null
                     signature_request_from_name: null
@@ -16358,6 +16829,7 @@ paths:
                     embed_edit_token: exampleEmbedEditTokenGenerated001
                     versions: []
                     override_account_expiry: false
+                    single_use: false
                 page design created:
                   summary: page design created
                   value:
@@ -16398,6 +16870,7 @@ paths:
                     public_submissions: false
                     public_web_form: false
                     redirect_url: null
+                    signature_request_disclosure_url: null
                     signature_request_email_attachments: null
                     signature_request_from_address: null
                     signature_request_from_name: null
@@ -16502,6 +16975,7 @@ paths:
                     embed_edit_token: exampleEmbedEditTokenGenerated001
                     versions: []
                     override_account_expiry: false
+                    single_use: false
                 Word template created from an upload:
                   summary: Word template created from an upload
                   value:
@@ -16554,6 +17028,7 @@ paths:
                     public_submissions: false
                     public_web_form: false
                     redirect_url: null
+                    signature_request_disclosure_url: null
                     signature_request_email_attachments: null
                     signature_request_from_address: null
                     signature_request_from_name: null
@@ -16609,6 +17084,7 @@ paths:
                     embed_edit_token: exampleEmbedEditTokenGenerated001
                     versions: []
                     override_account_expiry: false
+                    single_use: false
               schema:
                 $ref: "#/components/schemas/Template"
           description: HTML template created
@@ -16818,6 +17294,7 @@ paths:
                     public_submissions: false
                     public_web_form: false
                     redirect_url: null
+                    signature_request_disclosure_url: null
                     signature_request_email_attachments: null
                     signature_request_from_address: null
                     signature_request_from_name: null
@@ -16865,6 +17342,7 @@ paths:
                     embed_edit_token: exampleEmbedEditTokenGenerated001
                     versions: []
                     override_account_expiry: false
+                    single_use: false
                 Word template created:
                   summary: Word template created
                   value:
@@ -16917,6 +17395,7 @@ paths:
                     public_submissions: false
                     public_web_form: false
                     redirect_url: null
+                    signature_request_disclosure_url: null
                     signature_request_email_attachments: null
                     signature_request_from_address: null
                     signature_request_from_name: null
@@ -16972,6 +17451,7 @@ paths:
                     embed_edit_token: exampleEmbedEditTokenGenerated001
                     versions: []
                     override_account_expiry: false
+                    single_use: false
               schema:
                 $ref: "#/components/schemas/Template"
           description: PDF template created
@@ -17166,6 +17646,7 @@ paths:
                     public_submissions: false
                     public_web_form: false
                     redirect_url: null
+                    signature_request_disclosure_url: null
                     signature_request_email_attachments: null
                     signature_request_from_address: null
                     signature_request_from_name: null
@@ -17216,6 +17697,7 @@ paths:
                     embed_edit_token: exampleEmbedEditTokenForTemplate2
                     versions: []
                     override_account_expiry: true
+                    single_use: false
               schema:
                 $ref: "#/components/schemas/Template"
           description: template deleted
@@ -17404,6 +17886,7 @@ paths:
                     public_submissions: false
                     public_web_form: false
                     redirect_url: null
+                    signature_request_disclosure_url: null
                     signature_request_email_attachments: null
                     signature_request_from_address: null
                     signature_request_from_name: null
@@ -17451,6 +17934,7 @@ paths:
                     embed_edit_token: exampleEmbedEditTokenForTemplate1
                     versions: []
                     override_account_expiry: true
+                    single_use: false
                 Word template:
                   summary: Word template
                   value:
@@ -17503,6 +17987,7 @@ paths:
                     public_submissions: false
                     public_web_form: false
                     redirect_url: null
+                    signature_request_disclosure_url: null
                     signature_request_email_attachments: null
                     signature_request_from_address: null
                     signature_request_from_name: null
@@ -17553,6 +18038,7 @@ paths:
                     embed_edit_token: exampleEmbedEditTokenForTemplate3
                     versions: []
                     override_account_expiry: true
+                    single_use: false
                 HTML template:
                   summary: HTML template
                   value:
@@ -17593,6 +18079,7 @@ paths:
                     public_submissions: false
                     public_web_form: false
                     redirect_url: null
+                    signature_request_disclosure_url: null
                     signature_request_email_attachments: null
                     signature_request_from_address: null
                     signature_request_from_name: null
@@ -17643,6 +18130,7 @@ paths:
                     embed_edit_token: exampleEmbedEditTokenForTemplate2
                     versions: []
                     override_account_expiry: true
+                    single_use: false
                 page design:
                   summary: page design
                   value:
@@ -17683,6 +18171,7 @@ paths:
                     public_submissions: false
                     public_web_form: false
                     redirect_url: null
+                    signature_request_disclosure_url: null
                     signature_request_email_attachments: null
                     signature_request_from_address: null
                     signature_request_from_name: null
@@ -17782,6 +18271,7 @@ paths:
                     embed_edit_token: exampleEmbedEditTokenForTemplate8
                     versions: []
                     override_account_expiry: true
+                    single_use: false
                 published version:
                   summary: published version
                   value:
@@ -17842,6 +18332,7 @@ paths:
                     public_submissions: false
                     public_web_form: false
                     redirect_url: null
+                    signature_request_disclosure_url: null
                     signature_request_email_attachments: null
                     signature_request_from_address: null
                     signature_request_from_name: null
@@ -17898,6 +18389,7 @@ paths:
                         name: Test User 1
                         email: null
                     override_account_expiry: true
+                    single_use: false
               schema:
                 $ref: "#/components/schemas/Template"
           description: PDF template
@@ -18273,6 +18765,7 @@ paths:
                     public_submissions: false
                     public_web_form: false
                     redirect_url: null
+                    signature_request_disclosure_url: null
                     signature_request_email_attachments: null
                     signature_request_from_address: null
                     signature_request_from_name: null
@@ -18314,6 +18807,7 @@ paths:
                     embed_edit_token: exampleEmbedEditTokenForTemplate1
                     versions: []
                     override_account_expiry: true
+                    single_use: false
                 page design layout replaced:
                   summary: page design layout replaced
                   value:
@@ -18354,6 +18848,7 @@ paths:
                     public_submissions: false
                     public_web_form: false
                     redirect_url: null
+                    signature_request_disclosure_url: null
                     signature_request_email_attachments: null
                     signature_request_from_address: null
                     signature_request_from_name: null
@@ -18458,6 +18953,7 @@ paths:
                     embed_edit_token: exampleEmbedEditTokenForTemplate8
                     versions: []
                     override_account_expiry: true
+                    single_use: false
               schema:
                 $ref: "#/components/schemas/Template"
           description: template updated
@@ -18708,6 +19204,7 @@ paths:
                     public_submissions: false
                     public_web_form: false
                     redirect_url: null
+                    signature_request_disclosure_url: null
                     signature_request_email_attachments: null
                     signature_request_from_address: null
                     signature_request_from_name: null
@@ -18755,6 +19252,7 @@ paths:
                     embed_edit_token: exampleEmbedEditTokenForTemplate1
                     versions: []
                     override_account_expiry: true
+                    single_use: false
                 PDF to be replaced from a URL:
                   summary: PDF to be replaced from a URL
                   value:
@@ -18815,6 +19313,7 @@ paths:
                     public_submissions: false
                     public_web_form: false
                     redirect_url: null
+                    signature_request_disclosure_url: null
                     signature_request_email_attachments: null
                     signature_request_from_address: null
                     signature_request_from_name: null
@@ -18862,6 +19361,7 @@ paths:
                     embed_edit_token: exampleEmbedEditTokenForTemplate1
                     versions: []
                     override_account_expiry: true
+                    single_use: false
               schema:
                 $ref: "#/components/schemas/Template"
           description: PDF replaced
@@ -19108,6 +19608,7 @@ paths:
                     public_submissions: false
                     public_web_form: false
                     redirect_url: null
+                    signature_request_disclosure_url: null
                     signature_request_email_attachments: null
                     signature_request_from_address: null
                     signature_request_from_name: null
@@ -19155,6 +19656,7 @@ paths:
                     embed_edit_token: exampleEmbedEditTokenForTemplate1
                     versions: []
                     override_account_expiry: true
+                    single_use: false
               schema:
                 $ref: "#/components/schemas/Template"
           description: PDF replaced
@@ -19375,6 +19877,7 @@ paths:
                     public_submissions: false
                     public_web_form: false
                     redirect_url: null
+                    signature_request_disclosure_url: null
                     signature_request_email_attachments: null
                     signature_request_from_address: null
                     signature_request_from_name: null
@@ -19422,6 +19925,7 @@ paths:
                     embed_edit_token: exampleEmbedEditTokenGenerated001
                     versions: []
                     override_account_expiry: true
+                    single_use: false
               schema:
                 $ref: "#/components/schemas/Template"
           description: template copied
@@ -19632,6 +20136,7 @@ paths:
                     public_submissions: false
                     public_web_form: false
                     redirect_url: null
+                    signature_request_disclosure_url: null
                     signature_request_email_attachments: null
                     signature_request_from_address: null
                     signature_request_from_name: null
@@ -19679,6 +20184,7 @@ paths:
                     embed_edit_token: exampleEmbedEditTokenForTemplate1
                     versions: []
                     override_account_expiry: true
+                    single_use: false
               schema:
                 $ref: "#/components/schemas/Template"
           description: template moved
@@ -20059,6 +20565,7 @@ paths:
                     public_submissions: false
                     public_web_form: false
                     redirect_url: null
+                    signature_request_disclosure_url: null
                     signature_request_email_attachments: null
                     signature_request_from_address: null
                     signature_request_from_name: null
@@ -20115,6 +20622,7 @@ paths:
                         name: Test User 1
                         email: null
                     override_account_expiry: true
+                    single_use: false
               schema:
                 $ref: "#/components/schemas/Template"
           description: version restored
@@ -24159,11 +24667,12 @@ paths:
                         , \"combined_pdf.processed\", \"combined_pdf.failed\", \"\
                         job.processed\", \"job.failed\", \"submission_batch.processed\"\
                         , \"submission_batch.failed\", \"submission.created\", \"\
-                        submission.updated\", \"submission.expired\", \"signature_request.updated\"\
-                        , \"combined_pdf.expired\", \"job.expired\", \"template.created\"\
-                        , \"template.updated\", \"template.deleted\", \"webhook.created\"\
-                        , \"webhook.updated\", \"webhook.deleted\", \"custom_file.created\"\
-                        , \"folder.created\", \"folder.updated\", \"folder.deleted\""
+                        submission.updated\", \"submission.expired\", \"submission.cancelled\"\
+                        , \"signature_request.updated\", \"combined_pdf.expired\"\
+                        , \"job.expired\", \"template.created\", \"template.updated\"\
+                        , \"template.deleted\", \"webhook.created\", \"webhook.updated\"\
+                        , \"webhook.deleted\", \"custom_file.created\", \"folder.created\"\
+                        , \"folder.updated\", \"folder.deleted\""
                       details:
                       - code: enum
                         message: "must be one of: \"submission.processed\", \"submission.failed\"\
@@ -24173,11 +24682,12 @@ paths:
                           , \"combined_pdf.processed\", \"combined_pdf.failed\", \"\
                           job.processed\", \"job.failed\", \"submission_batch.processed\"\
                           , \"submission_batch.failed\", \"submission.created\", \"\
-                          submission.updated\", \"submission.expired\", \"signature_request.updated\"\
-                          , \"combined_pdf.expired\", \"job.expired\", \"template.created\"\
-                          , \"template.updated\", \"template.deleted\", \"webhook.created\"\
-                          , \"webhook.updated\", \"webhook.deleted\", \"custom_file.created\"\
-                          , \"folder.created\", \"folder.updated\", \"folder.deleted\""
+                          submission.updated\", \"submission.expired\", \"submission.cancelled\"\
+                          , \"signature_request.updated\", \"combined_pdf.expired\"\
+                          , \"job.expired\", \"template.created\", \"template.updated\"\
+                          , \"template.deleted\", \"webhook.created\", \"webhook.updated\"\
+                          , \"webhook.deleted\", \"custom_file.created\", \"folder.created\"\
+                          , \"folder.updated\", \"folder.deleted\""
                         parameter: event_type
                       request_id: req_1234567890abcdef01
               schema:
@@ -24323,11 +24833,11 @@ paths:
                         , \"combined_pdf.failed\", \"job.processed\", \"job.failed\"\
                         , \"submission_batch.processed\", \"submission_batch.failed\"\
                         , \"submission.created\", \"submission.updated\", \"submission.expired\"\
-                        , \"signature_request.updated\", \"combined_pdf.expired\"\
-                        , \"job.expired\", \"template.created\", \"template.updated\"\
-                        , \"template.deleted\", \"webhook.created\", \"webhook.updated\"\
-                        , \"webhook.deleted\", \"custom_file.created\", \"folder.created\"\
-                        , \"folder.updated\", \"folder.deleted\""
+                        , \"submission.cancelled\", \"signature_request.updated\"\
+                        , \"combined_pdf.expired\", \"job.expired\", \"template.created\"\
+                        , \"template.updated\", \"template.deleted\", \"webhook.created\"\
+                        , \"webhook.updated\", \"webhook.deleted\", \"custom_file.created\"\
+                        , \"folder.created\", \"folder.updated\", \"folder.deleted\""
                       details:
                       - code: enum
                         message: "must be one of: \"submission.processed\", \"submission.failed\"\
@@ -24337,11 +24847,12 @@ paths:
                           , \"combined_pdf.processed\", \"combined_pdf.failed\", \"\
                           job.processed\", \"job.failed\", \"submission_batch.processed\"\
                           , \"submission_batch.failed\", \"submission.created\", \"\
-                          submission.updated\", \"submission.expired\", \"signature_request.updated\"\
-                          , \"combined_pdf.expired\", \"job.expired\", \"template.created\"\
-                          , \"template.updated\", \"template.deleted\", \"webhook.created\"\
-                          , \"webhook.updated\", \"webhook.deleted\", \"custom_file.created\"\
-                          , \"folder.created\", \"folder.updated\", \"folder.deleted\""
+                          submission.updated\", \"submission.expired\", \"submission.cancelled\"\
+                          , \"signature_request.updated\", \"combined_pdf.expired\"\
+                          , \"job.expired\", \"template.created\", \"template.updated\"\
+                          , \"template.deleted\", \"webhook.created\", \"webhook.updated\"\
+                          , \"webhook.deleted\", \"custom_file.created\", \"folder.created\"\
+                          , \"folder.updated\", \"folder.deleted\""
                         pointer: /event_types/0
                       request_id: req_1234567890abcdef01
               schema:
@@ -25862,7 +26373,9 @@ components:
             \ (429): a submission that DocSpring would email would take your account\
             \ over its daily email limit, so nothing was saved. Send it again after\
             \ the `Retry-After` header's seconds (midnight UTC), or send the signing\
-            \ links yourself (`send_email: false`). `support_feedback_limit_reached`\
+            \ links yourself (`send_email: false`). `sent_recently` (429): the signer\
+            \ was emailed their signing link less than 10 minutes ago. Send it again\
+            \ after the `Retry-After` header's seconds. `support_feedback_limit_reached`\
             \ and `support_ticket_limit_reached` (429): the account has sent its 50\
             \ pieces of feedback or opened its 20 support tickets in 24 hours. Send\
             \ it again after the `Retry-After` header's seconds. `support_help_limit_reached`\
@@ -26139,10 +26652,12 @@ components:
             \ by every field with the same `name`."
           type: boolean
         editable:
-          description: "Text and check display only: prints the field as a fillable\
-            \ PDF form field instead of flat content (a text field with an `option_list`\
-            \ becomes a dropdown). A submission's `editable` option, when set, overrides\
-            \ this for every field. Shared by every field with the same `name`."
+          description: "Text and check display, and signature and initials fields:\
+            \ prints the field as a fillable PDF form field instead of flat content\
+            \ (a text field with an `option_list` becomes a dropdown, and a signature\
+            \ or initials field without a signature becomes an empty signature field).\
+            \ A submission's `editable` option, when set, overrides this for every\
+            \ field. Shared by every field with the same `name`."
           type: boolean
         default:
           description: "The value used when a submission leaves the field out, and\
@@ -26502,9 +27017,10 @@ components:
           type: integer
         shape_border_color:
           description: "Shape display only: the shape's border color, as a hex code.\
-            \ Null draws no border."
+            \ Null: a shape with a fill color has no border."
           type: string
           x-pattern-message: "must be a 6-digit hex color without #, like FF0000"
+          x-nullable: true
         shape_border_color_field_name:
           description: "Shape display only: the name of a data field whose value,\
             \ a hex code, sets the border color for each submission. That field is\
@@ -27745,6 +28261,7 @@ components:
         auth_user_id_hash: auth_user_id_hash
         auth_username_hash: auth_username_hash
         auth_phone_number_hash: auth_phone_number_hash
+        access_code_required: true
         ip_address: ip_address
         user_agent: user_agent
         created_at: 2000-01-23T04:56:07.000+00:00
@@ -27893,6 +28410,11 @@ components:
             \ of a salt and the phone number."
           type: string
           x-nullable: true
+        access_code_required:
+          description: "Whether the signing page asks the person for an access code\
+            \ before it shows them anything. You set the code with `access_code` and\
+            \ give it to them yourself: DocSpring never sends it or shows it again."
+          type: boolean
         ip_address:
           description: The IP address they completed the signature request from. Null
             in the events of a webhook that leaves out submission data.
@@ -27913,6 +28435,7 @@ components:
           format: date-time
           type: string
       required:
+      - access_code_required
       - auth_phone_number_hash
       - auth_provider
       - auth_second_factor_type
@@ -28414,6 +28937,7 @@ components:
             auth_user_id_hash: auth_user_id_hash
             auth_username_hash: auth_username_hash
             auth_phone_number_hash: auth_phone_number_hash
+            access_code_required: true
             ip_address: ip_address
             user_agent: user_agent
             created_at: 2000-01-23T04:56:07.000+00:00
@@ -28447,6 +28971,7 @@ components:
             auth_user_id_hash: auth_user_id_hash
             auth_username_hash: auth_username_hash
             auth_phone_number_hash: auth_phone_number_hash
+            access_code_required: true
             ip_address: ip_address
             user_agent: user_agent
             created_at: 2000-01-23T04:56:07.000+00:00
@@ -28481,6 +29006,8 @@ components:
           - pdf
           - pdf
           preview_generated_at: 2000-01-23T04:56:07.000+00:00
+          cancelled_at: 2000-01-23T04:56:07.000+00:00
+          cancellation_reason: cancellation_reason
         - id: id
           template_id: template_id
           template_type: ""
@@ -28543,6 +29070,7 @@ components:
             auth_user_id_hash: auth_user_id_hash
             auth_username_hash: auth_username_hash
             auth_phone_number_hash: auth_phone_number_hash
+            access_code_required: true
             ip_address: ip_address
             user_agent: user_agent
             created_at: 2000-01-23T04:56:07.000+00:00
@@ -28576,6 +29104,7 @@ components:
             auth_user_id_hash: auth_user_id_hash
             auth_username_hash: auth_username_hash
             auth_phone_number_hash: auth_phone_number_hash
+            access_code_required: true
             ip_address: ip_address
             user_agent: user_agent
             created_at: 2000-01-23T04:56:07.000+00:00
@@ -28610,6 +29139,8 @@ components:
           - pdf
           - pdf
           preview_generated_at: 2000-01-23T04:56:07.000+00:00
+          cancelled_at: 2000-01-23T04:56:07.000+00:00
+          cancellation_reason: cancellation_reason
         processed_at: 2000-01-23T04:56:07.000+00:00
         created_at: 2000-01-23T04:56:07.000+00:00
         updated_at: 2000-01-23T04:56:07.000+00:00
@@ -28752,12 +29283,13 @@ components:
             \ `error` if it's discarded or takes over 30 days. Every other state is\
             \ final, with no files: `invalid_data` (the data doesn't match the template's\
             \ fields: see `data_errors`), `declined` (a signature request was declined),\
-            \ and the states where generating the files failed, which have an `error_message`:\
-            \ `syntax_error` (a mistake in an HTML template's Liquid or SCSS, or in\
-            \ a Word template's tags), `image_download_failed` or `image_processing_failed`\
-            \ (an image in the data or the template couldn't be downloaded or read)\
-            \ and `error` (anything else). Older submissions can also be `license_revoked`\
-            \ or `accidental`."
+            \ `cancelled` (you cancelled its signature requests), and the states where\
+            \ generating the files failed, which have an `error_message`: `syntax_error`\
+            \ (a mistake in an HTML template's Liquid or SCSS, or in a Word template's\
+            \ tags), `image_download_failed` or `image_processing_failed` (an image\
+            \ in the data or the template couldn't be downloaded or read) and `error`\
+            \ (anything else). Older submissions can also be `license_revoked` or\
+            \ `accidental`."
           x-open-enum: true
         test:
           description: "Test PDFs have a watermark and are free. Live PDFs use credits.\
@@ -28765,10 +29297,12 @@ components:
             \ and the demo API token's are always live."
           type: boolean
         editable:
-          description: "`true` keeps the PDF's text and check fields fillable, and\
-            \ `false` flattens every field. Left out, the template decides: its `editable_submissions`\
-            \ setting, or each field's own Editable option. A response shows the template's\
-            \ setting when the request left this out. Can't be `true` with `signature_requests`."
+          description: "`true` keeps the PDF's text and check fields fillable and\
+            \ leaves an empty signature field where a signature or initials field\
+            \ has no signature, and `false` flattens every field. Left out, the template\
+            \ decides: its `editable_submissions` setting, or each field's own Editable\
+            \ option. A response shows the template's setting when the request left\
+            \ this out. Can't be `true` with `signature_requests`."
           type: boolean
         data:
           additionalProperties: true
@@ -28919,6 +29453,7 @@ components:
           auth_user_id_hash: auth_user_id_hash
           auth_username_hash: auth_username_hash
           auth_phone_number_hash: auth_phone_number_hash
+          access_code_required: true
           ip_address: ip_address
           user_agent: user_agent
           created_at: 2000-01-23T04:56:07.000+00:00
@@ -28952,6 +29487,7 @@ components:
           auth_user_id_hash: auth_user_id_hash
           auth_username_hash: auth_username_hash
           auth_phone_number_hash: auth_phone_number_hash
+          access_code_required: true
           ip_address: ip_address
           user_agent: user_agent
           created_at: 2000-01-23T04:56:07.000+00:00
@@ -28986,6 +29522,8 @@ components:
         - pdf
         - pdf
         preview_generated_at: 2000-01-23T04:56:07.000+00:00
+        cancelled_at: 2000-01-23T04:56:07.000+00:00
+        cancellation_reason: cancellation_reason
       properties:
         id:
           description: The submission's ID.
@@ -29025,12 +29563,13 @@ components:
             \ `error` if it's discarded or takes over 30 days. Every other state is\
             \ final, with no files: `invalid_data` (the data doesn't match the template's\
             \ fields: see `data_errors`), `declined` (a signature request was declined),\
-            \ and the states where generating the files failed, which have an `error_message`:\
-            \ `syntax_error` (a mistake in an HTML template's Liquid or SCSS, or in\
-            \ a Word template's tags), `image_download_failed` or `image_processing_failed`\
-            \ (an image in the data or the template couldn't be downloaded or read)\
-            \ and `error` (anything else). Older submissions can also be `license_revoked`\
-            \ or `accidental`."
+            \ `cancelled` (you cancelled its signature requests), and the states where\
+            \ generating the files failed, which have an `error_message`: `syntax_error`\
+            \ (a mistake in an HTML template's Liquid or SCSS, or in a Word template's\
+            \ tags), `image_download_failed` or `image_processing_failed` (an image\
+            \ in the data or the template couldn't be downloaded or read) and `error`\
+            \ (anything else). Older submissions can also be `license_revoked` or\
+            \ `accidental`."
           x-open-enum: true
         test:
           description: "Test PDFs have a watermark and are free. Live PDFs use credits.\
@@ -29038,10 +29577,12 @@ components:
             \ and the demo API token's are always live."
           type: boolean
         editable:
-          description: "`true` keeps the PDF's text and check fields fillable, and\
-            \ `false` flattens every field. Left out, the template decides: its `editable_submissions`\
-            \ setting, or each field's own Editable option. A response shows the template's\
-            \ setting when the request left this out. Can't be `true` with `signature_requests`."
+          description: "`true` keeps the PDF's text and check fields fillable and\
+            \ leaves an empty signature field where a signature or initials field\
+            \ has no signature, and `false` flattens every field. Left out, the template\
+            \ decides: its `editable_submissions` setting, or each field's own Editable\
+            \ option. A response shows the template's setting when the request left\
+            \ this out. Can't be `true` with `signature_requests`."
           type: boolean
         data:
           additionalProperties: true
@@ -29160,9 +29701,23 @@ components:
           format: date-time
           type: string
           x-nullable: true
+        cancelled_at:
+          description: When the submission's signature requests were cancelled. Null
+            unless `state` is `cancelled`.
+          format: date-time
+          type: string
+          x-nullable: true
+        cancellation_reason:
+          description: "The reason given when the signature requests were cancelled,\
+            \ which the signers' email shows. Null when none was given, and once the\
+            \ submission has expired."
+          type: string
+          x-nullable: true
       required:
       - actions
       - batch_id
+      - cancellation_reason
+      - cancelled_at
       - created_at
       - data
       - data_errors
@@ -29688,9 +30243,11 @@ components:
           description: "The width of a shape's border, in points, a whole number."
           type: integer
         shape_border_color:
-          description: "The color of a shape's border, as 6 hex digits without `#`."
+          description: "The color of a shape's border, as 6 hex digits without `#`.\
+            \ Null for no border on a shape with a fill color."
           type: string
           x-pattern-message: "must be a 6-digit hex color without #, like FF0000"
+          x-nullable: true
         shape_fill_color:
           description: "The color a shape is filled with, as 6 hex digits without\
             \ `#`. Null for no fill."
@@ -30447,8 +31004,12 @@ components:
           description: "`pdf`: fields placed on an uploaded PDF. `html`: a PDF rendered\
             \ from HTML and SCSS. `docx`: a Word document with tags where the data\
             \ goes, which makes Word documents or PDFs. `page_designer`: a page design,\
-            \ a PDF laid out in the Page Designer from its `layout`. It can't be changed\
-            \ after the template is created."
+            \ a PDF laid out in the Page Designer from its `layout`. `xfa_form`: an\
+            \ uploaded XFA form (an Adobe LiveCycle or AEM form, such as IRCC's and\
+            \ USCIS's), filled as Adobe Acrobat Reader fills it, with fields that\
+            \ come from the form. A PDF holding a dynamic XFA form makes an XFA Form\
+            \ even when the request asks for `pdf`: a PDF template can't fill it.\
+            \ It can't be changed after the template is created."
           x-open-enum: true
         output_format:
           allOf:
@@ -30576,6 +31137,7 @@ components:
         public_submissions: true
         public_web_form: true
         redirect_url: redirect_url
+        signature_request_disclosure_url: signature_request_disclosure_url
         signature_request_email_attachments: ""
         signature_request_from_address: signature_request_from_address
         signature_request_include_signing_token: true
@@ -30728,6 +31290,7 @@ components:
           published_at: 2000-01-23T04:56:07.000+00:00
           published_by: ""
         override_account_expiry: true
+        single_use: true
       properties:
         id:
           description: The template's ID.
@@ -30748,8 +31311,12 @@ components:
           description: "`pdf`: fields placed on an uploaded PDF. `html`: a PDF rendered\
             \ from HTML and SCSS. `docx`: a Word document with tags where the data\
             \ goes, which makes Word documents or PDFs. `page_designer`: a page design,\
-            \ a PDF laid out in the Page Designer from its `layout`. It can't be changed\
-            \ after the template is created."
+            \ a PDF laid out in the Page Designer from its `layout`. `xfa_form`: an\
+            \ uploaded XFA form (an Adobe LiveCycle or AEM form, such as IRCC's and\
+            \ USCIS's), filled as Adobe Acrobat Reader fills it, with fields that\
+            \ come from the form. A PDF holding a dynamic XFA form makes an XFA Form\
+            \ even when the request asks for `pdf`: a PDF template can't fill it.\
+            \ It can't be changed after the template is created."
           x-open-enum: true
         output_format:
           allOf:
@@ -30872,8 +31439,10 @@ components:
             \ accept only `web`."
           x-open-enum: true
         editable_submissions:
-          description: Generate PDFs whose text and check fields stay fillable ("Generate
-            Editable PDFs"). A submission's `editable` overrides it.
+          description: "Generate PDFs whose text and check fields stay fillable, with\
+            \ an empty signature field where a signature or initials field has no\
+            \ signature (\"Generate Editable PDFs\"). A submission's `editable` overrides\
+            \ it."
           type: boolean
         embed_domains:
           description: "The sites that can embed the template's live signature requests,\
@@ -30951,6 +31520,14 @@ components:
             \ of showing its success screen. After its `?` or `#`, it can have variables\
             \ such as `{{ data.first_name }}`, which the form fills in with what they\
             \ submitted."
+          type: string
+          x-nullable: true
+        signature_request_disclosure_url:
+          description: "Your own electronic records and signatures disclosure: the\
+            \ page that \"I agree to use electronic records and signatures\" links\
+            \ to on the signing form, where you tell signers how to get a paper copy\
+            \ and how to withdraw their consent. Null links to DocSpring's disclosure.\
+            \ The audit trail records the page each signer was shown."
           type: string
           x-nullable: true
         signature_request_email_attachments:
@@ -31192,6 +31769,15 @@ components:
             \ on also turns this on, unless the same request sets it, and so does\
             \ creating a template with `expire_submissions` on or off."
           type: boolean
+        single_use:
+          description: "Whether the template is a document sent for signature once.\
+            \ A single-use template isn't in the list of templates and doesn't count\
+            \ toward the plan's templates, and it makes one live signature request\
+            \ (test requests are unlimited). A live submission without signature requests\
+            \ is refused. Set it to false to save the document as a template, which\
+            \ is refused when the plan has no room for another template. A template\
+            \ can't be made single-use after it's created."
+          type: boolean
       required:
       - add_signature_request_submission_id_footers
       - ai_field_naming_language
@@ -31248,6 +31834,7 @@ components:
       - scss
       - show_fill_again_button
       - signature_request_cc
+      - signature_request_disclosure_url
       - signature_request_email_attachments
       - signature_request_from_address
       - signature_request_from_name
@@ -31256,6 +31843,7 @@ components:
       - signature_request_reply_to
       - signature_request_signing_url
       - signer_roles
+      - single_use
       - success_message
       - success_title
       - template_type
@@ -32957,6 +33545,7 @@ components:
       - invalid_data
       - rate_limited
       - daily_email_limit_reached
+      - sent_recently
       - support_feedback_limit_reached
       - support_help_limit_reached
       - support_ticket_limit_reached
@@ -33350,6 +33939,10 @@ components:
       - all_completed
       - email_bounced
       - email_marked_as_spam
+      - adopted_signature
+      - access_code_verified
+      - access_code_failed
+      - signer_changed
       title: SignatureRequestEventType
       type: string
     SignatureRequestMessageType:
@@ -33443,6 +34036,7 @@ components:
       - html
       - docx
       - page_designer
+      - xfa_form
       title: TemplateType
       type: string
     SubmissionSource:
@@ -33470,6 +34064,7 @@ components:
       - license_revoked
       - accidental
       - declined
+      - cancelled
       title: SubmissionState
       type: string
     SigningOrder:
@@ -33614,6 +34209,8 @@ components:
       - download_failed
       - converting
       - conversion_failed
+      - not_xfa_form
+      - unreadable_xfa_form
       title: TemplateDocumentState
       type: string
     TemplateDocumentSummary:
@@ -33637,9 +34234,11 @@ components:
             \ means it couldn't be downloaded, and `error_message` says why. `converting`\
             \ while DocSpring converts an OpenDocument file (.odt) uploaded to a Word\
             \ template to a Word document, and `conversion_failed` when it couldn't,\
-            \ with `error_message` saying why. A template keeps its document while\
-            \ a new one is downloaded or converted, and when it couldn't be. A Word\
-            \ document is `processed` once it's uploaded, downloaded or converted."
+            \ with `error_message` saying why. An XFA Form's PDF is `not_xfa_form`\
+            \ when it has no XFA form, and `unreadable_xfa_form` when its XFA form\
+            \ is incomplete or damaged. A template keeps its document while a new\
+            \ one is downloaded or converted, and when it couldn't be. A Word document\
+            \ is `processed` once it's uploaded, downloaded or converted."
           x-open-enum: true
         error_message:
           description: "Why the PDF couldn't be processed, or the document downloaded\
@@ -33788,9 +34387,11 @@ components:
             \ means it couldn't be downloaded, and `error_message` says why. `converting`\
             \ while DocSpring converts an OpenDocument file (.odt) uploaded to a Word\
             \ template to a Word document, and `conversion_failed` when it couldn't,\
-            \ with `error_message` saying why. A template keeps its document while\
-            \ a new one is downloaded or converted, and when it couldn't be. A Word\
-            \ document is `processed` once it's uploaded, downloaded or converted."
+            \ with `error_message` saying why. An XFA Form's PDF is `not_xfa_form`\
+            \ when it has no XFA form, and `unreadable_xfa_form` when its XFA form\
+            \ is incomplete or damaged. A template keeps its document while a new\
+            \ one is downloaded or converted, and when it couldn't be. A Word document\
+            \ is `processed` once it's uploaded, downloaded or converted."
           x-open-enum: true
         error_message:
           description: "Why the PDF couldn't be processed, or the document downloaded\
@@ -34313,6 +34914,7 @@ components:
       - submission.created
       - submission.updated
       - submission.expired
+      - submission.cancelled
       - signature_request.updated
       - combined_pdf.expired
       - job.expired
@@ -34642,10 +35244,12 @@ components:
             \ and the demo API token's are always live."
           type: boolean
         editable:
-          description: "`true` keeps the PDF's text and check fields fillable, and\
-            \ `false` flattens every field. Left out, the template decides: its `editable_submissions`\
-            \ setting, or each field's own Editable option. A response shows the template's\
-            \ setting when the request left this out. Can't be `true` with `signature_requests`."
+          description: "`true` keeps the PDF's text and check fields fillable and\
+            \ leaves an empty signature field where a signature or initials field\
+            \ has no signature, and `false` flattens every field. Left out, the template\
+            \ decides: its `editable_submissions` setting, or each field's own Editable\
+            \ option. A response shows the template's setting when the request left\
+            \ this out. Can't be `true` with `signature_requests`."
           type: boolean
         data:
           additionalProperties: true
@@ -34754,6 +35358,7 @@ components:
         auth_user_id_hash: auth_user_id_hash
         auth_username_hash: auth_username_hash
         auth_phone_number_hash: auth_phone_number_hash
+        access_code: access_code
         ignore_unknown_fields: true
         prefilled_values_editable: true
         send_email: true
@@ -34838,6 +35443,17 @@ components:
         auth_phone_number_hash:
           description: "The phone number they authenticated with, or a SHA-256 hash\
             \ of a salt and the phone number."
+          type: string
+          x-nullable: true
+        access_code:
+          description: "A code the person has to enter before the signing page shows\
+            \ them anything: the document, its fields and the questions it asks first.\
+            \ Give it to them yourself, by phone or in person: DocSpring never sends\
+            \ it, keeps only a hash of it and never returns it (`access_code_required`\
+            \ says whether one is set). After 5 wrong codes their links are locked\
+            \ until you email them their link again (`POST /signature_requests/{signature_request_id}/send`)\
+            \ or change their name, email address or access code. A new token doesn't\
+            \ unlock them."
           type: string
           x-nullable: true
         ignore_unknown_fields:
@@ -35586,10 +36202,12 @@ components:
             \ by every field with the same `name`."
           type: boolean
         editable:
-          description: "Text and check display only: prints the field as a fillable\
-            \ PDF form field instead of flat content (a text field with an `option_list`\
-            \ becomes a dropdown). A submission's `editable` option, when set, overrides\
-            \ this for every field. Shared by every field with the same `name`."
+          description: "Text and check display, and signature and initials fields:\
+            \ prints the field as a fillable PDF form field instead of flat content\
+            \ (a text field with an `option_list` becomes a dropdown, and a signature\
+            \ or initials field without a signature becomes an empty signature field).\
+            \ A submission's `editable` option, when set, overrides this for every\
+            \ field. Shared by every field with the same `name`."
           type: boolean
         default:
           description: "The value used when a submission leaves the field out, and\
@@ -35941,9 +36559,10 @@ components:
           type: integer
         shape_border_color:
           description: "Shape display only: the shape's border color, as a hex code.\
-            \ Null draws no border."
+            \ Null: a shape with a fill color has no border."
           type: string
           x-pattern-message: "must be a 6-digit hex color without #, like FF0000"
+          x-nullable: true
         shape_border_color_field_name:
           description: "Shape display only: the name of a data field whose value,\
             \ a hex code, sets the border color for each submission. That field is\
@@ -38051,6 +38670,8 @@ components:
       additionalProperties: {}
       description: The settings to change. Properties left out keep their values.
       example:
+        name: name
+        email: email
         metadata:
           key: ""
         auth_type: ""
@@ -38061,8 +38682,18 @@ components:
         auth_user_id_hash: auth_user_id_hash
         auth_username_hash: auth_username_hash
         auth_phone_number_hash: auth_phone_number_hash
+        access_code: access_code
       minProperties: 1
       properties:
+        name:
+          description: The name of the person the request is for.
+          type: string
+          x-nullable: true
+        email:
+          description: Their email address. Null when they have none.
+          type: string
+          x-pattern-message: "must be an email address, like name@example.com"
+          x-nullable: true
         metadata:
           additionalProperties: true
           description: "Your own data about the signature request, such as an ID from\
@@ -38104,6 +38735,17 @@ components:
         auth_phone_number_hash:
           description: "The phone number they authenticated with, or a SHA-256 hash\
             \ of a salt and the phone number."
+          type: string
+          x-nullable: true
+        access_code:
+          description: "A code the person has to enter before the signing page shows\
+            \ them anything: the document, its fields and the questions it asks first.\
+            \ Give it to them yourself, by phone or in person: DocSpring never sends\
+            \ it, keeps only a hash of it and never returns it (`access_code_required`\
+            \ says whether one is set). After 5 wrong codes their links are locked\
+            \ until you email them their link again (`POST /signature_requests/{signature_request_id}/send`)\
+            \ or change their name, email address or access code. A new token doesn't\
+            \ unlock them. Null removes the code."
           type: string
           x-nullable: true
       title: UpdateSignatureRequestRequest
@@ -38706,6 +39348,7 @@ components:
           auth_user_id_hash: auth_user_id_hash
           auth_username_hash: auth_username_hash
           auth_phone_number_hash: auth_phone_number_hash
+          access_code: access_code
           ignore_unknown_fields: true
           prefilled_values_editable: true
           send_email: true
@@ -38726,6 +39369,7 @@ components:
           auth_user_id_hash: auth_user_id_hash
           auth_username_hash: auth_username_hash
           auth_phone_number_hash: auth_phone_number_hash
+          access_code: access_code
           ignore_unknown_fields: true
           prefilled_values_editable: true
           send_email: true
@@ -38750,10 +39394,12 @@ components:
             \ and the demo API token's are always live."
           type: boolean
         editable:
-          description: "`true` keeps the PDF's text and check fields fillable, and\
-            \ `false` flattens every field. Left out, the template decides: its `editable_submissions`\
-            \ setting, or each field's own Editable option. A response shows the template's\
-            \ setting when the request left this out. Can't be `true` with `signature_requests`."
+          description: "`true` keeps the PDF's text and check fields fillable and\
+            \ leaves an empty signature field where a signature or initials field\
+            \ has no signature, and `false` flattens every field. Left out, the template\
+            \ decides: its `editable_submissions` setting, or each field's own Editable\
+            \ option. A response shows the template's setting when the request left\
+            \ this out. Can't be `true` with `signature_requests`."
           type: boolean
         data:
           additionalProperties: true
@@ -39015,6 +39661,7 @@ components:
           auth_user_id_hash: auth_user_id_hash
           auth_username_hash: auth_username_hash
           auth_phone_number_hash: auth_phone_number_hash
+          access_code: access_code
           ignore_unknown_fields: true
           prefilled_values_editable: true
           send_email: true
@@ -39035,6 +39682,7 @@ components:
           auth_user_id_hash: auth_user_id_hash
           auth_username_hash: auth_username_hash
           auth_phone_number_hash: auth_phone_number_hash
+          access_code: access_code
           ignore_unknown_fields: true
           prefilled_values_editable: true
           send_email: true
@@ -39059,10 +39707,12 @@ components:
             \ and the demo API token's are always live."
           type: boolean
         editable:
-          description: "`true` keeps the PDF's text and check fields fillable, and\
-            \ `false` flattens every field. Left out, the template decides: its `editable_submissions`\
-            \ setting, or each field's own Editable option. A response shows the template's\
-            \ setting when the request left this out. Can't be `true` with `signature_requests`."
+          description: "`true` keeps the PDF's text and check fields fillable and\
+            \ leaves an empty signature field where a signature or initials field\
+            \ has no signature, and `false` flattens every field. Left out, the template\
+            \ decides: its `editable_submissions` setting, or each field's own Editable\
+            \ option. A response shows the template's setting when the request left\
+            \ this out. Can't be `true` with `signature_requests`."
           type: boolean
         data:
           additionalProperties: true
@@ -39219,6 +39869,20 @@ components:
             \ up to `max_count` times. Each reminder has a new signing link. Without\
             \ it, DocSpring sends no reminders."
       title: ValidateSubmissionRequest
+    CancelSubmissionRequest:
+      additionalProperties: false
+      description: Why the signature requests are cancelled. The body can be left
+        out.
+      example:
+        reason: reason
+      properties:
+        reason:
+          description: "A sentence or two for the signers, shown as plain text in\
+            \ the email that tells them the request was cancelled. Links in it are\
+            \ broken up, as in an email message."
+          type: string
+          x-nullable: true
+      title: CancelSubmissionRequest
     GenerateSubmissionFilesRequest:
       additionalProperties: false
       description: The formats to make.
@@ -39496,6 +40160,7 @@ components:
         public_submissions: true
         public_web_form: true
         redirect_url: redirect_url
+        signature_request_disclosure_url: signature_request_disclosure_url
         signature_request_email_attachments: ""
         signature_request_from_address: signature_request_from_address
         signature_request_include_signing_token: true
@@ -39579,6 +40244,7 @@ components:
         layout:
           key: ""
         override_account_expiry: true
+        single_use: true
         sync_fields: true
         cache_id: cache_id
         document_url: document_url
@@ -39606,8 +40272,12 @@ components:
           description: "`pdf`: fields placed on an uploaded PDF. `html`: a PDF rendered\
             \ from HTML and SCSS. `docx`: a Word document with tags where the data\
             \ goes, which makes Word documents or PDFs. `page_designer`: a page design,\
-            \ a PDF laid out in the Page Designer from its `layout`. It can't be changed\
-            \ after the template is created."
+            \ a PDF laid out in the Page Designer from its `layout`. `xfa_form`: an\
+            \ uploaded XFA form (an Adobe LiveCycle or AEM form, such as IRCC's and\
+            \ USCIS's), filled as Adobe Acrobat Reader fills it, with fields that\
+            \ come from the form. A PDF holding a dynamic XFA form makes an XFA Form\
+            \ even when the request asks for `pdf`: a PDF template can't fill it.\
+            \ It can't be changed after the template is created."
         output_format:
           allOf:
           - $ref: "#/components/schemas/OutputFormat"
@@ -39664,8 +40334,10 @@ components:
             \ in tabs). Only PDF templates have a visual form, so other templates\
             \ accept only `web`."
         editable_submissions:
-          description: Generate PDFs whose text and check fields stay fillable ("Generate
-            Editable PDFs"). A submission's `editable` overrides it.
+          description: "Generate PDFs whose text and check fields stay fillable, with\
+            \ an empty signature field where a signature or initials field has no\
+            \ signature (\"Generate Editable PDFs\"). A submission's `editable` overrides\
+            \ it."
           type: boolean
         embed_domains:
           description: "The sites that can embed the template's live signature requests,\
@@ -39745,6 +40417,14 @@ components:
             \ of showing its success screen. After its `?` or `#`, it can have variables\
             \ such as `{{ data.first_name }}`, which the form fills in with what they\
             \ submitted."
+          type: string
+          x-nullable: true
+        signature_request_disclosure_url:
+          description: "Your own electronic records and signatures disclosure: the\
+            \ page that \"I agree to use electronic records and signatures\" links\
+            \ to on the signing form, where you tell signers how to get a paper copy\
+            \ and how to withdraw their consent. Null links to DocSpring's disclosure.\
+            \ The audit trail records the page each signer was shown."
           type: string
           x-nullable: true
         signature_request_email_attachments:
@@ -39944,6 +40624,15 @@ components:
             \ on also turns this on, unless the same request sets it, and so does\
             \ creating a template with `expire_submissions` on or off."
           type: boolean
+        single_use:
+          description: "Whether the template is a document sent for signature once.\
+            \ A single-use template isn't in the list of templates and doesn't count\
+            \ toward the plan's templates, and it makes one live signature request\
+            \ (test requests are unlimited). A live submission without signature requests\
+            \ is refused. Set it to false to save the document as a template, which\
+            \ is refused when the plan has no room for another template. A template\
+            \ can't be made single-use after it's created."
+          type: boolean
         sync_fields:
           description: "Add a field for each value the template's code, Word document\
             \ or layout reads for the first time, with a type worked out from how\
@@ -39989,7 +40678,11 @@ components:
             \ with AI, and set up conditional logic. `field_source`, `field_naming`\
             \ and `field_logic` choose how. Default false. `document.page_processing_statuses`\
             \ and `document.field_logic_status` show how it's going, and `document.state`\
-            \ becomes `processed` once every page's fields are set up."
+            \ becomes `processed` once every page's fields are set up. An XFA Form's\
+            \ fields come from its form, so for one `detect_fields` only names them\
+            \ with AI, and the other field setup options don't apply. A dynamic XFA\
+            \ form sent as a `pdf` template becomes an XFA Form: `detect_fields` names\
+            \ its fields with AI unless `field_naming` is `preserve`."
           type: boolean
         field_source:
           allOf:
@@ -40054,6 +40747,7 @@ components:
         public_submissions: true
         public_web_form: true
         redirect_url: redirect_url
+        signature_request_disclosure_url: signature_request_disclosure_url
         signature_request_email_attachments: ""
         signature_request_from_address: signature_request_from_address
         signature_request_include_signing_token: true
@@ -40165,6 +40859,7 @@ components:
         layout:
           key: ""
         override_account_expiry: true
+        single_use: true
         sync_fields: true
       minProperties: 1
       properties:
@@ -40247,8 +40942,10 @@ components:
             \ in tabs). Only PDF templates have a visual form, so other templates\
             \ accept only `web`."
         editable_submissions:
-          description: Generate PDFs whose text and check fields stay fillable ("Generate
-            Editable PDFs"). A submission's `editable` overrides it.
+          description: "Generate PDFs whose text and check fields stay fillable, with\
+            \ an empty signature field where a signature or initials field has no\
+            \ signature (\"Generate Editable PDFs\"). A submission's `editable` overrides\
+            \ it."
           type: boolean
         embed_domains:
           description: "The sites that can embed the template's live signature requests,\
@@ -40328,6 +41025,14 @@ components:
             \ of showing its success screen. After its `?` or `#`, it can have variables\
             \ such as `{{ data.first_name }}`, which the form fills in with what they\
             \ submitted."
+          type: string
+          x-nullable: true
+        signature_request_disclosure_url:
+          description: "Your own electronic records and signatures disclosure: the\
+            \ page that \"I agree to use electronic records and signatures\" links\
+            \ to on the signing form, where you tell signers how to get a paper copy\
+            \ and how to withdraw their consent. Null links to DocSpring's disclosure.\
+            \ The audit trail records the page each signer was shown."
           type: string
           x-nullable: true
         signature_request_email_attachments:
@@ -40541,6 +41246,15 @@ components:
             \ delete them. When false, the account's expiry settings do. Turning `expire_submissions`\
             \ on also turns this on, unless the same request sets it, and so does\
             \ creating a template with `expire_submissions` on or off."
+          type: boolean
+        single_use:
+          description: "Whether the template is a document sent for signature once.\
+            \ A single-use template isn't in the list of templates and doesn't count\
+            \ toward the plan's templates, and it makes one live signature request\
+            \ (test requests are unlimited). A live submission without signature requests\
+            \ is refused. Set it to false to save the document as a template, which\
+            \ is refused when the plan has no room for another template. A template\
+            \ can't be made single-use after it's created."
           type: boolean
         sync_fields:
           description: "Add a field for each value the template's code or layout reads\
@@ -41380,9 +42094,12 @@ components:
       properties:
         document:
           description: "A PDF (for a PDF template) or a Word document (.docx or .odt,\
-            \ for a Word template). DocSpring converts an OpenDocument text file (.odt)\
-            \ to a Word document after responding: the template's `document.state`\
-            \ is `converting` until then (sync.api hosts wait for it)."
+            \ for a Word template). A PDF whose XFA form draws its own pages (a dynamic\
+            \ XFA form) makes an XFA Form; to make one from a static XFA form, use\
+            \ POST /templates with `template_type` `xfa_form`. DocSpring converts\
+            \ an OpenDocument text file (.odt) to a Word document after responding:\
+            \ the template's `document.state` is `converting` until then (sync.api\
+            \ hosts wait for it)."
           format: binary
           type: string
         name:
@@ -41411,7 +42128,11 @@ components:
             \ with AI, and set up conditional logic. `field_source`, `field_naming`\
             \ and `field_logic` choose how. Default false. `document.page_processing_statuses`\
             \ and `document.field_logic_status` show how it's going, and `document.state`\
-            \ becomes `processed` once every page's fields are set up."
+            \ becomes `processed` once every page's fields are set up. An XFA Form's\
+            \ fields come from its form, so for one `detect_fields` only names them\
+            \ with AI, and the other field setup options don't apply. A dynamic XFA\
+            \ form sent as a `pdf` template becomes an XFA Form: `detect_fields` names\
+            \ its fields with AI unless `field_naming` is `preserve`."
           type: boolean
         field_source:
           allOf:

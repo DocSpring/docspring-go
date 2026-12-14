@@ -29,6 +29,8 @@ const (
 	TEMPLATEDOCUMENTSTATE_DOWNLOAD_FAILED TemplateDocumentState = "download_failed"
 	TEMPLATEDOCUMENTSTATE_CONVERTING TemplateDocumentState = "converting"
 	TEMPLATEDOCUMENTSTATE_CONVERSION_FAILED TemplateDocumentState = "conversion_failed"
+	TEMPLATEDOCUMENTSTATE_NOT_XFA_FORM TemplateDocumentState = "not_xfa_form"
+	TEMPLATEDOCUMENTSTATE_UNREADABLE_XFA_FORM TemplateDocumentState = "unreadable_xfa_form"
 )
 
 // All allowed values of TemplateDocumentState enum
@@ -42,6 +44,8 @@ var AllowedTemplateDocumentStateEnumValues = []TemplateDocumentState{
 	"download_failed",
 	"converting",
 	"conversion_failed",
+	"not_xfa_form",
+	"unreadable_xfa_form",
 }
 
 func (v *TemplateDocumentState) UnmarshalJSON(src []byte) error {

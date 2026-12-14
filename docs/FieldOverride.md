@@ -53,7 +53,7 @@ Name | Type | Description | Notes
 **ShapeType** | Pointer to [**ShapeType**](ShapeType.md) | The shape a field with display_type `shape` draws. | [optional] 
 **ShapeSides** | Pointer to **int32** | The number of sides of a `polygon` shape. | [optional] 
 **ShapeBorderWidth** | Pointer to **int32** | The width of a shape's border, in points, a whole number. | [optional] 
-**ShapeBorderColor** | Pointer to **string** | The color of a shape's border, as 6 hex digits without `#`. | [optional] 
+**ShapeBorderColor** | Pointer to **NullableString** | The color of a shape's border, as 6 hex digits without `#`. Null for no border on a shape with a fill color. | [optional] 
 **ShapeFillColor** | Pointer to **NullableString** | The color a shape is filled with, as 6 hex digits without `#`. Null for no fill. | [optional] 
 **CheckCharacter** | Pointer to [**CheckCharacter**](CheckCharacter.md) | The character that a ticked check box prints. | [optional] 
 **CheckColor** | Pointer to **NullableString** | The color of the check mark, as 6 hex digits without `#`. Null uses the template's default. | [optional] 
@@ -1452,6 +1452,16 @@ SetShapeBorderColor sets ShapeBorderColor field to given value.
 
 HasShapeBorderColor returns a boolean if a field has been set.
 
+### SetShapeBorderColorNil
+
+`func (o *FieldOverride) SetShapeBorderColorNil(b bool)`
+
+ SetShapeBorderColorNil sets the value for ShapeBorderColor to be an explicit nil
+
+### UnsetShapeBorderColor
+`func (o *FieldOverride) UnsetShapeBorderColor()`
+
+UnsetShapeBorderColor ensures that no value is present for ShapeBorderColor, not even an explicit nil
 ### GetShapeFillColor
 
 `func (o *FieldOverride) GetShapeFillColor() string`

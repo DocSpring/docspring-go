@@ -26,6 +26,8 @@ jobs:
       - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
         with:
           go-version-file: go.mod
+          # A cache any branch's run can write isn't read on a tag
+          cache: false
       # The client's User-Agent names its version
       - name: Check the tag matches the package version
         if: github.ref_type == 'tag'

@@ -46,6 +46,8 @@ type SignatureRequestInput struct {
 	AuthUsernameHash NullableString `json:"auth_username_hash,omitempty"`
 	// The phone number they authenticated with, or a SHA-256 hash of a salt and the phone number.
 	AuthPhoneNumberHash NullableString `json:"auth_phone_number_hash,omitempty"`
+	// A code the person has to enter before the signing page shows them anything: the document, its fields and the questions it asks first. Give it to them yourself, by phone or in person: DocSpring never sends it, keeps only a hash of it and never returns it (`access_code_required` says whether one is set). After 5 wrong codes their links are locked until you email them their link again (`POST /signature_requests/{signature_request_id}/send`) or change their name, email address or access code. A new token doesn't unlock them.
+	AccessCode NullableString `json:"access_code,omitempty"`
 	// Leave out names in `fields` that the template doesn't have, for one field list that you send with several templates. Without it, an unknown name makes the submission `invalid_data`.
 	IgnoreUnknownFields *bool `json:"ignore_unknown_fields,omitempty"`
 	// Let the person change the values that `data` already has for their fields. Without it, a field in `fields` that `data` fills in is a 422, and a field of their role that `data` fills in is the sender's.
@@ -572,6 +574,48 @@ func (o *SignatureRequestInput) UnsetAuthPhoneNumberHash() {
 	o.AuthPhoneNumberHash.Unset()
 }
 
+// GetAccessCode returns the AccessCode field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *SignatureRequestInput) GetAccessCode() string {
+	if o == nil || IsNil(o.AccessCode.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.AccessCode.Get()
+}
+
+// GetAccessCodeOk returns a tuple with the AccessCode field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *SignatureRequestInput) GetAccessCodeOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.AccessCode.Get(), o.AccessCode.IsSet()
+}
+
+// HasAccessCode returns a boolean if a field has been set.
+func (o *SignatureRequestInput) HasAccessCode() bool {
+	if o != nil && o.AccessCode.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetAccessCode gets a reference to the given NullableString and assigns it to the AccessCode field.
+func (o *SignatureRequestInput) SetAccessCode(v string) {
+	o.AccessCode.Set(&v)
+}
+// SetAccessCodeNil sets the value for AccessCode to be an explicit nil
+func (o *SignatureRequestInput) SetAccessCodeNil() {
+	o.AccessCode.Set(nil)
+}
+
+// UnsetAccessCode ensures that no value is present for AccessCode, not even an explicit nil
+func (o *SignatureRequestInput) UnsetAccessCode() {
+	o.AccessCode.Unset()
+}
+
 // GetIgnoreUnknownFields returns the IgnoreUnknownFields field value if set, zero value otherwise.
 func (o *SignatureRequestInput) GetIgnoreUnknownFields() bool {
 	if o == nil || IsNil(o.IgnoreUnknownFields) {
@@ -749,6 +793,9 @@ func (o SignatureRequestInput) ToMap() (map[string]interface{}, error) {
 	if o.AuthPhoneNumberHash.IsSet() {
 		toSerialize["auth_phone_number_hash"] = o.AuthPhoneNumberHash.Get()
 	}
+	if o.AccessCode.IsSet() {
+		toSerialize["access_code"] = o.AccessCode.Get()
+	}
 	if !IsNil(o.IgnoreUnknownFields) {
 		toSerialize["ignore_unknown_fields"] = o.IgnoreUnknownFields
 	}
@@ -796,6 +843,7 @@ func (o *SignatureRequestInput) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "auth_user_id_hash")
 		delete(additionalProperties, "auth_username_hash")
 		delete(additionalProperties, "auth_phone_number_hash")
+		delete(additionalProperties, "access_code")
 		delete(additionalProperties, "ignore_unknown_fields")
 		delete(additionalProperties, "prefilled_values_editable")
 		delete(additionalProperties, "send_email")

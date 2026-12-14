@@ -24,6 +24,7 @@ const (
 	TEMPLATETYPE_HTML TemplateType = "html"
 	TEMPLATETYPE_DOCX TemplateType = "docx"
 	TEMPLATETYPE_PAGE_DESIGNER TemplateType = "page_designer"
+	TEMPLATETYPE_XFA_FORM TemplateType = "xfa_form"
 )
 
 // All allowed values of TemplateType enum
@@ -32,6 +33,7 @@ var AllowedTemplateTypeEnumValues = []TemplateType{
 	"html",
 	"docx",
 	"page_designer",
+	"xfa_form",
 }
 
 func (v *TemplateType) UnmarshalJSON(src []byte) error {

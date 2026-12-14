@@ -71,6 +71,8 @@ type SignatureRequest struct {
 	AuthUsernameHash NullableString `json:"auth_username_hash"`
 	// The phone number they authenticated with, or a SHA-256 hash of a salt and the phone number.
 	AuthPhoneNumberHash NullableString `json:"auth_phone_number_hash"`
+	// Whether the signing page asks the person for an access code before it shows them anything. You set the code with `access_code` and give it to them yourself: DocSpring never sends it or shows it again.
+	AccessCodeRequired bool `json:"access_code_required"`
 	// The IP address they completed the signature request from. Null in the events of a webhook that leaves out submission data.
 	IpAddress NullableString `json:"ip_address"`
 	// The User-Agent header of the browser they completed the signature request with. Null in the events of a webhook that leaves out submission data.
@@ -88,7 +90,7 @@ type _SignatureRequest SignatureRequest
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewSignatureRequest(id string, submissionId string, name NullableString, email NullableString, fields []string, metadata map[string]interface{}, role string, sortOrder int32, sendEmail bool, signingStep NullableInt32, sentAt NullableTime, emailStatus NullableSignatureRequestEmailStatus, state SignatureRequestState, data map[string]interface{}, viewedAt NullableTime, completedAt NullableTime, declinedAt NullableTime, authType SignatureRequestAuthType, authSecondFactorType SignatureRequestAuthSecondFactorType, authProvider NullableString, authSessionStartedAt NullableTime, authSessionIdHash NullableString, authUserIdHash NullableString, authUsernameHash NullableString, authPhoneNumberHash NullableString, ipAddress NullableString, userAgent NullableString, createdAt time.Time, updatedAt time.Time) *SignatureRequest {
+func NewSignatureRequest(id string, submissionId string, name NullableString, email NullableString, fields []string, metadata map[string]interface{}, role string, sortOrder int32, sendEmail bool, signingStep NullableInt32, sentAt NullableTime, emailStatus NullableSignatureRequestEmailStatus, state SignatureRequestState, data map[string]interface{}, viewedAt NullableTime, completedAt NullableTime, declinedAt NullableTime, authType SignatureRequestAuthType, authSecondFactorType SignatureRequestAuthSecondFactorType, authProvider NullableString, authSessionStartedAt NullableTime, authSessionIdHash NullableString, authUserIdHash NullableString, authUsernameHash NullableString, authPhoneNumberHash NullableString, accessCodeRequired bool, ipAddress NullableString, userAgent NullableString, createdAt time.Time, updatedAt time.Time) *SignatureRequest {
 	this := SignatureRequest{}
 	this.Id = id
 	this.SubmissionId = submissionId
@@ -115,6 +117,7 @@ func NewSignatureRequest(id string, submissionId string, name NullableString, em
 	this.AuthUserIdHash = authUserIdHash
 	this.AuthUsernameHash = authUsernameHash
 	this.AuthPhoneNumberHash = authPhoneNumberHash
+	this.AccessCodeRequired = accessCodeRequired
 	this.IpAddress = ipAddress
 	this.UserAgent = userAgent
 	this.CreatedAt = createdAt
@@ -762,6 +765,30 @@ func (o *SignatureRequest) SetAuthPhoneNumberHash(v string) {
 	o.AuthPhoneNumberHash.Set(&v)
 }
 
+// GetAccessCodeRequired returns the AccessCodeRequired field value
+func (o *SignatureRequest) GetAccessCodeRequired() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.AccessCodeRequired
+}
+
+// GetAccessCodeRequiredOk returns a tuple with the AccessCodeRequired field value
+// and a boolean to check if the value has been set.
+func (o *SignatureRequest) GetAccessCodeRequiredOk() (*bool, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.AccessCodeRequired, true
+}
+
+// SetAccessCodeRequired sets field value
+func (o *SignatureRequest) SetAccessCodeRequired(v bool) {
+	o.AccessCodeRequired = v
+}
+
 // GetIpAddress returns the IpAddress field value
 // If the value is explicit nil, the zero value for string will be returned
 func (o *SignatureRequest) GetIpAddress() string {
@@ -901,6 +928,7 @@ func (o SignatureRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize["auth_user_id_hash"] = o.AuthUserIdHash.Get()
 	toSerialize["auth_username_hash"] = o.AuthUsernameHash.Get()
 	toSerialize["auth_phone_number_hash"] = o.AuthPhoneNumberHash.Get()
+	toSerialize["access_code_required"] = o.AccessCodeRequired
 	toSerialize["ip_address"] = o.IpAddress.Get()
 	toSerialize["user_agent"] = o.UserAgent.Get()
 	toSerialize["created_at"] = o.CreatedAt
@@ -943,6 +971,7 @@ func (o *SignatureRequest) UnmarshalJSON(data []byte) (err error) {
 		"auth_user_id_hash",
 		"auth_username_hash",
 		"auth_phone_number_hash",
+		"access_code_required",
 		"ip_address",
 		"user_agent",
 		"created_at",
@@ -1001,6 +1030,7 @@ func (o *SignatureRequest) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "auth_user_id_hash")
 		delete(additionalProperties, "auth_username_hash")
 		delete(additionalProperties, "auth_phone_number_hash")
+		delete(additionalProperties, "access_code_required")
 		delete(additionalProperties, "ip_address")
 		delete(additionalProperties, "user_agent")
 		delete(additionalProperties, "created_at")

@@ -16,7 +16,7 @@ Name | Type | Description | Notes
 **AllowSkippingOptionalFields** | Pointer to **bool** | Visual Forms JS 2.16.0 to 2.23.0 only: with it on, Continue takes the place of Next once the required fields are filled in. Later versions use `continue_before_optional_fields`. | [optional] 
 **ContinueBeforeOptionalFields** | Pointer to **bool** | Visual forms and signature request forms show the Continue button next to Next as soon as the required fields are filled in, without visiting each optional field. Turned off, Continue shows in place of Next only once every field has a value or has been visited. The `allowSkippingOptionalFields` embed option overrides it. | [optional] 
 **DefaultFormMode** | Pointer to [**TemplateFormMode**](TemplateFormMode.md) | The hosted form that /templates/{template_id}/form shows when its URL has no `mode` parameter: `web` (the web form), `visual` (the visual form, where fields are filled in on the PDF) or `dual` (both, in tabs). Only PDF templates have a visual form, so other templates accept only `web`. | [optional] 
-**EditableSubmissions** | Pointer to **bool** | Generate PDFs whose text and check fields stay fillable ("Generate Editable PDFs"). A submission's `editable` overrides it. | [optional] 
+**EditableSubmissions** | Pointer to **bool** | Generate PDFs whose text and check fields stay fillable, with an empty signature field where a signature or initials field has no signature ("Generate Editable PDFs"). A submission's `editable` overrides it. | [optional] 
 **EmbedDomains** | Pointer to **[]string** | The sites that can embed the template's live signature requests, its embedded template editor and its visual form: a host such as `app.example.com`, with an optional leading wildcard (`*.example.com`), port (`localhost:3000`) or scheme (`https://app.example.com`; without one, `http` and `https` both work), without a path. Each one is stored in lowercase, without a trailing slash. Browsers open a live signature request in a frame only on these sites (and DocSpring's), so with an empty list it can't be embedded anywhere; a test signature request can be embedded on any site. The embedded template editor loads only for a page on one of these sites (by its Referer or Origin header), and on any site when the list is empty. A visual form embedded with Visual Forms JS loads only on these sites, and on any site when the list is empty. Web Forms JS isn't restricted. | [optional] 
 **EmbedEditAllowSettings** | Pointer to **bool** | Allow the embedded template editor to change sensitive template settings (webhooks, redirect URL, encryption, public access, expiration and so on). | [optional] 
 **EmbedEditAllowVersioning** | Pointer to **bool** | Allow the embedded template editor to publish, restore, compare and delete published versions. | [optional] 
@@ -31,6 +31,7 @@ Name | Type | Description | Notes
 **PublicSubmissions** | Pointer to **bool** | Allow anyone with a submission's ID to download its PDF. | [optional] 
 **PublicWebForm** | Pointer to **bool** | Allow anyone to fill in the template's web form. | [optional] 
 **RedirectUrl** | Pointer to **NullableString** | Where the web form sends people after they submit it, instead of showing its success screen. After its `?` or `#`, it can have variables such as `{{ data.first_name }}`, which the form fills in with what they submitted. | [optional] 
+**SignatureRequestDisclosureUrl** | Pointer to **NullableString** | Your own electronic records and signatures disclosure: the page that "I agree to use electronic records and signatures" links to on the signing form, where you tell signers how to get a paper copy and how to withdraw their consent. Null links to DocSpring's disclosure. The audit trail records the page each signer was shown. | [optional] 
 **SignatureRequestEmailAttachments** | Pointer to [**NullableSignatureRequestEmailAttachments**](SignatureRequestEmailAttachments.md) | How DocSpring's completed emails send the signed PDF to your signers and CCs: `attachment` (attached, or a download link when it's too big to attach) or `link` (a download link). Null uses your account's rule: a link if your account has signed a BAA, otherwise attached. A signature request uses the value it had when the request was created. | [optional] 
 **SignatureRequestFromAddress** | Pointer to **NullableString** | The address DocSpring's emails to your signers come from: an address at one of your verified email domains, on the Growth plan or higher. Null sends them from DocSpring's shared address, with "via DocSpring" after the sender name. | [optional] 
 **SignatureRequestIncludeSigningToken** | Pointer to **bool** | Puts a signing token in `signature_request_signing_url`, as `{{ token_id }}` and `{{ token_secret }}`, so your page can open the signing form without creating a token itself. The email then carries a credential: anyone who has it can open the form and sign. | [optional] 
@@ -60,6 +61,7 @@ Name | Type | Description | Notes
 **HtmlEngine** | Pointer to [**TemplateHTMLEngine**](TemplateHTMLEngine.md) | What renders an HTML template's PDFs: `standard` (DocSpring's own renderer, much faster, and its previews follow your changes in the template editor) or `chromium` (headless Chrome, for JavaScript and the CSS that `standard` doesn't support). New HTML templates use your account's default for new templates of their kind, Markdown or not (`standard` unless your account chose `chromium`). Null for other templates. | [optional] 
 **Layout** | Pointer to **map[string]interface{}** | A page design's layout: its page setup, its sections and the elements placed in them, in the Page Designer layout format (https://docspring.com/docs/page-designer/layout-format/). Its JSON Schema is at https://docspring.com/schemas/page-designer/layout.v1.json. Null for other templates. Setting it replaces the whole layout, and DocSpring adds a field for each value it reads. Left out when a page design is created, it starts with an empty page. | [optional] 
 **OverrideAccountExpiry** | Pointer to **bool** | Whether the template's own expiry (`expire_submissions`, `expire_after` and `expiration_interval`) decides when all its submissions are deleted, with or without signature requests, including keeping them until you delete them. When false, the account's expiry settings do. Turning `expire_submissions` on also turns this on, unless the same request sets it, and so does creating a template with `expire_submissions` on or off. | [optional] 
+**SingleUse** | Pointer to **bool** | Whether the template is a document sent for signature once. A single-use template isn't in the list of templates and doesn't count toward the plan's templates, and it makes one live signature request (test requests are unlimited). A live submission without signature requests is refused. Set it to false to save the document as a template, which is refused when the plan has no room for another template. A template can't be made single-use after it's created. | [optional] 
 **SyncFields** | Pointer to **bool** | Add a field for each value the template's code or layout reads for the first time, with a type worked out from how it's used. Existing fields keep their settings, and a field you deleted while the code still read the value stays deleted. Default true. Set it to false to manage the fields yourself with the fields endpoints: a form field whose field isn't on the template then fails its submissions and previews. Only for HTML templates and page designs: a Word template takes it with its document, in PUT /templates/{template_id}/document or PUT /templates/{template_id}/document/upload. | [optional] 
 
 ## Methods
@@ -806,6 +808,41 @@ HasRedirectUrl returns a boolean if a field has been set.
 `func (o *UpdateTemplateRequest) UnsetRedirectUrl()`
 
 UnsetRedirectUrl ensures that no value is present for RedirectUrl, not even an explicit nil
+### GetSignatureRequestDisclosureUrl
+
+`func (o *UpdateTemplateRequest) GetSignatureRequestDisclosureUrl() string`
+
+GetSignatureRequestDisclosureUrl returns the SignatureRequestDisclosureUrl field if non-nil, zero value otherwise.
+
+### GetSignatureRequestDisclosureUrlOk
+
+`func (o *UpdateTemplateRequest) GetSignatureRequestDisclosureUrlOk() (*string, bool)`
+
+GetSignatureRequestDisclosureUrlOk returns a tuple with the SignatureRequestDisclosureUrl field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSignatureRequestDisclosureUrl
+
+`func (o *UpdateTemplateRequest) SetSignatureRequestDisclosureUrl(v string)`
+
+SetSignatureRequestDisclosureUrl sets SignatureRequestDisclosureUrl field to given value.
+
+### HasSignatureRequestDisclosureUrl
+
+`func (o *UpdateTemplateRequest) HasSignatureRequestDisclosureUrl() bool`
+
+HasSignatureRequestDisclosureUrl returns a boolean if a field has been set.
+
+### SetSignatureRequestDisclosureUrlNil
+
+`func (o *UpdateTemplateRequest) SetSignatureRequestDisclosureUrlNil(b bool)`
+
+ SetSignatureRequestDisclosureUrlNil sets the value for SignatureRequestDisclosureUrl to be an explicit nil
+
+### UnsetSignatureRequestDisclosureUrl
+`func (o *UpdateTemplateRequest) UnsetSignatureRequestDisclosureUrl()`
+
+UnsetSignatureRequestDisclosureUrl ensures that no value is present for SignatureRequestDisclosureUrl, not even an explicit nil
 ### GetSignatureRequestEmailAttachments
 
 `func (o *UpdateTemplateRequest) GetSignatureRequestEmailAttachments() SignatureRequestEmailAttachments`
@@ -1670,6 +1707,31 @@ SetOverrideAccountExpiry sets OverrideAccountExpiry field to given value.
 `func (o *UpdateTemplateRequest) HasOverrideAccountExpiry() bool`
 
 HasOverrideAccountExpiry returns a boolean if a field has been set.
+
+### GetSingleUse
+
+`func (o *UpdateTemplateRequest) GetSingleUse() bool`
+
+GetSingleUse returns the SingleUse field if non-nil, zero value otherwise.
+
+### GetSingleUseOk
+
+`func (o *UpdateTemplateRequest) GetSingleUseOk() (*bool, bool)`
+
+GetSingleUseOk returns a tuple with the SingleUse field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSingleUse
+
+`func (o *UpdateTemplateRequest) SetSingleUse(v bool)`
+
+SetSingleUse sets SingleUse field to given value.
+
+### HasSingleUse
+
+`func (o *UpdateTemplateRequest) HasSingleUse() bool`
+
+HasSingleUse returns a boolean if a field has been set.
 
 ### GetSyncFields
 

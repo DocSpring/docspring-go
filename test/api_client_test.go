@@ -60,6 +60,20 @@ func Test_docspring_ClientAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test ClientAPIService CancelSubmission", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var submissionId string
+
+		resp, httpRes, err := apiClient.ClientAPI.CancelSubmission(context.Background(), submissionId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test ClientAPIService CompressPdf", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -1283,6 +1297,20 @@ func Test_docspring_ClientAPIService(t *testing.T) {
 		var emailActionId string
 
 		resp, httpRes, err := apiClient.ClientAPI.SendEmailActionTestEmail(context.Background(), templateId, emailActionId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test ClientAPIService SendSignatureRequest", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var signatureRequestId string
+
+		resp, httpRes, err := apiClient.ClientAPI.SendSignatureRequest(context.Background(), signatureRequestId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)

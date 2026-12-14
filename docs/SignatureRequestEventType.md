@@ -19,6 +19,14 @@
 
 * `EMAIL_MARKED_AS_SPAM` (value: `"email_marked_as_spam"`)
 
+* `ADOPTED_SIGNATURE` (value: `"adopted_signature"`)
+
+* `ACCESS_CODE_VERIFIED` (value: `"access_code_verified"`)
+
+* `ACCESS_CODE_FAILED` (value: `"access_code_failed"`)
+
+* `SIGNER_CHANGED` (value: `"signer_changed"`)
+
 
 [[Back to Model list]](../README.md#methods) [[Back to API list]](../README.md#methods) [[Back to README]](../README.md)
 

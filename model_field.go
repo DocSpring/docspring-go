@@ -32,7 +32,7 @@ type Field struct {
 	Type FieldType `json:"type"`
 	// The field prints fixed content, its `default`, instead of a value from submission data, and it's left out of the template's data schema and forms. Static check marks and shapes always print unless `hidden`, and a static number field's `default` can be a formula. Shared by every field with the same `name`.
 	Static bool `json:"static"`
-	// Text and check display only: prints the field as a fillable PDF form field instead of flat content (a text field with an `option_list` becomes a dropdown). A submission's `editable` option, when set, overrides this for every field. Shared by every field with the same `name`.
+	// Text and check display, and signature and initials fields: prints the field as a fillable PDF form field instead of flat content (a text field with an `option_list` becomes a dropdown, and a signature or initials field without a signature becomes an empty signature field). A submission's `editable` option, when set, overrides this for every field. Shared by every field with the same `name`.
 	Editable bool `json:"editable"`
 	// The value used when a submission leaves the field out, and the value forms are pre-filled with. A required field still needs a value in each submission. An image field's default is an image URL, a number field's can be a formula, and a static field's is the content it prints. Shared by every field with the same `name`.
 	Default NullableString `json:"default"`
@@ -156,8 +156,8 @@ type Field struct {
 	ShapeSides int32 `json:"shape_sides"`
 	// Shape display only: the width of the shape's border, in points.
 	ShapeBorderWidth int32 `json:"shape_border_width"`
-	// Shape display only: the shape's border color, as a hex code. Null draws no border.
-	ShapeBorderColor string `json:"shape_border_color"`
+	// Shape display only: the shape's border color, as a hex code. Null: a shape with a fill color has no border.
+	ShapeBorderColor NullableString `json:"shape_border_color"`
 	// Shape display only: the name of a data field whose value, a hex code, sets the border color for each submission. That field is added to the template's data schema, with `shape_border_color` as its default.
 	ShapeBorderColorFieldName NullableString `json:"shape_border_color_field_name"`
 	// Makes the `shape_border_color_field_name` field required. When it isn't required and a submission leaves it out, `shape_border_color` is used.
@@ -225,7 +225,7 @@ type _Field Field
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewField(id int32, name NullableString, page int32, acroformName NullableString, type_ FieldType, static bool, editable bool, default_ NullableString, title string, description string, placeholder string, metadata string, required bool, optionList NullableString, optionLabels map[string]string, printOptionLabels bool, combinedFieldNames string, combinedFieldType CombinedFieldType, combinedFieldSeparator string, combinedFieldFormat string, integer bool, minimum NullableFloat32, maximum NullableFloat32, exclusiveMinimum bool, exclusiveMaximum bool, includeTime NullableBool, signatureAllowDraw bool, signatureAllowType bool, barcodeSymbology BarcodeSymbology, combFillFromRight bool, combPadWithZeros bool, printDigitsOnly bool, hidden bool, x float32, y float32, width float32, height float32, rotation float32, displayType FieldDisplayType, opacity float32, dateTimeFormat NullableString, typeface NullableTypeface, fontSize NullableInt32, characterSpacing float32, bold bool, uppercase bool, strikethrough bool, keepLeadingSpaces bool, overflow TextOverflow, multiline bool, multilineLines NullableInt32, minLength float32, maxLength NullableInt32, autoCalculateMaxLength bool, color NullableString, colorFieldName NullableString, colorFieldRequired bool, backgroundColor NullableString, backgroundColorFieldName NullableString, backgroundColorFieldRequired bool, alignment TextAlignment, vAlignment TextVerticalAlignment, comb bool, combNumberOfCells int32, combValueOffset int32, shapeType ShapeType, shapeSides int32, shapeBorderWidth int32, shapeBorderColor string, shapeBorderColorFieldName NullableString, shapeBorderColorFieldRequired bool, shapeFillColor NullableString, shapeFillColorFieldName NullableString, shapeFillColorFieldRequired bool, checkCharacter CheckCharacter, checkColor NullableString, checkColorFieldName NullableString, checkColorFieldRequired bool, qrcodeColor NullableString, qrcodeColorFieldName NullableString, qrcodeColorFieldRequired bool, trueText NullableString, falseText NullableString, condition NullableString, stringConditionType StringConditionType, numberConditionType NumberConditionType, numberConditionRangeMin NullableFloat32, numberConditionRangeMax NullableFloat32, numberConditionRangeExclusiveMin bool, numberConditionRangeExclusiveMax bool, invertBooleanCondition bool, currency bool, decimalPlaces NullableInt32, numberPart NumberPart, imageScaleType ImageScaleType, imageGravity ImageGravity, signerRole NullableString, dependencies NullableFieldDependency) *Field {
+func NewField(id int32, name NullableString, page int32, acroformName NullableString, type_ FieldType, static bool, editable bool, default_ NullableString, title string, description string, placeholder string, metadata string, required bool, optionList NullableString, optionLabels map[string]string, printOptionLabels bool, combinedFieldNames string, combinedFieldType CombinedFieldType, combinedFieldSeparator string, combinedFieldFormat string, integer bool, minimum NullableFloat32, maximum NullableFloat32, exclusiveMinimum bool, exclusiveMaximum bool, includeTime NullableBool, signatureAllowDraw bool, signatureAllowType bool, barcodeSymbology BarcodeSymbology, combFillFromRight bool, combPadWithZeros bool, printDigitsOnly bool, hidden bool, x float32, y float32, width float32, height float32, rotation float32, displayType FieldDisplayType, opacity float32, dateTimeFormat NullableString, typeface NullableTypeface, fontSize NullableInt32, characterSpacing float32, bold bool, uppercase bool, strikethrough bool, keepLeadingSpaces bool, overflow TextOverflow, multiline bool, multilineLines NullableInt32, minLength float32, maxLength NullableInt32, autoCalculateMaxLength bool, color NullableString, colorFieldName NullableString, colorFieldRequired bool, backgroundColor NullableString, backgroundColorFieldName NullableString, backgroundColorFieldRequired bool, alignment TextAlignment, vAlignment TextVerticalAlignment, comb bool, combNumberOfCells int32, combValueOffset int32, shapeType ShapeType, shapeSides int32, shapeBorderWidth int32, shapeBorderColor NullableString, shapeBorderColorFieldName NullableString, shapeBorderColorFieldRequired bool, shapeFillColor NullableString, shapeFillColorFieldName NullableString, shapeFillColorFieldRequired bool, checkCharacter CheckCharacter, checkColor NullableString, checkColorFieldName NullableString, checkColorFieldRequired bool, qrcodeColor NullableString, qrcodeColorFieldName NullableString, qrcodeColorFieldRequired bool, trueText NullableString, falseText NullableString, condition NullableString, stringConditionType StringConditionType, numberConditionType NumberConditionType, numberConditionRangeMin NullableFloat32, numberConditionRangeMax NullableFloat32, numberConditionRangeExclusiveMin bool, numberConditionRangeExclusiveMax bool, invertBooleanCondition bool, currency bool, decimalPlaces NullableInt32, numberPart NumberPart, imageScaleType ImageScaleType, imageGravity ImageGravity, signerRole NullableString, dependencies NullableFieldDependency) *Field {
 	this := Field{}
 	this.Id = id
 	this.Name = name
@@ -2003,27 +2003,29 @@ func (o *Field) SetShapeBorderWidth(v int32) {
 }
 
 // GetShapeBorderColor returns the ShapeBorderColor field value
+// If the value is explicit nil, the zero value for string will be returned
 func (o *Field) GetShapeBorderColor() string {
-	if o == nil {
+	if o == nil || o.ShapeBorderColor.Get() == nil {
 		var ret string
 		return ret
 	}
 
-	return o.ShapeBorderColor
+	return *o.ShapeBorderColor.Get()
 }
 
 // GetShapeBorderColorOk returns a tuple with the ShapeBorderColor field value
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *Field) GetShapeBorderColorOk() (*string, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.ShapeBorderColor, true
+	return o.ShapeBorderColor.Get(), o.ShapeBorderColor.IsSet()
 }
 
 // SetShapeBorderColor sets field value
 func (o *Field) SetShapeBorderColor(v string) {
-	o.ShapeBorderColor = v
+	o.ShapeBorderColor.Set(&v)
 }
 
 // GetShapeBorderColorFieldName returns the ShapeBorderColorFieldName field value
@@ -2832,7 +2834,7 @@ func (o Field) ToMap() (map[string]interface{}, error) {
 	toSerialize["shape_type"] = o.ShapeType
 	toSerialize["shape_sides"] = o.ShapeSides
 	toSerialize["shape_border_width"] = o.ShapeBorderWidth
-	toSerialize["shape_border_color"] = o.ShapeBorderColor
+	toSerialize["shape_border_color"] = o.ShapeBorderColor.Get()
 	toSerialize["shape_border_color_field_name"] = o.ShapeBorderColorFieldName.Get()
 	toSerialize["shape_border_color_field_required"] = o.ShapeBorderColorFieldRequired
 	toSerialize["shape_fill_color"] = o.ShapeFillColor.Get()

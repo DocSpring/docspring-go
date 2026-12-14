@@ -12,6 +12,7 @@ docs/AskSupportHelpRequest.md
 docs/AuthenticationCheck.md
 docs/BarcodeSymbology.md
 docs/Base64JobSource.md
+docs/CancelSubmissionRequest.md
 docs/CheckCharacter.md
 docs/ClientAPI.md
 docs/CombinedFieldType.md
@@ -293,6 +294,7 @@ model_ask_support_help_request.go
 model_authentication_check.go
 model_barcode_symbology.go
 model_base64_job_source.go
+model_cancel_submission_request.go
 model_check_character.go
 model_combined_field_type.go
 model_combined_pdf.go

@@ -27,7 +27,7 @@ type Template struct {
 	Name NullableString `json:"name"`
 	// Shown under the template's name at the top of its hosted forms, and used as their meta description. Not shown on embedded forms or signature requests.
 	Description NullableString `json:"description"`
-	// `pdf`: fields placed on an uploaded PDF. `html`: a PDF rendered from HTML and SCSS. `docx`: a Word document with tags where the data goes, which makes Word documents or PDFs. `page_designer`: a page design, a PDF laid out in the Page Designer from its `layout`. It can't be changed after the template is created.
+	// `pdf`: fields placed on an uploaded PDF. `html`: a PDF rendered from HTML and SCSS. `docx`: a Word document with tags where the data goes, which makes Word documents or PDFs. `page_designer`: a page design, a PDF laid out in the Page Designer from its `layout`. `xfa_form`: an uploaded XFA form (an Adobe LiveCycle or AEM form, such as IRCC's and USCIS's), filled as Adobe Acrobat Reader fills it, with fields that come from the form. A PDF holding a dynamic XFA form makes an XFA Form even when the request asks for `pdf`: a PDF template can't fill it. It can't be changed after the template is created.
 	TemplateType TemplateType `json:"template_type"`
 	// What each submission makes unless its request sets `output_formats`: `docx` (a Word document), `odt` (an OpenDocument file, converted from the Word document) or `pdf`. A Word template's is chosen when it's created; other templates always make PDFs. A Word template that encrypts its PDFs makes PDFs, because Word documents and OpenDocument files can't be password-protected.
 	OutputFormat OutputFormat `json:"output_format"`
@@ -67,7 +67,7 @@ type Template struct {
 	ContinueBeforeOptionalFields bool `json:"continue_before_optional_fields"`
 	// The hosted form that /templates/{template_id}/form shows when its URL has no `mode` parameter: `web` (the web form), `visual` (the visual form, where fields are filled in on the PDF) or `dual` (both, in tabs). Only PDF templates have a visual form, so other templates accept only `web`.
 	DefaultFormMode TemplateFormMode `json:"default_form_mode"`
-	// Generate PDFs whose text and check fields stay fillable ("Generate Editable PDFs"). A submission's `editable` overrides it.
+	// Generate PDFs whose text and check fields stay fillable, with an empty signature field where a signature or initials field has no signature ("Generate Editable PDFs"). A submission's `editable` overrides it.
 	EditableSubmissions bool `json:"editable_submissions"`
 	// The sites that can embed the template's live signature requests, its embedded template editor and its visual form: a host such as `app.example.com`, with an optional leading wildcard (`*.example.com`), port (`localhost:3000`) or scheme (`https://app.example.com`; without one, `http` and `https` both work), without a path. Each one is stored in lowercase, without a trailing slash. Browsers open a live signature request in a frame only on these sites (and DocSpring's), so with an empty list it can't be embedded anywhere; a test signature request can be embedded on any site. The embedded template editor loads only for a page on one of these sites (by its Referer or Origin header), and on any site when the list is empty. A visual form embedded with Visual Forms JS loads only on these sites, and on any site when the list is empty. Web Forms JS isn't restricted.
 	EmbedDomains []string `json:"embed_domains"`
@@ -97,6 +97,8 @@ type Template struct {
 	PublicWebForm bool `json:"public_web_form"`
 	// Where the web form sends people after they submit it, instead of showing its success screen. After its `?` or `#`, it can have variables such as `{{ data.first_name }}`, which the form fills in with what they submitted.
 	RedirectUrl NullableString `json:"redirect_url"`
+	// Your own electronic records and signatures disclosure: the page that "I agree to use electronic records and signatures" links to on the signing form, where you tell signers how to get a paper copy and how to withdraw their consent. Null links to DocSpring's disclosure. The audit trail records the page each signer was shown.
+	SignatureRequestDisclosureUrl NullableString `json:"signature_request_disclosure_url"`
 	// How DocSpring's completed emails send the signed PDF to your signers and CCs: `attachment` (attached, or a download link when it's too big to attach) or `link` (a download link). Null uses your account's rule: a link if your account has signed a BAA, otherwise attached. A signature request uses the value it had when the request was created.
 	SignatureRequestEmailAttachments NullableSignatureRequestEmailAttachments `json:"signature_request_email_attachments"`
 	// The address DocSpring's emails to your signers come from: an address at one of your verified email domains, on the Growth plan or higher. Null sends them from DocSpring's shared address, with "via DocSpring" after the sender name.
@@ -160,6 +162,8 @@ type Template struct {
 	Versions []TemplateVersion `json:"versions"`
 	// Whether the template's own expiry (`expire_submissions`, `expire_after` and `expiration_interval`) decides when all its submissions are deleted, with or without signature requests, including keeping them until you delete them. When false, the account's expiry settings do. Turning `expire_submissions` on also turns this on, unless the same request sets it, and so does creating a template with `expire_submissions` on or off.
 	OverrideAccountExpiry bool `json:"override_account_expiry"`
+	// Whether the template is a document sent for signature once. A single-use template isn't in the list of templates and doesn't count toward the plan's templates, and it makes one live signature request (test requests are unlimited). A live submission without signature requests is refused. Set it to false to save the document as a template, which is refused when the plan has no room for another template. A template can't be made single-use after it's created.
+	SingleUse bool `json:"single_use"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -169,7 +173,7 @@ type _Template Template
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewTemplate(id string, name NullableString, description NullableString, templateType TemplateType, outputFormat OutputFormat, ready bool, document NullableTemplateDocument, parentFolderId NullableString, path string, latestVersion NullableString, versionPublishedAt NullableTime, locked bool, lastChangedAt NullableTime, createdAt time.Time, updatedAt time.Time, pageList NullableTemplatePageList, version NullableString, addSignatureRequestSubmissionIdFooters bool, aiFieldNamingLanguage NullableAiFieldNamingLanguage, allowAdditionalProperties bool, allowSkippingOptionalFields bool, continueBeforeOptionalFields bool, defaultFormMode TemplateFormMode, editableSubmissions bool, embedDomains []string, embedEditAllowSettings bool, embedEditAllowVersioning bool, embedEditAllowDocumentReplacement bool, encryptPdfs bool, hasEncryptPdfsPassword bool, expireSubmissions bool, expireAfter int32, expirationInterval ExpirationInterval, mergeAuditTrailPdf bool, parseDatesUsingTemplateDateFormat bool, publicSubmissions bool, publicWebForm bool, redirectUrl NullableString, signatureRequestEmailAttachments NullableSignatureRequestEmailAttachments, signatureRequestFromAddress NullableString, signatureRequestIncludeSigningToken bool, signatureRequestFromName NullableString, signatureRequestNotificationEmails []string, signatureRequestReplyTo NullableString, signatureRequestSigningUrl NullableString, successTitle NullableString, successMessage NullableString, showFillAgainButton bool, formSectionsInOrder bool, lastChangedBy NullableTemplateActor, defaults TemplateDefaults, fieldDependencies []TemplateFieldDependency, fieldGroups []FieldGroup, formSections []TemplateFormSection, signerRoles []TemplateSignerRole, signatureRequestCc []string, predefinedFields []PredefinedField, predefinedFieldsSampleData map[string]interface{}, html NullableString, scss NullableString, headerHtml NullableString, footerHtml NullableString, htmlEngineOptions NullableHtmlEngineOptions, htmlEscapeData NullableBool, markdown NullableBool, htmlEngine NullableTemplateHTMLEngine, layout map[string]interface{}, embedEditToken NullableString, versions []TemplateVersion, overrideAccountExpiry bool) *Template {
+func NewTemplate(id string, name NullableString, description NullableString, templateType TemplateType, outputFormat OutputFormat, ready bool, document NullableTemplateDocument, parentFolderId NullableString, path string, latestVersion NullableString, versionPublishedAt NullableTime, locked bool, lastChangedAt NullableTime, createdAt time.Time, updatedAt time.Time, pageList NullableTemplatePageList, version NullableString, addSignatureRequestSubmissionIdFooters bool, aiFieldNamingLanguage NullableAiFieldNamingLanguage, allowAdditionalProperties bool, allowSkippingOptionalFields bool, continueBeforeOptionalFields bool, defaultFormMode TemplateFormMode, editableSubmissions bool, embedDomains []string, embedEditAllowSettings bool, embedEditAllowVersioning bool, embedEditAllowDocumentReplacement bool, encryptPdfs bool, hasEncryptPdfsPassword bool, expireSubmissions bool, expireAfter int32, expirationInterval ExpirationInterval, mergeAuditTrailPdf bool, parseDatesUsingTemplateDateFormat bool, publicSubmissions bool, publicWebForm bool, redirectUrl NullableString, signatureRequestDisclosureUrl NullableString, signatureRequestEmailAttachments NullableSignatureRequestEmailAttachments, signatureRequestFromAddress NullableString, signatureRequestIncludeSigningToken bool, signatureRequestFromName NullableString, signatureRequestNotificationEmails []string, signatureRequestReplyTo NullableString, signatureRequestSigningUrl NullableString, successTitle NullableString, successMessage NullableString, showFillAgainButton bool, formSectionsInOrder bool, lastChangedBy NullableTemplateActor, defaults TemplateDefaults, fieldDependencies []TemplateFieldDependency, fieldGroups []FieldGroup, formSections []TemplateFormSection, signerRoles []TemplateSignerRole, signatureRequestCc []string, predefinedFields []PredefinedField, predefinedFieldsSampleData map[string]interface{}, html NullableString, scss NullableString, headerHtml NullableString, footerHtml NullableString, htmlEngineOptions NullableHtmlEngineOptions, htmlEscapeData NullableBool, markdown NullableBool, htmlEngine NullableTemplateHTMLEngine, layout map[string]interface{}, embedEditToken NullableString, versions []TemplateVersion, overrideAccountExpiry bool, singleUse bool) *Template {
 	this := Template{}
 	this.Id = id
 	this.Name = name
@@ -209,6 +213,7 @@ func NewTemplate(id string, name NullableString, description NullableString, tem
 	this.PublicSubmissions = publicSubmissions
 	this.PublicWebForm = publicWebForm
 	this.RedirectUrl = redirectUrl
+	this.SignatureRequestDisclosureUrl = signatureRequestDisclosureUrl
 	this.SignatureRequestEmailAttachments = signatureRequestEmailAttachments
 	this.SignatureRequestFromAddress = signatureRequestFromAddress
 	this.SignatureRequestIncludeSigningToken = signatureRequestIncludeSigningToken
@@ -241,6 +246,7 @@ func NewTemplate(id string, name NullableString, description NullableString, tem
 	this.EmbedEditToken = embedEditToken
 	this.Versions = versions
 	this.OverrideAccountExpiry = overrideAccountExpiry
+	this.SingleUse = singleUse
 	return &this
 }
 
@@ -1186,6 +1192,32 @@ func (o *Template) SetRedirectUrl(v string) {
 	o.RedirectUrl.Set(&v)
 }
 
+// GetSignatureRequestDisclosureUrl returns the SignatureRequestDisclosureUrl field value
+// If the value is explicit nil, the zero value for string will be returned
+func (o *Template) GetSignatureRequestDisclosureUrl() string {
+	if o == nil || o.SignatureRequestDisclosureUrl.Get() == nil {
+		var ret string
+		return ret
+	}
+
+	return *o.SignatureRequestDisclosureUrl.Get()
+}
+
+// GetSignatureRequestDisclosureUrlOk returns a tuple with the SignatureRequestDisclosureUrl field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *Template) GetSignatureRequestDisclosureUrlOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.SignatureRequestDisclosureUrl.Get(), o.SignatureRequestDisclosureUrl.IsSet()
+}
+
+// SetSignatureRequestDisclosureUrl sets field value
+func (o *Template) SetSignatureRequestDisclosureUrl(v string) {
+	o.SignatureRequestDisclosureUrl.Set(&v)
+}
+
 // GetSignatureRequestEmailAttachments returns the SignatureRequestEmailAttachments field value
 // If the value is explicit nil, the zero value for SignatureRequestEmailAttachments will be returned
 func (o *Template) GetSignatureRequestEmailAttachments() SignatureRequestEmailAttachments {
@@ -1992,6 +2024,30 @@ func (o *Template) SetOverrideAccountExpiry(v bool) {
 	o.OverrideAccountExpiry = v
 }
 
+// GetSingleUse returns the SingleUse field value
+func (o *Template) GetSingleUse() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.SingleUse
+}
+
+// GetSingleUseOk returns a tuple with the SingleUse field value
+// and a boolean to check if the value has been set.
+func (o *Template) GetSingleUseOk() (*bool, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.SingleUse, true
+}
+
+// SetSingleUse sets field value
+func (o *Template) SetSingleUse(v bool) {
+	o.SingleUse = v
+}
+
 func (o Template) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -2040,6 +2096,7 @@ func (o Template) ToMap() (map[string]interface{}, error) {
 	toSerialize["public_submissions"] = o.PublicSubmissions
 	toSerialize["public_web_form"] = o.PublicWebForm
 	toSerialize["redirect_url"] = o.RedirectUrl.Get()
+	toSerialize["signature_request_disclosure_url"] = o.SignatureRequestDisclosureUrl.Get()
 	toSerialize["signature_request_email_attachments"] = o.SignatureRequestEmailAttachments.Get()
 	toSerialize["signature_request_from_address"] = o.SignatureRequestFromAddress.Get()
 	toSerialize["signature_request_include_signing_token"] = o.SignatureRequestIncludeSigningToken
@@ -2076,6 +2133,7 @@ func (o Template) ToMap() (map[string]interface{}, error) {
 	toSerialize["embed_edit_token"] = o.EmbedEditToken.Get()
 	toSerialize["versions"] = o.Versions
 	toSerialize["override_account_expiry"] = o.OverrideAccountExpiry
+	toSerialize["single_use"] = o.SingleUse
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -2127,6 +2185,7 @@ func (o *Template) UnmarshalJSON(data []byte) (err error) {
 		"public_submissions",
 		"public_web_form",
 		"redirect_url",
+		"signature_request_disclosure_url",
 		"signature_request_email_attachments",
 		"signature_request_from_address",
 		"signature_request_include_signing_token",
@@ -2159,6 +2218,7 @@ func (o *Template) UnmarshalJSON(data []byte) (err error) {
 		"embed_edit_token",
 		"versions",
 		"override_account_expiry",
+		"single_use",
 	}
 
 	allProperties := make(map[string]interface{})
@@ -2226,6 +2286,7 @@ func (o *Template) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "public_submissions")
 		delete(additionalProperties, "public_web_form")
 		delete(additionalProperties, "redirect_url")
+		delete(additionalProperties, "signature_request_disclosure_url")
 		delete(additionalProperties, "signature_request_email_attachments")
 		delete(additionalProperties, "signature_request_from_address")
 		delete(additionalProperties, "signature_request_include_signing_token")
@@ -2258,6 +2319,7 @@ func (o *Template) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "embed_edit_token")
 		delete(additionalProperties, "versions")
 		delete(additionalProperties, "override_account_expiry")
+		delete(additionalProperties, "single_use")
 		o.AdditionalProperties = additionalProperties
 	}
 

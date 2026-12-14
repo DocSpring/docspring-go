@@ -7,6 +7,7 @@ Method | HTTP request | Description
 [**AddPageNumbers**](ClientAPI.md#AddPageNumbers) | **Post** /jobs/add_page_numbers | Add page numbers
 [**AddTemplateFields**](ClientAPI.md#AddTemplateFields) | **Post** /templates/{template_id}/fields | Add fields to a template
 [**AskSupportHelp**](ClientAPI.md#AskSupportHelp) | **Post** /support/help | Ask for help
+[**CancelSubmission**](ClientAPI.md#CancelSubmission) | **Post** /submissions/{submission_id}/cancel | Cancel a submission's signature requests
 [**CompressPdf**](ClientAPI.md#CompressPdf) | **Post** /jobs/compress_pdf | Compress a PDF
 [**CopyTemplate**](ClientAPI.md#CopyTemplate) | **Post** /templates/{template_id}/copy | Copy a template
 [**CreateAccountEmailAction**](ClientAPI.md#CreateAccountEmailAction) | **Post** /email_actions | Create an account email action
@@ -19,8 +20,8 @@ Method | HTTP request | Description
 [**CreateSignatureRequestEvent**](ClientAPI.md#CreateSignatureRequestEvent) | **Post** /signature_requests/{signature_request_id}/events | Record a signature request event
 [**CreateSignatureRequestToken**](ClientAPI.md#CreateSignatureRequestToken) | **Post** /signature_requests/{signature_request_id}/tokens | Create a signature request token
 [**CreateSlackNotification**](ClientAPI.md#CreateSlackNotification) | **Post** /templates/{template_id}/slack_notifications | Create a Slack notification
-[**CreateSubmission**](ClientAPI.md#CreateSubmission) | **Post** /templates/{template_id}/submissions | Generate a PDF
-[**CreateSubmissionBatch**](ClientAPI.md#CreateSubmissionBatch) | **Post** /submissions/batches | Generate PDFs in a batch
+[**CreateSubmission**](ClientAPI.md#CreateSubmission) | **Post** /templates/{template_id}/submissions | Create a submission
+[**CreateSubmissionBatch**](ClientAPI.md#CreateSubmissionBatch) | **Post** /submissions/batches | Create a submission batch
 [**CreateTemplate**](ClientAPI.md#CreateTemplate) | **Post** /templates | Create a template
 [**CreateTemplatePreview**](ClientAPI.md#CreateTemplatePreview) | **Post** /templates/{template_id}/previews | Preview a template with data
 [**CreateWebhook**](ClientAPI.md#CreateWebhook) | **Post** /webhooks | Create a webhook
@@ -99,6 +100,7 @@ Method | HTTP request | Description
 [**SendAccountEmailActionTestEmail**](ClientAPI.md#SendAccountEmailActionTestEmail) | **Post** /email_actions/{email_action_id}/test_email | Send a test email for an account email action
 [**SendAccountSlackNotificationTestMessage**](ClientAPI.md#SendAccountSlackNotificationTestMessage) | **Post** /slack_notifications/{slack_notification_id}/test_message | Send a test message for an account Slack notification
 [**SendEmailActionTestEmail**](ClientAPI.md#SendEmailActionTestEmail) | **Post** /templates/{template_id}/email_actions/{email_action_id}/test_email | Send a test email
+[**SendSignatureRequest**](ClientAPI.md#SendSignatureRequest) | **Post** /signature_requests/{signature_request_id}/send | Send a signature request
 [**SendSlackNotificationTestMessage**](ClientAPI.md#SendSlackNotificationTestMessage) | **Post** /templates/{template_id}/slack_notifications/{slack_notification_id}/test_message | Send a test Slack message
 [**SendSupportFeedback**](ClientAPI.md#SendSupportFeedback) | **Post** /support/feedback | Send feedback
 [**SplitPdf**](ClientAPI.md#SplitPdf) | **Post** /jobs/split_pdf | Split a PDF
@@ -321,6 +323,80 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**SupportHelp**](SupportHelp.md)
+
+### Authorization
+
+[api_token_basic](../README.md#install-and-configure)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#methods)
+[[Back to Model list]](../README.md#methods)
+[[Back to README]](../README.md)
+
+
+## CancelSubmission
+
+> Submission CancelSubmission(ctx, submissionId).Body(body).IdempotencyKey(idempotencyKey).Execute()
+
+Cancel a submission's signature requests
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/docspring/docspring-go/v4"
+)
+
+func main() {
+	submissionId := "sub_1234567890abcdef03" // string | The submission's ID.
+	body := *openapiclient.NewCancelSubmissionRequest() // CancelSubmissionRequest | Why the signature requests are cancelled. The body can be left out.
+	idempotencyKey := "idempotencyKey_example" // string | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links. (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ClientAPI.CancelSubmission(context.Background(), submissionId).Body(body).IdempotencyKey(idempotencyKey).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ClientAPI.CancelSubmission``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `CancelSubmission`: Submission
+	fmt.Fprintf(os.Stdout, "Response from `ClientAPI.CancelSubmission`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**submissionId** | **string** | The submission's ID. | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiCancelSubmissionRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **body** | [**CancelSubmissionRequest**](CancelSubmissionRequest.md) | Why the signature requests are cancelled. The body can be left out. | 
+ **idempotencyKey** | **string** | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links. | 
+
+### Return type
+
+[**Submission**](Submission.md)
 
 ### Authorization
 
@@ -1190,7 +1266,7 @@ Name | Type | Description  | Notes
 
 > Submission CreateSubmission(ctx, templateId).Body(body).Version(version).Wait(wait).IdempotencyKey(idempotencyKey).Execute()
 
-Generate a PDF
+Create a submission
 
 
 
@@ -1268,7 +1344,7 @@ Name | Type | Description  | Notes
 
 > SubmissionBatch CreateSubmissionBatch(ctx).Body(body).Wait(wait).IdempotencyKey(idempotencyKey).Execute()
 
-Generate PDFs in a batch
+Create a submission batch
 
 
 
@@ -6952,6 +7028,78 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
+## SendSignatureRequest
+
+> SignatureRequest SendSignatureRequest(ctx, signatureRequestId).IdempotencyKey(idempotencyKey).Execute()
+
+Send a signature request
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/docspring/docspring-go/v4"
+)
+
+func main() {
+	signatureRequestId := "srq_1234567890abcdef01" // string | The signature request's ID.
+	idempotencyKey := "idempotencyKey_example" // string | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links. (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ClientAPI.SendSignatureRequest(context.Background(), signatureRequestId).IdempotencyKey(idempotencyKey).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ClientAPI.SendSignatureRequest``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `SendSignatureRequest`: SignatureRequest
+	fmt.Fprintf(os.Stdout, "Response from `ClientAPI.SendSignatureRequest`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**signatureRequestId** | **string** | The signature request's ID. | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiSendSignatureRequestRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **idempotencyKey** | **string** | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links. | 
+
+### Return type
+
+[**SignatureRequest**](SignatureRequest.md)
+
+### Authorization
+
+[api_token_basic](../README.md#install-and-configure)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#methods)
+[[Back to Model list]](../README.md#methods)
+[[Back to README]](../README.md)
+
+
 ## SendSlackNotificationTestMessage
 
 > SlackNotificationTestMessage SendSlackNotificationTestMessage(ctx, templateId, slackNotificationId).IdempotencyKey(idempotencyKey).Execute()
@@ -8075,13 +8223,13 @@ import (
 )
 
 func main() {
-	document := os.NewFile(1234, "some_file") // *os.File | A PDF (for a PDF template) or a Word document (.docx or .odt, for a Word template). DocSpring converts an OpenDocument text file (.odt) to a Word document after responding: the template's `document.state` is `converting` until then (sync.api hosts wait for it).
+	document := os.NewFile(1234, "some_file") // *os.File | A PDF (for a PDF template) or a Word document (.docx or .odt, for a Word template). A PDF whose XFA form draws its own pages (a dynamic XFA form) makes an XFA Form; to make one from a static XFA form, use POST /templates with `template_type` `xfa_form`. DocSpring converts an OpenDocument text file (.odt) to a Word document after responding: the template's `document.state` is `converting` until then (sync.api hosts wait for it).
 	wait := true // bool | Wait until the PDF has been processed, a `document_url`'s PDF or Word document downloaded, and an OpenDocument file converted, before responding. Default true on sync.api hosts. (optional)
 	name := "name_example" // string | The template's name. (optional)
 	description := "description_example" // string | The template's description. (optional)
 	parentFolderId := "parentFolderId_example" // string | The folder to put the template in. Left out, it's created at the root. (optional)
 	aiFieldNamingLanguage := openapiclient.AiFieldNamingLanguage("auto") // AiFieldNamingLanguage | The language AI field setup names fields in: `auto` uses the form's language when it's written in the Latin alphabet without accents, and English otherwise; `english` always uses English; `form_language` uses the form's language and script. Default: your account's template settings. (optional)
-	detectFields := true // bool | Set up the PDF's fields as DocSpring's "Automatically detect fields" upload option does: import or detect the fields, name them with AI, and set up conditional logic. `field_source`, `field_naming` and `field_logic` choose how. Default false. `document.page_processing_statuses` and `document.field_logic_status` show how it's going, and `document.state` becomes `processed` once every page's fields are set up. (optional)
+	detectFields := true // bool | Set up the PDF's fields as DocSpring's "Automatically detect fields" upload option does: import or detect the fields, name them with AI, and set up conditional logic. `field_source`, `field_naming` and `field_logic` choose how. Default false. `document.page_processing_statuses` and `document.field_logic_status` show how it's going, and `document.state` becomes `processed` once every page's fields are set up. An XFA Form's fields come from its form, so for one `detect_fields` only names them with AI, and the other field setup options don't apply. A dynamic XFA form sent as a `pdf` template becomes an XFA Form: `detect_fields` names its fields with AI unless `field_naming` is `preserve`. (optional)
 	fieldSource := openapiclient.FieldSetupSource("auto") // FieldSetupSource | With `detect_fields`, where the fields come from. `auto` (the default) imports the form fields of a fillable PDF and detects the fields of a PDF without them; `pdf_detection` detects the fields from the page layout, even on a fillable PDF; `pdf_form_fields` only imports the PDF's form fields. (optional)
 	fieldNaming := openapiclient.FieldSetupNaming("ai") // FieldSetupNaming | With `detect_fields`, how the fields are named. `ai` (the default) names them and sets their types and settings with AI; `preserve` keeps the names of the PDF's form fields, and AI only names the fields it detected. `preserve` needs `field_source` `auto` or `pdf_form_fields`. (optional)
 	fieldLogic := openapiclient.FieldSetupLogic("ai") // FieldSetupLogic | With `detect_fields`, whether AI reads the whole form once the fields are named and sets up conditional logic and required fields (`ai`) or not (`none`). Default: your account's template settings. (optional)
@@ -8113,13 +8261,13 @@ Other parameters are passed through a pointer to a apiUploadTemplateRequest stru
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **document** | ***os.File** | A PDF (for a PDF template) or a Word document (.docx or .odt, for a Word template). DocSpring converts an OpenDocument text file (.odt) to a Word document after responding: the template's `document.state` is `converting` until then (sync.api hosts wait for it). | 
+ **document** | ***os.File** | A PDF (for a PDF template) or a Word document (.docx or .odt, for a Word template). A PDF whose XFA form draws its own pages (a dynamic XFA form) makes an XFA Form; to make one from a static XFA form, use POST /templates with `template_type` `xfa_form`. DocSpring converts an OpenDocument text file (.odt) to a Word document after responding: the template's `document.state` is `converting` until then (sync.api hosts wait for it). | 
  **wait** | **bool** | Wait until the PDF has been processed, a `document_url`'s PDF or Word document downloaded, and an OpenDocument file converted, before responding. Default true on sync.api hosts. | 
  **name** | **string** | The template's name. | 
  **description** | **string** | The template's description. | 
  **parentFolderId** | **string** | The folder to put the template in. Left out, it's created at the root. | 
  **aiFieldNamingLanguage** | [**AiFieldNamingLanguage**](AiFieldNamingLanguage.md) | The language AI field setup names fields in: `auto` uses the form's language when it's written in the Latin alphabet without accents, and English otherwise; `english` always uses English; `form_language` uses the form's language and script. Default: your account's template settings. | 
- **detectFields** | **bool** | Set up the PDF's fields as DocSpring's "Automatically detect fields" upload option does: import or detect the fields, name them with AI, and set up conditional logic. `field_source`, `field_naming` and `field_logic` choose how. Default false. `document.page_processing_statuses` and `document.field_logic_status` show how it's going, and `document.state` becomes `processed` once every page's fields are set up. | 
+ **detectFields** | **bool** | Set up the PDF's fields as DocSpring's "Automatically detect fields" upload option does: import or detect the fields, name them with AI, and set up conditional logic. `field_source`, `field_naming` and `field_logic` choose how. Default false. `document.page_processing_statuses` and `document.field_logic_status` show how it's going, and `document.state` becomes `processed` once every page's fields are set up. An XFA Form's fields come from its form, so for one `detect_fields` only names them with AI, and the other field setup options don't apply. A dynamic XFA form sent as a `pdf` template becomes an XFA Form: `detect_fields` names its fields with AI unless `field_naming` is `preserve`. | 
  **fieldSource** | [**FieldSetupSource**](FieldSetupSource.md) | With `detect_fields`, where the fields come from. `auto` (the default) imports the form fields of a fillable PDF and detects the fields of a PDF without them; `pdf_detection` detects the fields from the page layout, even on a fillable PDF; `pdf_form_fields` only imports the PDF's form fields. | 
  **fieldNaming** | [**FieldSetupNaming**](FieldSetupNaming.md) | With `detect_fields`, how the fields are named. `ai` (the default) names them and sets their types and settings with AI; `preserve` keeps the names of the PDF's form fields, and AI only names the fields it detected. `preserve` needs `field_source` `auto` or `pdf_form_fields`. | 
  **fieldLogic** | [**FieldSetupLogic**](FieldSetupLogic.md) | With `detect_fields`, whether AI reads the whole form once the fields are named and sets up conditional logic and required fields (`ai`) or not (`none`). Default: your account's template settings. | 

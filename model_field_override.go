@@ -117,8 +117,8 @@ type FieldOverride struct {
 	ShapeSides *int32 `json:"shape_sides,omitempty"`
 	// The width of a shape's border, in points, a whole number.
 	ShapeBorderWidth *int32 `json:"shape_border_width,omitempty"`
-	// The color of a shape's border, as 6 hex digits without `#`.
-	ShapeBorderColor *string `json:"shape_border_color,omitempty"`
+	// The color of a shape's border, as 6 hex digits without `#`. Null for no border on a shape with a fill color.
+	ShapeBorderColor NullableString `json:"shape_border_color,omitempty"`
 	// The color a shape is filled with, as 6 hex digits without `#`. Null for no fill.
 	ShapeFillColor NullableString `json:"shape_fill_color,omitempty"`
 	// The character that a ticked check box prints.
@@ -1843,36 +1843,46 @@ func (o *FieldOverride) SetShapeBorderWidth(v int32) {
 	o.ShapeBorderWidth = &v
 }
 
-// GetShapeBorderColor returns the ShapeBorderColor field value if set, zero value otherwise.
+// GetShapeBorderColor returns the ShapeBorderColor field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *FieldOverride) GetShapeBorderColor() string {
-	if o == nil || IsNil(o.ShapeBorderColor) {
+	if o == nil || IsNil(o.ShapeBorderColor.Get()) {
 		var ret string
 		return ret
 	}
-	return *o.ShapeBorderColor
+	return *o.ShapeBorderColor.Get()
 }
 
 // GetShapeBorderColorOk returns a tuple with the ShapeBorderColor field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *FieldOverride) GetShapeBorderColorOk() (*string, bool) {
-	if o == nil || IsNil(o.ShapeBorderColor) {
+	if o == nil {
 		return nil, false
 	}
-	return o.ShapeBorderColor, true
+	return o.ShapeBorderColor.Get(), o.ShapeBorderColor.IsSet()
 }
 
 // HasShapeBorderColor returns a boolean if a field has been set.
 func (o *FieldOverride) HasShapeBorderColor() bool {
-	if o != nil && !IsNil(o.ShapeBorderColor) {
+	if o != nil && o.ShapeBorderColor.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetShapeBorderColor gets a reference to the given string and assigns it to the ShapeBorderColor field.
+// SetShapeBorderColor gets a reference to the given NullableString and assigns it to the ShapeBorderColor field.
 func (o *FieldOverride) SetShapeBorderColor(v string) {
-	o.ShapeBorderColor = &v
+	o.ShapeBorderColor.Set(&v)
+}
+// SetShapeBorderColorNil sets the value for ShapeBorderColor to be an explicit nil
+func (o *FieldOverride) SetShapeBorderColorNil() {
+	o.ShapeBorderColor.Set(nil)
+}
+
+// UnsetShapeBorderColor ensures that no value is present for ShapeBorderColor, not even an explicit nil
+func (o *FieldOverride) UnsetShapeBorderColor() {
+	o.ShapeBorderColor.Unset()
 }
 
 // GetShapeFillColor returns the ShapeFillColor field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -2698,8 +2708,8 @@ func (o FieldOverride) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.ShapeBorderWidth) {
 		toSerialize["shape_border_width"] = o.ShapeBorderWidth
 	}
-	if !IsNil(o.ShapeBorderColor) {
-		toSerialize["shape_border_color"] = o.ShapeBorderColor
+	if o.ShapeBorderColor.IsSet() {
+		toSerialize["shape_border_color"] = o.ShapeBorderColor.Get()
 	}
 	if o.ShapeFillColor.IsSet() {
 		toSerialize["shape_fill_color"] = o.ShapeFillColor.Get()

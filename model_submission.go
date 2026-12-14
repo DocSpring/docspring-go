@@ -33,11 +33,11 @@ type Submission struct {
 	BatchId NullableString `json:"batch_id"`
 	// `api`: created with the API. `web`: a web form. `reprocess`: a copy of another submission, made to generate its PDF again.
 	Source SubmissionSource `json:"source"`
-	// `pending` until the files have been generated, then `processed`. `waiting_for_signature_requests` until every signature request is completed. `insufficient_credits`: waiting for credits; `error_message` says whether the files are generated once you add them. `account_suspended`: waiting for the account to be reactivated, for up to 30 days. Waiting ends in `error` if it's discarded or takes over 30 days. Every other state is final, with no files: `invalid_data` (the data doesn't match the template's fields: see `data_errors`), `declined` (a signature request was declined), and the states where generating the files failed, which have an `error_message`: `syntax_error` (a mistake in an HTML template's Liquid or SCSS, or in a Word template's tags), `image_download_failed` or `image_processing_failed` (an image in the data or the template couldn't be downloaded or read) and `error` (anything else). Older submissions can also be `license_revoked` or `accidental`.
+	// `pending` until the files have been generated, then `processed`. `waiting_for_signature_requests` until every signature request is completed. `insufficient_credits`: waiting for credits; `error_message` says whether the files are generated once you add them. `account_suspended`: waiting for the account to be reactivated, for up to 30 days. Waiting ends in `error` if it's discarded or takes over 30 days. Every other state is final, with no files: `invalid_data` (the data doesn't match the template's fields: see `data_errors`), `declined` (a signature request was declined), `cancelled` (you cancelled its signature requests), and the states where generating the files failed, which have an `error_message`: `syntax_error` (a mistake in an HTML template's Liquid or SCSS, or in a Word template's tags), `image_download_failed` or `image_processing_failed` (an image in the data or the template couldn't be downloaded or read) and `error` (anything else). Older submissions can also be `license_revoked` or `accidental`.
 	State SubmissionState `json:"state"`
 	// Test PDFs have a watermark and are free. Live PDFs use credits. Submissions made with a test API token are always test submissions, and the demo API token's are always live.
 	Test bool `json:"test"`
-	// `true` keeps the PDF's text and check fields fillable, and `false` flattens every field. Left out, the template decides: its `editable_submissions` setting, or each field's own Editable option. A response shows the template's setting when the request left this out. Can't be `true` with `signature_requests`.
+	// `true` keeps the PDF's text and check fields fillable and leaves an empty signature field where a signature or initials field has no signature, and `false` flattens every field. Left out, the template decides: its `editable_submissions` setting, or each field's own Editable option. A response shows the template's setting when the request left this out. Can't be `true` with `signature_requests`.
 	Editable bool `json:"editable"`
 	// The submission's data, with the values entered in completed signature requests. Empty once the submission has expired. Null in a batch's submissions unless you pass `include_data=true`, and in the events of a webhook that leaves out submission data.
 	Data map[string]interface{} `json:"data"`
@@ -73,6 +73,10 @@ type Submission struct {
 	OutputFormats []OutputFormat `json:"output_formats"`
 	// When the preview PDF was generated. Null if there is no preview.
 	PreviewGeneratedAt NullableTime `json:"preview_generated_at"`
+	// When the submission's signature requests were cancelled. Null unless `state` is `cancelled`.
+	CancelledAt NullableTime `json:"cancelled_at"`
+	// The reason given when the signature requests were cancelled, which the signers' email shows. Null when none was given, and once the submission has expired.
+	CancellationReason NullableString `json:"cancellation_reason"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -82,7 +86,7 @@ type _Submission Submission
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewSubmission(id string, templateId NullableString, templateType TemplateType, templateVersion NullableString, batchId NullableString, source SubmissionSource, state SubmissionState, test bool, editable bool, data map[string]interface{}, dataErrors []ErrorDetail, errorMessage NullableString, metadata map[string]interface{}, files SubmissionFiles, expired bool, expiresAt NullableTime, processedAt NullableTime, createdAt time.Time, updatedAt time.Time, hasPassword bool, signatureRequests []SignatureRequest, signingOrder SigningOrder, actions []SubmissionAction, truncatedText map[string][]string, outputFormats []OutputFormat, previewGeneratedAt NullableTime) *Submission {
+func NewSubmission(id string, templateId NullableString, templateType TemplateType, templateVersion NullableString, batchId NullableString, source SubmissionSource, state SubmissionState, test bool, editable bool, data map[string]interface{}, dataErrors []ErrorDetail, errorMessage NullableString, metadata map[string]interface{}, files SubmissionFiles, expired bool, expiresAt NullableTime, processedAt NullableTime, createdAt time.Time, updatedAt time.Time, hasPassword bool, signatureRequests []SignatureRequest, signingOrder SigningOrder, actions []SubmissionAction, truncatedText map[string][]string, outputFormats []OutputFormat, previewGeneratedAt NullableTime, cancelledAt NullableTime, cancellationReason NullableString) *Submission {
 	this := Submission{}
 	this.Id = id
 	this.TemplateId = templateId
@@ -110,6 +114,8 @@ func NewSubmission(id string, templateId NullableString, templateType TemplateTy
 	this.TruncatedText = truncatedText
 	this.OutputFormats = outputFormats
 	this.PreviewGeneratedAt = previewGeneratedAt
+	this.CancelledAt = cancelledAt
+	this.CancellationReason = cancellationReason
 	return &this
 }
 
@@ -763,6 +769,58 @@ func (o *Submission) SetPreviewGeneratedAt(v time.Time) {
 	o.PreviewGeneratedAt.Set(&v)
 }
 
+// GetCancelledAt returns the CancelledAt field value
+// If the value is explicit nil, the zero value for time.Time will be returned
+func (o *Submission) GetCancelledAt() time.Time {
+	if o == nil || o.CancelledAt.Get() == nil {
+		var ret time.Time
+		return ret
+	}
+
+	return *o.CancelledAt.Get()
+}
+
+// GetCancelledAtOk returns a tuple with the CancelledAt field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *Submission) GetCancelledAtOk() (*time.Time, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.CancelledAt.Get(), o.CancelledAt.IsSet()
+}
+
+// SetCancelledAt sets field value
+func (o *Submission) SetCancelledAt(v time.Time) {
+	o.CancelledAt.Set(&v)
+}
+
+// GetCancellationReason returns the CancellationReason field value
+// If the value is explicit nil, the zero value for string will be returned
+func (o *Submission) GetCancellationReason() string {
+	if o == nil || o.CancellationReason.Get() == nil {
+		var ret string
+		return ret
+	}
+
+	return *o.CancellationReason.Get()
+}
+
+// GetCancellationReasonOk returns a tuple with the CancellationReason field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *Submission) GetCancellationReasonOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.CancellationReason.Get(), o.CancellationReason.IsSet()
+}
+
+// SetCancellationReason sets field value
+func (o *Submission) SetCancellationReason(v string) {
+	o.CancellationReason.Set(&v)
+}
+
 func (o Submission) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -803,6 +861,8 @@ func (o Submission) ToMap() (map[string]interface{}, error) {
 	}
 	toSerialize["output_formats"] = o.OutputFormats
 	toSerialize["preview_generated_at"] = o.PreviewGeneratedAt.Get()
+	toSerialize["cancelled_at"] = o.CancelledAt.Get()
+	toSerialize["cancellation_reason"] = o.CancellationReason.Get()
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -842,6 +902,8 @@ func (o *Submission) UnmarshalJSON(data []byte) (err error) {
 		"truncated_text",
 		"output_formats",
 		"preview_generated_at",
+		"cancelled_at",
+		"cancellation_reason",
 	}
 
 	allProperties := make(map[string]interface{})
@@ -897,6 +959,8 @@ func (o *Submission) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "truncated_text")
 		delete(additionalProperties, "output_formats")
 		delete(additionalProperties, "preview_generated_at")
+		delete(additionalProperties, "cancelled_at")
+		delete(additionalProperties, "cancellation_reason")
 		o.AdditionalProperties = additionalProperties
 	}
 

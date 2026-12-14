@@ -38,6 +38,7 @@ const (
 	ERRORCODE_INVALID_DATA ErrorCode = "invalid_data"
 	ERRORCODE_RATE_LIMITED ErrorCode = "rate_limited"
 	ERRORCODE_DAILY_EMAIL_LIMIT_REACHED ErrorCode = "daily_email_limit_reached"
+	ERRORCODE_SENT_RECENTLY ErrorCode = "sent_recently"
 	ERRORCODE_SUPPORT_FEEDBACK_LIMIT_REACHED ErrorCode = "support_feedback_limit_reached"
 	ERRORCODE_SUPPORT_HELP_LIMIT_REACHED ErrorCode = "support_help_limit_reached"
 	ERRORCODE_SUPPORT_TICKET_LIMIT_REACHED ErrorCode = "support_ticket_limit_reached"
@@ -70,6 +71,7 @@ var AllowedErrorCodeEnumValues = []ErrorCode{
 	"invalid_data",
 	"rate_limited",
 	"daily_email_limit_reached",
+	"sent_recently",
 	"support_feedback_limit_reached",
 	"support_help_limit_reached",
 	"support_ticket_limit_reached",

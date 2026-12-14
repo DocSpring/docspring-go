@@ -28,6 +28,10 @@ const (
 	SIGNATUREREQUESTEVENTTYPE_ALL_COMPLETED SignatureRequestEventType = "all_completed"
 	SIGNATUREREQUESTEVENTTYPE_EMAIL_BOUNCED SignatureRequestEventType = "email_bounced"
 	SIGNATUREREQUESTEVENTTYPE_EMAIL_MARKED_AS_SPAM SignatureRequestEventType = "email_marked_as_spam"
+	SIGNATUREREQUESTEVENTTYPE_ADOPTED_SIGNATURE SignatureRequestEventType = "adopted_signature"
+	SIGNATUREREQUESTEVENTTYPE_ACCESS_CODE_VERIFIED SignatureRequestEventType = "access_code_verified"
+	SIGNATUREREQUESTEVENTTYPE_ACCESS_CODE_FAILED SignatureRequestEventType = "access_code_failed"
+	SIGNATUREREQUESTEVENTTYPE_SIGNER_CHANGED SignatureRequestEventType = "signer_changed"
 )
 
 // All allowed values of SignatureRequestEventType enum
@@ -40,6 +44,10 @@ var AllowedSignatureRequestEventTypeEnumValues = []SignatureRequestEventType{
 	"all_completed",
 	"email_bounced",
 	"email_marked_as_spam",
+	"adopted_signature",
+	"access_code_verified",
+	"access_code_failed",
+	"signer_changed",
 }
 
 func (v *SignatureRequestEventType) UnmarshalJSON(src []byte) error {

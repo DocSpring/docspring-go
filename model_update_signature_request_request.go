@@ -20,6 +20,10 @@ var _ MappedNullable = &UpdateSignatureRequestRequest{}
 
 // UpdateSignatureRequestRequest The settings to change. Properties left out keep their values.
 type UpdateSignatureRequestRequest struct {
+	// The name of the person the request is for.
+	Name NullableString `json:"name,omitempty"`
+	// Their email address. Null when they have none.
+	Email NullableString `json:"email,omitempty"`
 	// Your own data about the signature request, such as an ID from your app.
 	Metadata map[string]interface{} `json:"metadata,omitempty"`
 	// How your app authenticated the person before it showed them the signature request.
@@ -38,6 +42,8 @@ type UpdateSignatureRequestRequest struct {
 	AuthUsernameHash NullableString `json:"auth_username_hash,omitempty"`
 	// The phone number they authenticated with, or a SHA-256 hash of a salt and the phone number.
 	AuthPhoneNumberHash NullableString `json:"auth_phone_number_hash,omitempty"`
+	// A code the person has to enter before the signing page shows them anything: the document, its fields and the questions it asks first. Give it to them yourself, by phone or in person: DocSpring never sends it, keeps only a hash of it and never returns it (`access_code_required` says whether one is set). After 5 wrong codes their links are locked until you email them their link again (`POST /signature_requests/{signature_request_id}/send`) or change their name, email address or access code. A new token doesn't unlock them. Null removes the code.
+	AccessCode NullableString `json:"access_code,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -58,6 +64,90 @@ func NewUpdateSignatureRequestRequest() *UpdateSignatureRequestRequest {
 func NewUpdateSignatureRequestRequestWithDefaults() *UpdateSignatureRequestRequest {
 	this := UpdateSignatureRequestRequest{}
 	return &this
+}
+
+// GetName returns the Name field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdateSignatureRequestRequest) GetName() string {
+	if o == nil || IsNil(o.Name.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.Name.Get()
+}
+
+// GetNameOk returns a tuple with the Name field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateSignatureRequestRequest) GetNameOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Name.Get(), o.Name.IsSet()
+}
+
+// HasName returns a boolean if a field has been set.
+func (o *UpdateSignatureRequestRequest) HasName() bool {
+	if o != nil && o.Name.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetName gets a reference to the given NullableString and assigns it to the Name field.
+func (o *UpdateSignatureRequestRequest) SetName(v string) {
+	o.Name.Set(&v)
+}
+// SetNameNil sets the value for Name to be an explicit nil
+func (o *UpdateSignatureRequestRequest) SetNameNil() {
+	o.Name.Set(nil)
+}
+
+// UnsetName ensures that no value is present for Name, not even an explicit nil
+func (o *UpdateSignatureRequestRequest) UnsetName() {
+	o.Name.Unset()
+}
+
+// GetEmail returns the Email field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdateSignatureRequestRequest) GetEmail() string {
+	if o == nil || IsNil(o.Email.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.Email.Get()
+}
+
+// GetEmailOk returns a tuple with the Email field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateSignatureRequestRequest) GetEmailOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Email.Get(), o.Email.IsSet()
+}
+
+// HasEmail returns a boolean if a field has been set.
+func (o *UpdateSignatureRequestRequest) HasEmail() bool {
+	if o != nil && o.Email.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetEmail gets a reference to the given NullableString and assigns it to the Email field.
+func (o *UpdateSignatureRequestRequest) SetEmail(v string) {
+	o.Email.Set(&v)
+}
+// SetEmailNil sets the value for Email to be an explicit nil
+func (o *UpdateSignatureRequestRequest) SetEmailNil() {
+	o.Email.Set(nil)
+}
+
+// UnsetEmail ensures that no value is present for Email, not even an explicit nil
+func (o *UpdateSignatureRequestRequest) UnsetEmail() {
+	o.Email.Unset()
 }
 
 // GetMetadata returns the Metadata field value if set, zero value otherwise.
@@ -408,6 +498,48 @@ func (o *UpdateSignatureRequestRequest) UnsetAuthPhoneNumberHash() {
 	o.AuthPhoneNumberHash.Unset()
 }
 
+// GetAccessCode returns the AccessCode field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdateSignatureRequestRequest) GetAccessCode() string {
+	if o == nil || IsNil(o.AccessCode.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.AccessCode.Get()
+}
+
+// GetAccessCodeOk returns a tuple with the AccessCode field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateSignatureRequestRequest) GetAccessCodeOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.AccessCode.Get(), o.AccessCode.IsSet()
+}
+
+// HasAccessCode returns a boolean if a field has been set.
+func (o *UpdateSignatureRequestRequest) HasAccessCode() bool {
+	if o != nil && o.AccessCode.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetAccessCode gets a reference to the given NullableString and assigns it to the AccessCode field.
+func (o *UpdateSignatureRequestRequest) SetAccessCode(v string) {
+	o.AccessCode.Set(&v)
+}
+// SetAccessCodeNil sets the value for AccessCode to be an explicit nil
+func (o *UpdateSignatureRequestRequest) SetAccessCodeNil() {
+	o.AccessCode.Set(nil)
+}
+
+// UnsetAccessCode ensures that no value is present for AccessCode, not even an explicit nil
+func (o *UpdateSignatureRequestRequest) UnsetAccessCode() {
+	o.AccessCode.Unset()
+}
+
 func (o UpdateSignatureRequestRequest) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -418,6 +550,12 @@ func (o UpdateSignatureRequestRequest) MarshalJSON() ([]byte, error) {
 
 func (o UpdateSignatureRequestRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if o.Name.IsSet() {
+		toSerialize["name"] = o.Name.Get()
+	}
+	if o.Email.IsSet() {
+		toSerialize["email"] = o.Email.Get()
+	}
 	if !IsNil(o.Metadata) {
 		toSerialize["metadata"] = o.Metadata
 	}
@@ -445,6 +583,9 @@ func (o UpdateSignatureRequestRequest) ToMap() (map[string]interface{}, error) {
 	if o.AuthPhoneNumberHash.IsSet() {
 		toSerialize["auth_phone_number_hash"] = o.AuthPhoneNumberHash.Get()
 	}
+	if o.AccessCode.IsSet() {
+		toSerialize["access_code"] = o.AccessCode.Get()
+	}
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -467,6 +608,8 @@ func (o *UpdateSignatureRequestRequest) UnmarshalJSON(data []byte) (err error) {
 	additionalProperties := make(map[string]interface{})
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "name")
+		delete(additionalProperties, "email")
 		delete(additionalProperties, "metadata")
 		delete(additionalProperties, "auth_type")
 		delete(additionalProperties, "auth_second_factor_type")
@@ -476,6 +619,7 @@ func (o *UpdateSignatureRequestRequest) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "auth_user_id_hash")
 		delete(additionalProperties, "auth_username_hash")
 		delete(additionalProperties, "auth_phone_number_hash")
+		delete(additionalProperties, "access_code")
 		o.AdditionalProperties = additionalProperties
 	}
 

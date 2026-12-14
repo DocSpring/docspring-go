@@ -24,7 +24,7 @@ type CreateTemplateRequest struct {
 	Name *string `json:"name,omitempty"`
 	// Shown under the template's name at the top of its hosted forms, and used as their meta description. Not shown on embedded forms or signature requests.
 	Description NullableString `json:"description,omitempty"`
-	// `pdf`: fields placed on an uploaded PDF. `html`: a PDF rendered from HTML and SCSS. `docx`: a Word document with tags where the data goes, which makes Word documents or PDFs. `page_designer`: a page design, a PDF laid out in the Page Designer from its `layout`. It can't be changed after the template is created.
+	// `pdf`: fields placed on an uploaded PDF. `html`: a PDF rendered from HTML and SCSS. `docx`: a Word document with tags where the data goes, which makes Word documents or PDFs. `page_designer`: a page design, a PDF laid out in the Page Designer from its `layout`. `xfa_form`: an uploaded XFA form (an Adobe LiveCycle or AEM form, such as IRCC's and USCIS's), filled as Adobe Acrobat Reader fills it, with fields that come from the form. A PDF holding a dynamic XFA form makes an XFA Form even when the request asks for `pdf`: a PDF template can't fill it. It can't be changed after the template is created.
 	TemplateType TemplateType `json:"template_type"`
 	// What each submission makes unless its request sets `output_formats`: `docx` (a Word document), `odt` (an OpenDocument file, converted from the Word document) or `pdf`. A Word template's is chosen when it's created; other templates always make PDFs. A Word template that encrypts its PDFs makes PDFs, because Word documents and OpenDocument files can't be password-protected.
 	OutputFormat *OutputFormat `json:"output_format,omitempty"`
@@ -44,7 +44,7 @@ type CreateTemplateRequest struct {
 	ContinueBeforeOptionalFields *bool `json:"continue_before_optional_fields,omitempty"`
 	// The hosted form that /templates/{template_id}/form shows when its URL has no `mode` parameter: `web` (the web form), `visual` (the visual form, where fields are filled in on the PDF) or `dual` (both, in tabs). Only PDF templates have a visual form, so other templates accept only `web`.
 	DefaultFormMode *TemplateFormMode `json:"default_form_mode,omitempty"`
-	// Generate PDFs whose text and check fields stay fillable ("Generate Editable PDFs"). A submission's `editable` overrides it.
+	// Generate PDFs whose text and check fields stay fillable, with an empty signature field where a signature or initials field has no signature ("Generate Editable PDFs"). A submission's `editable` overrides it.
 	EditableSubmissions *bool `json:"editable_submissions,omitempty"`
 	// The sites that can embed the template's live signature requests, its embedded template editor and its visual form: a host such as `app.example.com`, with an optional leading wildcard (`*.example.com`), port (`localhost:3000`) or scheme (`https://app.example.com`; without one, `http` and `https` both work), without a path. Each one is stored in lowercase, without a trailing slash. Browsers open a live signature request in a frame only on these sites (and DocSpring's), so with an empty list it can't be embedded anywhere; a test signature request can be embedded on any site. The embedded template editor loads only for a page on one of these sites (by its Referer or Origin header), and on any site when the list is empty. A visual form embedded with Visual Forms JS loads only on these sites, and on any site when the list is empty. Web Forms JS isn't restricted.
 	EmbedDomains []string `json:"embed_domains,omitempty"`
@@ -74,6 +74,8 @@ type CreateTemplateRequest struct {
 	PublicWebForm *bool `json:"public_web_form,omitempty"`
 	// Where the web form sends people after they submit it, instead of showing its success screen. After its `?` or `#`, it can have variables such as `{{ data.first_name }}`, which the form fills in with what they submitted.
 	RedirectUrl NullableString `json:"redirect_url,omitempty"`
+	// Your own electronic records and signatures disclosure: the page that "I agree to use electronic records and signatures" links to on the signing form, where you tell signers how to get a paper copy and how to withdraw their consent. Null links to DocSpring's disclosure. The audit trail records the page each signer was shown.
+	SignatureRequestDisclosureUrl NullableString `json:"signature_request_disclosure_url,omitempty"`
 	// How DocSpring's completed emails send the signed PDF to your signers and CCs: `attachment` (attached, or a download link when it's too big to attach) or `link` (a download link). Null uses your account's rule: a link if your account has signed a BAA, otherwise attached. A signature request uses the value it had when the request was created.
 	SignatureRequestEmailAttachments NullableSignatureRequestEmailAttachments `json:"signature_request_email_attachments,omitempty"`
 	// The address DocSpring's emails to your signers come from: an address at one of your verified email domains, on the Growth plan or higher. Null sends them from DocSpring's shared address, with "via DocSpring" after the sender name.
@@ -128,6 +130,8 @@ type CreateTemplateRequest struct {
 	Layout map[string]interface{} `json:"layout,omitempty"`
 	// Whether the template's own expiry (`expire_submissions`, `expire_after` and `expiration_interval`) decides when all its submissions are deleted, with or without signature requests, including keeping them until you delete them. When false, the account's expiry settings do. Turning `expire_submissions` on also turns this on, unless the same request sets it, and so does creating a template with `expire_submissions` on or off.
 	OverrideAccountExpiry *bool `json:"override_account_expiry,omitempty"`
+	// Whether the template is a document sent for signature once. A single-use template isn't in the list of templates and doesn't count toward the plan's templates, and it makes one live signature request (test requests are unlimited). A live submission without signature requests is refused. Set it to false to save the document as a template, which is refused when the plan has no room for another template. A template can't be made single-use after it's created.
+	SingleUse *bool `json:"single_use,omitempty"`
 	// Add a field for each value the template's code, Word document or layout reads for the first time, with a type worked out from how it's used. Existing fields keep their settings, and a field you deleted while the code still read the value stays deleted. Default true. Set it to false to manage the fields yourself with the fields endpoints: a form field whose field isn't on the template then fails its submissions and previews. Only for HTML templates, Word templates and page designs.
 	SyncFields *bool `json:"sync_fields,omitempty"`
 	// The template's document, a PDF or a Word document (.docx or .odt): the `fields.key` of a file you uploaded with the presigned upload (GET /uploads/presign). PDF and Word templates need one of `cache_id`, `document_url` and `document_base64`. To upload the file with the request, use POST /templates/upload.
@@ -138,7 +142,7 @@ type CreateTemplateRequest struct {
 	DocumentBase64 *string `json:"document_base64,omitempty"`
 	// The file's name, for a `cache_id` (presigned uploads don't send one) or `document_base64`. A `document_url`'s is the last part of its path unless you set it.
 	Filename *string `json:"filename,omitempty"`
-	// Set up the PDF's fields as DocSpring's "Automatically detect fields" upload option does: import or detect the fields, name them with AI, and set up conditional logic. `field_source`, `field_naming` and `field_logic` choose how. Default false. `document.page_processing_statuses` and `document.field_logic_status` show how it's going, and `document.state` becomes `processed` once every page's fields are set up.
+	// Set up the PDF's fields as DocSpring's "Automatically detect fields" upload option does: import or detect the fields, name them with AI, and set up conditional logic. `field_source`, `field_naming` and `field_logic` choose how. Default false. `document.page_processing_statuses` and `document.field_logic_status` show how it's going, and `document.state` becomes `processed` once every page's fields are set up. An XFA Form's fields come from its form, so for one `detect_fields` only names them with AI, and the other field setup options don't apply. A dynamic XFA form sent as a `pdf` template becomes an XFA Form: `detect_fields` names its fields with AI unless `field_naming` is `preserve`.
 	DetectFields *bool `json:"detect_fields,omitempty"`
 	// With `detect_fields`, where the fields come from. `auto` (the default) imports the form fields of a fillable PDF and detects the fields of a PDF without them; `pdf_detection` detects the fields from the page layout, even on a fillable PDF; `pdf_form_fields` only imports the PDF's form fields.
 	FieldSource *FieldSetupSource `json:"field_source,omitempty"`
@@ -1065,6 +1069,48 @@ func (o *CreateTemplateRequest) SetRedirectUrlNil() {
 // UnsetRedirectUrl ensures that no value is present for RedirectUrl, not even an explicit nil
 func (o *CreateTemplateRequest) UnsetRedirectUrl() {
 	o.RedirectUrl.Unset()
+}
+
+// GetSignatureRequestDisclosureUrl returns the SignatureRequestDisclosureUrl field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateTemplateRequest) GetSignatureRequestDisclosureUrl() string {
+	if o == nil || IsNil(o.SignatureRequestDisclosureUrl.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.SignatureRequestDisclosureUrl.Get()
+}
+
+// GetSignatureRequestDisclosureUrlOk returns a tuple with the SignatureRequestDisclosureUrl field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateTemplateRequest) GetSignatureRequestDisclosureUrlOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.SignatureRequestDisclosureUrl.Get(), o.SignatureRequestDisclosureUrl.IsSet()
+}
+
+// HasSignatureRequestDisclosureUrl returns a boolean if a field has been set.
+func (o *CreateTemplateRequest) HasSignatureRequestDisclosureUrl() bool {
+	if o != nil && o.SignatureRequestDisclosureUrl.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetSignatureRequestDisclosureUrl gets a reference to the given NullableString and assigns it to the SignatureRequestDisclosureUrl field.
+func (o *CreateTemplateRequest) SetSignatureRequestDisclosureUrl(v string) {
+	o.SignatureRequestDisclosureUrl.Set(&v)
+}
+// SetSignatureRequestDisclosureUrlNil sets the value for SignatureRequestDisclosureUrl to be an explicit nil
+func (o *CreateTemplateRequest) SetSignatureRequestDisclosureUrlNil() {
+	o.SignatureRequestDisclosureUrl.Set(nil)
+}
+
+// UnsetSignatureRequestDisclosureUrl ensures that no value is present for SignatureRequestDisclosureUrl, not even an explicit nil
+func (o *CreateTemplateRequest) UnsetSignatureRequestDisclosureUrl() {
+	o.SignatureRequestDisclosureUrl.Unset()
 }
 
 // GetSignatureRequestEmailAttachments returns the SignatureRequestEmailAttachments field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -2053,6 +2099,38 @@ func (o *CreateTemplateRequest) SetOverrideAccountExpiry(v bool) {
 	o.OverrideAccountExpiry = &v
 }
 
+// GetSingleUse returns the SingleUse field value if set, zero value otherwise.
+func (o *CreateTemplateRequest) GetSingleUse() bool {
+	if o == nil || IsNil(o.SingleUse) {
+		var ret bool
+		return ret
+	}
+	return *o.SingleUse
+}
+
+// GetSingleUseOk returns a tuple with the SingleUse field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateTemplateRequest) GetSingleUseOk() (*bool, bool) {
+	if o == nil || IsNil(o.SingleUse) {
+		return nil, false
+	}
+	return o.SingleUse, true
+}
+
+// HasSingleUse returns a boolean if a field has been set.
+func (o *CreateTemplateRequest) HasSingleUse() bool {
+	if o != nil && !IsNil(o.SingleUse) {
+		return true
+	}
+
+	return false
+}
+
+// SetSingleUse gets a reference to the given bool and assigns it to the SingleUse field.
+func (o *CreateTemplateRequest) SetSingleUse(v bool) {
+	o.SingleUse = &v
+}
+
 // GetSyncFields returns the SyncFields field value if set, zero value otherwise.
 func (o *CreateTemplateRequest) GetSyncFields() bool {
 	if o == nil || IsNil(o.SyncFields) {
@@ -2462,6 +2540,9 @@ func (o CreateTemplateRequest) ToMap() (map[string]interface{}, error) {
 	if o.RedirectUrl.IsSet() {
 		toSerialize["redirect_url"] = o.RedirectUrl.Get()
 	}
+	if o.SignatureRequestDisclosureUrl.IsSet() {
+		toSerialize["signature_request_disclosure_url"] = o.SignatureRequestDisclosureUrl.Get()
+	}
 	if o.SignatureRequestEmailAttachments.IsSet() {
 		toSerialize["signature_request_email_attachments"] = o.SignatureRequestEmailAttachments.Get()
 	}
@@ -2542,6 +2623,9 @@ func (o CreateTemplateRequest) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.OverrideAccountExpiry) {
 		toSerialize["override_account_expiry"] = o.OverrideAccountExpiry
+	}
+	if !IsNil(o.SingleUse) {
+		toSerialize["single_use"] = o.SingleUse
 	}
 	if !IsNil(o.SyncFields) {
 		toSerialize["sync_fields"] = o.SyncFields
@@ -2643,6 +2727,7 @@ func (o *CreateTemplateRequest) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "public_submissions")
 		delete(additionalProperties, "public_web_form")
 		delete(additionalProperties, "redirect_url")
+		delete(additionalProperties, "signature_request_disclosure_url")
 		delete(additionalProperties, "signature_request_email_attachments")
 		delete(additionalProperties, "signature_request_from_address")
 		delete(additionalProperties, "signature_request_include_signing_token")
@@ -2670,6 +2755,7 @@ func (o *CreateTemplateRequest) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "html_engine")
 		delete(additionalProperties, "layout")
 		delete(additionalProperties, "override_account_expiry")
+		delete(additionalProperties, "single_use")
 		delete(additionalProperties, "sync_fields")
 		delete(additionalProperties, "cache_id")
 		delete(additionalProperties, "document_url")

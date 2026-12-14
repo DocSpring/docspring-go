@@ -21,6 +21,10 @@
 
 * `CONVERSION_FAILED` (value: `"conversion_failed"`)
 
+* `NOT_XFA_FORM` (value: `"not_xfa_form"`)
+
+* `UNREADABLE_XFA_FORM` (value: `"unreadable_xfa_form"`)
+
 
 [[Back to Model list]](../README.md#methods) [[Back to API list]](../README.md#methods) [[Back to README]](../README.md)
 

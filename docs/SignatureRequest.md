@@ -29,6 +29,7 @@ Name | Type | Description | Notes
 **AuthUserIdHash** | **NullableString** | Their user ID in your app, or a SHA-256 hash of a salt and the user ID. | 
 **AuthUsernameHash** | **NullableString** | Their username in your app, or a SHA-256 hash of a salt and the username. | 
 **AuthPhoneNumberHash** | **NullableString** | The phone number they authenticated with, or a SHA-256 hash of a salt and the phone number. | 
+**AccessCodeRequired** | **bool** | Whether the signing page asks the person for an access code before it shows them anything. You set the code with `access_code` and give it to them yourself: DocSpring never sends it or shows it again. | 
 **IpAddress** | **NullableString** | The IP address they completed the signature request from. Null in the events of a webhook that leaves out submission data. | 
 **UserAgent** | **NullableString** | The User-Agent header of the browser they completed the signature request with. Null in the events of a webhook that leaves out submission data. | 
 **CreatedAt** | **time.Time** | When the signature request was created. | 
@@ -38,7 +39,7 @@ Name | Type | Description | Notes
 
 ### NewSignatureRequest
 
-`func NewSignatureRequest(id string, submissionId string, name NullableString, email NullableString, fields []string, metadata map[string]interface{}, role string, sortOrder int32, sendEmail bool, signingStep NullableInt32, sentAt NullableTime, emailStatus NullableSignatureRequestEmailStatus, state SignatureRequestState, data map[string]interface{}, viewedAt NullableTime, completedAt NullableTime, declinedAt NullableTime, authType SignatureRequestAuthType, authSecondFactorType SignatureRequestAuthSecondFactorType, authProvider NullableString, authSessionStartedAt NullableTime, authSessionIdHash NullableString, authUserIdHash NullableString, authUsernameHash NullableString, authPhoneNumberHash NullableString, ipAddress NullableString, userAgent NullableString, createdAt time.Time, updatedAt time.Time, ) *SignatureRequest`
+`func NewSignatureRequest(id string, submissionId string, name NullableString, email NullableString, fields []string, metadata map[string]interface{}, role string, sortOrder int32, sendEmail bool, signingStep NullableInt32, sentAt NullableTime, emailStatus NullableSignatureRequestEmailStatus, state SignatureRequestState, data map[string]interface{}, viewedAt NullableTime, completedAt NullableTime, declinedAt NullableTime, authType SignatureRequestAuthType, authSecondFactorType SignatureRequestAuthSecondFactorType, authProvider NullableString, authSessionStartedAt NullableTime, authSessionIdHash NullableString, authUserIdHash NullableString, authUsernameHash NullableString, authPhoneNumberHash NullableString, accessCodeRequired bool, ipAddress NullableString, userAgent NullableString, createdAt time.Time, updatedAt time.Time, ) *SignatureRequest`
 
 NewSignatureRequest instantiates a new SignatureRequest object
 This constructor will assign default values to properties that have it defined,
@@ -713,6 +714,26 @@ SetAuthPhoneNumberHash sets AuthPhoneNumberHash field to given value.
 `func (o *SignatureRequest) UnsetAuthPhoneNumberHash()`
 
 UnsetAuthPhoneNumberHash ensures that no value is present for AuthPhoneNumberHash, not even an explicit nil
+### GetAccessCodeRequired
+
+`func (o *SignatureRequest) GetAccessCodeRequired() bool`
+
+GetAccessCodeRequired returns the AccessCodeRequired field if non-nil, zero value otherwise.
+
+### GetAccessCodeRequiredOk
+
+`func (o *SignatureRequest) GetAccessCodeRequiredOk() (*bool, bool)`
+
+GetAccessCodeRequiredOk returns a tuple with the AccessCodeRequired field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAccessCodeRequired
+
+`func (o *SignatureRequest) SetAccessCodeRequired(v bool)`
+
+SetAccessCodeRequired sets AccessCodeRequired field to given value.
+
+
 ### GetIpAddress
 
 `func (o *SignatureRequest) GetIpAddress() string`

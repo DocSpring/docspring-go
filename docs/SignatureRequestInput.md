@@ -17,6 +17,7 @@ Name | Type | Description | Notes
 **AuthUserIdHash** | Pointer to **NullableString** | Their user ID in your app, or a SHA-256 hash of a salt and the user ID. | [optional] 
 **AuthUsernameHash** | Pointer to **NullableString** | Their username in your app, or a SHA-256 hash of a salt and the username. | [optional] 
 **AuthPhoneNumberHash** | Pointer to **NullableString** | The phone number they authenticated with, or a SHA-256 hash of a salt and the phone number. | [optional] 
+**AccessCode** | Pointer to **NullableString** | A code the person has to enter before the signing page shows them anything: the document, its fields and the questions it asks first. Give it to them yourself, by phone or in person: DocSpring never sends it, keeps only a hash of it and never returns it (`access_code_required` says whether one is set). After 5 wrong codes their links are locked until you email them their link again (`POST /signature_requests/{signature_request_id}/send`) or change their name, email address or access code. A new token doesn't unlock them. | [optional] 
 **IgnoreUnknownFields** | Pointer to **bool** | Leave out names in `fields` that the template doesn't have, for one field list that you send with several templates. Without it, an unknown name makes the submission `invalid_data`. | [optional] 
 **PrefilledValuesEditable** | Pointer to **bool** | Let the person change the values that `data` already has for their fields. Without it, a field in `fields` that `data` fills in is a 422, and a field of their role that `data` fills in is the sender's. | [optional] 
 **SendEmail** | Pointer to **bool** | Whether DocSpring emails this person their signing link. Default: the submission's `send_email`. Set it to false for someone who signs in your app (embedded signing) or whose link you send yourself. When DocSpring emails them, `email` is required and `auth_type` is `email_link` (the default). Otherwise `auth_type` is required. | [optional] 
@@ -446,6 +447,41 @@ HasAuthPhoneNumberHash returns a boolean if a field has been set.
 `func (o *SignatureRequestInput) UnsetAuthPhoneNumberHash()`
 
 UnsetAuthPhoneNumberHash ensures that no value is present for AuthPhoneNumberHash, not even an explicit nil
+### GetAccessCode
+
+`func (o *SignatureRequestInput) GetAccessCode() string`
+
+GetAccessCode returns the AccessCode field if non-nil, zero value otherwise.
+
+### GetAccessCodeOk
+
+`func (o *SignatureRequestInput) GetAccessCodeOk() (*string, bool)`
+
+GetAccessCodeOk returns a tuple with the AccessCode field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAccessCode
+
+`func (o *SignatureRequestInput) SetAccessCode(v string)`
+
+SetAccessCode sets AccessCode field to given value.
+
+### HasAccessCode
+
+`func (o *SignatureRequestInput) HasAccessCode() bool`
+
+HasAccessCode returns a boolean if a field has been set.
+
+### SetAccessCodeNil
+
+`func (o *SignatureRequestInput) SetAccessCodeNil(b bool)`
+
+ SetAccessCodeNil sets the value for AccessCode to be an explicit nil
+
+### UnsetAccessCode
+`func (o *SignatureRequestInput) UnsetAccessCode()`
+
+UnsetAccessCode ensures that no value is present for AccessCode, not even an explicit nil
 ### GetIgnoreUnknownFields
 
 `func (o *SignatureRequestInput) GetIgnoreUnknownFields() bool`

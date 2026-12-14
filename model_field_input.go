@@ -27,7 +27,7 @@ type FieldInput struct {
 	Type *FieldType `json:"type,omitempty"`
 	// The field prints fixed content, its `default`, instead of a value from submission data, and it's left out of the template's data schema and forms. Static check marks and shapes always print unless `hidden`, and a static number field's `default` can be a formula. Shared by every field with the same `name`.
 	Static *bool `json:"static,omitempty"`
-	// Text and check display only: prints the field as a fillable PDF form field instead of flat content (a text field with an `option_list` becomes a dropdown). A submission's `editable` option, when set, overrides this for every field. Shared by every field with the same `name`.
+	// Text and check display, and signature and initials fields: prints the field as a fillable PDF form field instead of flat content (a text field with an `option_list` becomes a dropdown, and a signature or initials field without a signature becomes an empty signature field). A submission's `editable` option, when set, overrides this for every field. Shared by every field with the same `name`.
 	Editable *bool `json:"editable,omitempty"`
 	// The value used when a submission leaves the field out, and the value forms are pre-filled with. A required field still needs a value in each submission. An image field's default is an image URL, a number field's can be a formula, and a static field's is the content it prints. Shared by every field with the same `name`.
 	Default NullableString `json:"default,omitempty"`
@@ -151,8 +151,8 @@ type FieldInput struct {
 	ShapeSides *int32 `json:"shape_sides,omitempty"`
 	// Shape display only: the width of the shape's border, in points.
 	ShapeBorderWidth *int32 `json:"shape_border_width,omitempty"`
-	// Shape display only: the shape's border color, as a hex code. Null draws no border.
-	ShapeBorderColor *string `json:"shape_border_color,omitempty"`
+	// Shape display only: the shape's border color, as a hex code. Null: a shape with a fill color has no border.
+	ShapeBorderColor NullableString `json:"shape_border_color,omitempty"`
 	// Shape display only: the name of a data field whose value, a hex code, sets the border color for each submission. That field is added to the template's data schema, with `shape_border_color` as its default.
 	ShapeBorderColorFieldName NullableString `json:"shape_border_color_field_name,omitempty"`
 	// Makes the `shape_border_color_field_name` field required. When it isn't required and a submission leaves it out, `shape_border_color` is used.
@@ -2495,36 +2495,46 @@ func (o *FieldInput) SetShapeBorderWidth(v int32) {
 	o.ShapeBorderWidth = &v
 }
 
-// GetShapeBorderColor returns the ShapeBorderColor field value if set, zero value otherwise.
+// GetShapeBorderColor returns the ShapeBorderColor field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *FieldInput) GetShapeBorderColor() string {
-	if o == nil || IsNil(o.ShapeBorderColor) {
+	if o == nil || IsNil(o.ShapeBorderColor.Get()) {
 		var ret string
 		return ret
 	}
-	return *o.ShapeBorderColor
+	return *o.ShapeBorderColor.Get()
 }
 
 // GetShapeBorderColorOk returns a tuple with the ShapeBorderColor field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *FieldInput) GetShapeBorderColorOk() (*string, bool) {
-	if o == nil || IsNil(o.ShapeBorderColor) {
+	if o == nil {
 		return nil, false
 	}
-	return o.ShapeBorderColor, true
+	return o.ShapeBorderColor.Get(), o.ShapeBorderColor.IsSet()
 }
 
 // HasShapeBorderColor returns a boolean if a field has been set.
 func (o *FieldInput) HasShapeBorderColor() bool {
-	if o != nil && !IsNil(o.ShapeBorderColor) {
+	if o != nil && o.ShapeBorderColor.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetShapeBorderColor gets a reference to the given string and assigns it to the ShapeBorderColor field.
+// SetShapeBorderColor gets a reference to the given NullableString and assigns it to the ShapeBorderColor field.
 func (o *FieldInput) SetShapeBorderColor(v string) {
-	o.ShapeBorderColor = &v
+	o.ShapeBorderColor.Set(&v)
+}
+// SetShapeBorderColorNil sets the value for ShapeBorderColor to be an explicit nil
+func (o *FieldInput) SetShapeBorderColorNil() {
+	o.ShapeBorderColor.Set(nil)
+}
+
+// UnsetShapeBorderColor ensures that no value is present for ShapeBorderColor, not even an explicit nil
+func (o *FieldInput) UnsetShapeBorderColor() {
+	o.ShapeBorderColor.Unset()
 }
 
 // GetShapeBorderColorFieldName returns the ShapeBorderColorFieldName field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -3845,8 +3855,8 @@ func (o FieldInput) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.ShapeBorderWidth) {
 		toSerialize["shape_border_width"] = o.ShapeBorderWidth
 	}
-	if !IsNil(o.ShapeBorderColor) {
-		toSerialize["shape_border_color"] = o.ShapeBorderColor
+	if o.ShapeBorderColor.IsSet() {
+		toSerialize["shape_border_color"] = o.ShapeBorderColor.Get()
 	}
 	if o.ShapeBorderColorFieldName.IsSet() {
 		toSerialize["shape_border_color_field_name"] = o.ShapeBorderColorFieldName.Get()

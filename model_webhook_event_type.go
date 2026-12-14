@@ -37,6 +37,7 @@ const (
 	WEBHOOKEVENTTYPE_SUBMISSION_CREATED WebhookEventType = "submission.created"
 	WEBHOOKEVENTTYPE_SUBMISSION_UPDATED WebhookEventType = "submission.updated"
 	WEBHOOKEVENTTYPE_SUBMISSION_EXPIRED WebhookEventType = "submission.expired"
+	WEBHOOKEVENTTYPE_SUBMISSION_CANCELLED WebhookEventType = "submission.cancelled"
 	WEBHOOKEVENTTYPE_SIGNATURE_REQUEST_UPDATED WebhookEventType = "signature_request.updated"
 	WEBHOOKEVENTTYPE_COMBINED_PDF_EXPIRED WebhookEventType = "combined_pdf.expired"
 	WEBHOOKEVENTTYPE_JOB_EXPIRED WebhookEventType = "job.expired"
@@ -71,6 +72,7 @@ var AllowedWebhookEventTypeEnumValues = []WebhookEventType{
 	"submission.created",
 	"submission.updated",
 	"submission.expired",
+	"submission.cancelled",
 	"signature_request.updated",
 	"combined_pdf.expired",
 	"job.expired",

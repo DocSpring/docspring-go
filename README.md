@@ -13,7 +13,7 @@ pull requests are welcome.
 Outside Go code, the [DocSpring CLI](https://docspring.com/docs/cli/) calls the same API from a terminal or a
 shell script, and the [MCP server](https://docspring.com/docs/mcp/) connects AI assistants to your account.
 
-Version 4.10.0. Requires Go 1.23 or later.
+Version 4.11.0. Requires Go 1.23 or later.
 
 ## Install and configure
 
@@ -53,7 +53,7 @@ Or provide credentials directly:
 apiClient := client.NewClient("API_TOKEN_ID", "API_TOKEN_SECRET")
 ```
 
-## Generate a PDF
+## Create a submission
 
 Fill a template with data (use your template's ID in place of `tpl_1234567890abcdef01`):
 
@@ -91,6 +91,7 @@ Go code for every method.
 | [`AddPageNumbers`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#addpagenumbers) | Add page numbers |
 | [`AddTemplateFields`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#addtemplatefields) | Add fields to a template |
 | [`AskSupportHelp`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#asksupporthelp) | Ask for help |
+| [`CancelSubmission`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#cancelsubmission) | Cancel a submission's signature requests |
 | [`CompressPdf`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#compresspdf) | Compress a PDF |
 | [`CopyTemplate`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#copytemplate) | Copy a template |
 | [`CreateAccountEmailAction`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#createaccountemailaction) | Create an account email action |
@@ -103,8 +104,8 @@ Go code for every method.
 | [`CreateSignatureRequestEvent`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#createsignaturerequestevent) | Record a signature request event |
 | [`CreateSignatureRequestToken`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#createsignaturerequesttoken) | Create a signature request token |
 | [`CreateSlackNotification`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#createslacknotification) | Create a Slack notification |
-| [`CreateSubmission`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#createsubmission) | Generate a PDF |
-| [`CreateSubmissionBatch`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#createsubmissionbatch) | Generate PDFs in a batch |
+| [`CreateSubmission`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#createsubmission) | Create a submission |
+| [`CreateSubmissionBatch`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#createsubmissionbatch) | Create a submission batch |
 | [`CreateTemplate`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#createtemplate) | Create a template |
 | [`CreateTemplatePreview`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#createtemplatepreview) | Preview a template with data |
 | [`CreateWebhook`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#createwebhook) | Create a webhook |
@@ -183,6 +184,7 @@ Go code for every method.
 | [`SendAccountEmailActionTestEmail`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#sendaccountemailactiontestemail) | Send a test email for an account email action |
 | [`SendAccountSlackNotificationTestMessage`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#sendaccountslacknotificationtestmessage) | Send a test message for an account Slack notification |
 | [`SendEmailActionTestEmail`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#sendemailactiontestemail) | Send a test email |
+| [`SendSignatureRequest`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#sendsignaturerequest) | Send a signature request |
 | [`SendSlackNotificationTestMessage`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#sendslacknotificationtestmessage) | Send a test Slack message |
 | [`SendSupportFeedback`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#sendsupportfeedback) | Send feedback |
 | [`SplitPdf`](https://github.com/DocSpring/docspring-go/blob/main/docs/ClientAPI.md#splitpdf) | Split a PDF |
